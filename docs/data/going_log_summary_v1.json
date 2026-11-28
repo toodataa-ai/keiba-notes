@@ -1,25 +1,25 @@
 {
- "rows": 30,
- "days": 7,
+ "rows": 34,
+ "days": 8,
  "tracks": [
   "fukushima",
   "kyoto",
   "tokyo"
  ],
- "with_outcome": 18,
+ "with_outcome": 20,
  "changed_before_main": 4,
- "wet_days": 3,
+ "wet_days": 5,
  "first_date": "2026-11-07",
- "last_date": "2026-11-23",
- "scored_main": 9,
+ "last_date": "2026-11-28",
+ "scored_main": 11,
  "main_logloss": {
-  "final": 1.10737644059341,
-  "baseline_morning_persists": 1.3431949376738477,
-  "no_forecast": 1.6435437199725274
+  "final": 0.9442597749387829,
+  "baseline_morning_persists": 1.1035436218813437,
+  "no_forecast": 1.3525476308554056
  },
  "main_hit": {
-  "final": 0.6666666666666666,
-  "baseline_morning_persists": 0.6666666666666666
+  "final": 0.7272727272727273,
+  "baseline_morning_persists": 0.7272727272727273
  },
  "changed_cases": {
   "n": 3,
@@ -27,10 +27,10 @@
   "logloss_baseline": 3.879866502920089
  },
  "forecast_check": {
-  "n": 15,
-  "wet_rate": 0.13333333333333333,
-  "brier_forecast": 0.05844447602525511,
-  "brier_climatology": 0.11555555555555551,
+  "n": 17,
+  "wet_rate": 0.23529411764705882,
+  "brier_forecast": 0.12204967002228392,
+  "brier_climatology": 0.17993079584775085,
   "reliability": [
    {
     "range": "0-10%",
@@ -40,9 +40,15 @@
    },
    {
     "range": "10-30%",
-    "n": 5,
-    "mean_p": 0.17675425494770827,
-    "observed": 0.0
+    "n": 6,
+    "mean_p": 0.16854521245642354,
+    "observed": 0.16666666666666666
+   },
+   {
+    "range": "30-50%",
+    "n": 1,
+    "mean_p": 0.339,
+    "observed": 1.0
    },
    {
     "range": "50-70%",
