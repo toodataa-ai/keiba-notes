@@ -26,7 +26,7 @@ jobs:
         with: {python-version: '3.11'}
       - run: pip install requests beautifulsoup4
       - name: Test the parser on the saved real card
-        run: python3 -m unittest claude_track.test_fetch_race_inputs -v
+        run: python3 -m unittest claude_track.test_fetch_race_inputs claude_track.test_publish_shared_cards -v
       - name: Fetch price-blind race cards (public JRA pages, 2.5 s apart)
         env:
           DATES: ${{ inputs.dates }}
@@ -35,12 +35,20 @@ jobs:
           args=()
           if [ -n "${DATES:-}" ]; then IFS=',' read -ra ds <<< "$DATES"; for d in "${ds[@]}"; do args+=(--date "$d"); done; fi
           python3 claude_track/fetch_race_inputs.py "${args[@]}" --race-no "${RACE_NO:-11}"
-      - name: Commit new race cards only (never overwrites)
+      - name: Publish the latest price-blind cards to the shared folder
+        env:
+          DATES: ${{ inputs.dates }}
+        run: |
+          args=()
+          if [ -n "${DATES:-}" ]; then IFS=',' read -ra ds <<< "$DATES"; for d in "${ds[@]}"; do args+=(--date "$d"); done; fi
+          python3 -m claude_track.publish_shared_cards "${args[@]}"
+      - name: Commit race cards (inputs are append-only; shared copies follow the latest)
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add claude_track/inputs
+          if [ -d docs/data/race_cards ]; then git add docs/data/race_cards; fi
           if git diff --cached --quiet; then echo 'nothing new'; exit 0; fi
           git commit -q -m 'Claude race data: price-blind race cards (before post time)'
           for i in 1 2 3 4 5; do git fetch -q origin main; git rebase -q origin/main && git push origin HEAD:main && exit 0; sleep $((i*3)); done
