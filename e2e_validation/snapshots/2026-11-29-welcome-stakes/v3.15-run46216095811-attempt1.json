@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "purchase_strategy_version": "v3.15",
+  "model_version": "v3.13",
+  "status": "pending_git_proof",
+  "source_race_id": "2026-11-29-welcome-stakes",
+  "source_prediction_sha256": "c40c12ef6395adf5a4d486b926d3ed673e911337c8031b13c4be6a813299d8ac",
+  "source_prediction_proof": "9f5bcff9edc95e304e2b75fc3cc4b685803e8b64",
+  "source_prediction_path": "e2e_validation/predictions/2026-11-29-welcome-stakes/v3.13-run46216095811-attempt1.json",
+  "race_context": {
+    "date": "2026-11-29",
+    "venue": "東京",
+    "race_no": 11,
+    "race_name": "ウェルカムステークス",
+    "start_at": "2026-11-29T15:00:00+09:00",
+    "surface": "芝",
+    "distance_m": 2000,
+    "official_source_url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0105202605081120261129%2F88",
+    "official_form_sha256": "7878685a6602f7cf1ee4101567b5fb527444576be4794474353da2d0ce25d614",
+    "official_going": "良",
+    "going_observed_at": "2026-11-29T11:32:23.213+09:00",
+    "sale_field_size": 13,
+    "place_paid_positions": 3,
+    "offered_types": [
+      "単勝",
+      "複勝",
+      "枠連",
+      "馬連",
+      "馬単",
+      "ワイド",
+      "三連複",
+      "三連単"
+    ]
+  },
+  "step1_fixed_at": "2026-11-29T01:37:18.874+00:00",
+  "source_final_bets_fixed_at": "2026-11-29T02:32:29.743Z",
+  "final_bets_fixed_at": "2026-11-29T02:33:47.397Z",
+  "proof_commit": null,
+  "quote_age_max_seconds": 80.799,
+  "quote_capture_span_seconds": 2.948,
+  "formal_bets": [
+    {
+      "type": "単勝",
+      "selection": [
+        4
+      ],
+      "stake_yen": 100,
+      "market_odds": 20,
+      "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2605050811?ninki=0",
+      "observed_at": "2026-11-29T02:32:29.045+00:00",
+      "quote_verified": true,
+      "market_selection_id": "単勝:[4]"
+    },
+    {
+      "type": "ワイド",
+      "selection": [
+        1,
+        4
+      ],
+      "stake_yen": 100,
+      "market_odds": [
+        19.6,
+        21.8
+      ],
+      "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/wide/2605050811?ninki=0",
+      "observed_at": "2026-11-29T02:32:29.546+00:00",
+      "quote_verified": true,
+      "market_selection_id": "ワイド:[1,4]"
+    },
+    {
+      "type": "馬連",
+      "selection": [
+        1,
+        4
+      ],
+      "stake_yen": 100,
+      "market_odds": 72,
+      "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/ur/2605050811?ninki=0",
+      "observed_at": "2026-11-29T02:32:29.196+00:00",
+      "market_selection_id": "馬連:[1,4]",
+      "quote_verified": true
+    },
+    {
+      "type": "馬単",
+      "selection": [
+        4,
+        1
+      ],
+      "stake_yen": 100,
+      "market_odds": 132.3,
+      "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/ut/2605050811?ninki=0",
+      "observed_at": "2026-11-29T02:32:29.349+00:00",
+      "market_selection_id": "馬単:[4,1]",
+      "quote_verified": true
+    }
+  ],
+  "regular_commands": [
+    {
+      "type": "単勝",
+      "method": "single",
+      "definition": {
+        "selection": [
+          4
+        ]
+      },
+      "points": 1,
+      "unit_stake_yen": 100,
+      "stake_yen": 100,
+      "ticket_keys": [
+        "単勝:[4]"
+      ],
+      "source_strategy_id": "single:単勝:[4]",
+      "row": 1,
+      "category": "通常",
+      "jra_input": "4"
+    },
+    {
+      "type": "ワイド",
+      "method": "single",
+      "definition": {
+        "selection": [
+          1,
+          4
+        ]
+      },
+      "points": 1,
+      "unit_stake_yen": 100,
+      "stake_yen": 100,
+      "ticket_keys": [
+        "ワイド:[1,4]"
+      ],
+      "source_strategy_id": "single:ワイド:[1,4]",
+      "row": 2,
+      "category": "通常",
+      "jra_input": "1－4"
+    }
+  ],
+  "medium_command": {
+    "row": 4,
+    "category": "中穴",
+    "type": "馬連",
+    "method": "single",
+    "definition": {
+      "selection": [
+        1,
+        4
+      ]
+    },
+    "jra_input": "1－4",
+    "points": 1,
+    "unit_stake_yen": 100,
+    "stake_yen": 100,
+    "ticket_keys": [
+      "馬連:[1,4]"
+    ],
+    "minimum_verified_odds": 72,
+    "maximum_verified_odds": 72,
+    "indicative_minimum_payout_yen": 7200,
+    "model_expected_profit_yen": 77.2656,
+    "pricing_source": "verified-single",
+    "reason": "実測20倍以上・100倍未満の組番だけを選定。モデル期待利益がプラス。"
+  },
+  "large_command": {
+    "row": 5,
+    "category": "大穴",
+    "type": "馬単",
+    "method": "single",
+    "definition": {
+      "selection": [
+        4,
+        1
+      ]
+    },
+    "jra_input": "4→1",
+    "points": 1,
+    "unit_stake_yen": 100,
+    "stake_yen": 100,
+    "ticket_keys": [
+      "馬単:[4,1]"
+    ],
+    "minimum_verified_odds": 132.3,
+    "maximum_verified_odds": 132.3,
+    "indicative_minimum_payout_yen": 13230,
+    "model_expected_profit_yen": 57.0226,
+    "pricing_source": "verified-single",
+    "reason": "100円あたり1万円以上の的中払戻となる組番だけを選定。モデル期待利益がプラス。"
+  },
+  "total_stake_yen": 400,
+  "purchase_decision": "buy",
+  "command_count": 4,
+  "ticket_count": 4,
+  "purchase_metrics": {
+    "stake_yen": 400,
+    "ticket_count": 4,
+    "command_count": 4,
+    "modeled_expected_net_profit_yen": 235.3638,
+    "modeled_low_expected_net_profit_yen": 162.6511,
+    "modeled_union_hit_probability": 0.1287,
+    "modeled_net_loss_probability": 0.8713
+  },
+  "exacta_coverage_audit": [],
+  "comparison_to_v313": {
+    "expected_profit_yen": -1340.3409,
+    "union_hit_pp": -82.28,
+    "net_loss_pp": 11.89
+  },
+  "risk_disclosure": "3+2 actions may significantly lower union hit probability compared with original 60-ticket source. No guaranteed profit. Original odds and v3.13 score are unchanged.",
+  "selection_method": "bounded priced complete command sets, exact tuple expansion, 0 duplicated tickets, max 6000 yen. Not a proof of global optimum.",
+  "old_original_immutable": true
+}
