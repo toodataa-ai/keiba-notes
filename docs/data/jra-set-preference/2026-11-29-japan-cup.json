@@ -1,0 +1,236 @@
+{
+  "race_id": "2026-11-29-japan-cup",
+  "status": "shadow_comparison_only",
+  "formal_prompt_version": "v3.13",
+  "formal_purchase_decision_unchanged": true,
+  "formal_bets_selection_unchanged": true,
+  "formal_proof_commit": "3721c5d512c1956aba5a9a510ad771c27841dc6a",
+  "formal_prediction_file": "e2e_validation/predictions/2026-11-29-japan-cup/v3.13-run46216095811-attempt1.json",
+  "formal_prediction_sha256": "0c41dba5fd843225efbb137f112dfdd85b89e0976b001d0b61ae3ec5caf0c816",
+  "models_compared": "v3.12 100-yen selected-line baseline vs grouped complete-strategy counterfactual; not v3.13 WIN-stake-sized final",
+  "comparison": {
+    "algorithm": "set_preference_bounded_neighbourhood_v1",
+    "activated": false,
+    "status": "keep_formal_baseline",
+    "formal_prediction_unchanged": true,
+    "not_global_optimum": true,
+    "baseline": {
+      "total_stake_yen": 600,
+      "ticket_count": 6,
+      "command_count": 6,
+      "hit_probability": 0.42049172289656755,
+      "net_loss_probability": 0.7492183224645163,
+      "expected_net_profit_yen": 38.46692398759717,
+      "expected_net_profit_low_yen": 54.87148424537645
+    },
+    "proposed": {
+      "total_stake_yen": 600,
+      "ticket_count": 6,
+      "command_count": 6,
+      "hit_probability": 0.42049172289656755,
+      "net_loss_probability": 0.7492183224645163,
+      "expected_net_profit_yen": 38.46692398759717,
+      "expected_net_profit_low_yen": 54.87148424537645
+    },
+    "proposed_lines": [
+      {
+        "type": "ワイド",
+        "selection": [
+          4,
+          16
+        ],
+        "stake_yen": 100,
+        "market_odds": [
+          4.6,
+          5.2
+        ],
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/wide/2605050812?ninki=0",
+        "observed_at": "2026-11-29T02:41:13.086+00:00",
+        "market_selection_id": "ワイド:[4,16]"
+      },
+      {
+        "type": "単勝",
+        "selection": [
+          16
+        ],
+        "stake_yen": 100,
+        "market_odds": 4.9,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2605050812?ninki=0",
+        "observed_at": "2026-11-29T02:41:12.520+00:00",
+        "market_selection_id": "単勝:[16]"
+      },
+      {
+        "type": "枠連",
+        "selection": [
+          1,
+          8
+        ],
+        "stake_yen": 100,
+        "market_odds": 40.9,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2605050812?ninki=0",
+        "observed_at": "2026-11-29T02:41:12.520+00:00",
+        "market_selection_id": "枠連:[1,8]"
+      },
+      {
+        "type": "枠連",
+        "selection": [
+          2,
+          8
+        ],
+        "stake_yen": 100,
+        "market_odds": 9.5,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2605050812?ninki=0",
+        "observed_at": "2026-11-29T02:41:12.520+00:00",
+        "market_selection_id": "枠連:[2,8]"
+      },
+      {
+        "type": "枠連",
+        "selection": [
+          3,
+          8
+        ],
+        "stake_yen": 100,
+        "market_odds": 12.4,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2605050812?ninki=0",
+        "observed_at": "2026-11-29T02:41:12.520+00:00",
+        "market_selection_id": "枠連:[3,8]"
+      },
+      {
+        "type": "馬単",
+        "selection": [
+          16,
+          4
+        ],
+        "stake_yen": 100,
+        "market_odds": 24.9,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/ut/2605050812?ninki=0",
+        "observed_at": "2026-11-29T02:41:12.857+00:00",
+        "market_selection_id": "馬単:[16,4]"
+      }
+    ],
+    "commands": [
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "ワイド",
+        "definition": {
+          "selection": [
+            4,
+            16
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "ワイド:[4,16]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "単勝",
+        "definition": {
+          "selection": [
+            16
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "単勝:[16]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "枠連",
+        "definition": {
+          "selection": [
+            1,
+            8
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "枠連:[1,8]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "枠連",
+        "definition": {
+          "selection": [
+            2,
+            8
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "枠連:[2,8]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "枠連",
+        "definition": {
+          "selection": [
+            3,
+            8
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "枠連:[3,8]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "馬単",
+        "definition": {
+          "selection": [
+            16,
+            4
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "馬単:[16,4]"
+        ]
+      }
+    ],
+    "preferred_strategy_ids": [],
+    "considered": 2,
+    "feasible": 0,
+    "candidate_group_count": 26,
+    "source_quote_universe_count": 171,
+    "rejected": {
+      "unpriced": 0,
+      "over_budget": 0,
+      "incomplete": 0,
+      "unsupported": 0
+    },
+    "guardrails": {
+      "minimum_central_profit_yen": 37.697585507845226,
+      "policy": {
+        "max_budget_yen": 6000,
+        "unit_yen": 100,
+        "max_group_candidates": 24,
+        "max_groups_per_portfolio": 2,
+        "min_saved_purchase_commands": 1,
+        "max_expected_profit_sacrifice_yen": 100,
+        "max_expected_profit_sacrifice_ratio": 0.02,
+        "max_union_hit_decrease": 0.005,
+        "max_net_loss_increase": 0.01,
+        "max_low_scenario_profit_sacrifice_yen": 200
+      }
+    },
+    "caveat": "Modeled win probabilities are uncalibrated; no actual-return guarantee. This sidecar never changes the official v3.13 final_bets."
+  }
+}

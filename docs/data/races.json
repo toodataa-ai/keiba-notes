@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "updated_at": "2026-11-29T11:38:52.173+09:00",
+  "updated_at": "2026-11-29T11:42:13.133+09:00",
   "scope": "JRA main races only",
   "full_report_policy": {
     "required_from": "2026-10-04",
@@ -40713,6 +40713,126 @@
         "modeled_union_hit_probability": 0.0591,
         "modeled_net_loss_probability": 0.9409
       }
+    },
+    {
+      "id": "2026-11-29-japan-cup",
+      "date": "2026-11-29",
+      "venue": "東京",
+      "race": "ジャパンカップ",
+      "scope": "jra-main",
+      "prompt_version": "v3.13",
+      "status": "predicted",
+      "source": "jra-live-source-capture-prerace-fixed",
+      "eligible_for_learning": false,
+      "field_size": 18,
+      "report": "reports/2026-11-29-japan-cup.html",
+      "pdf": "pdfs/2026-11-29-japan-cup.pdf",
+      "pdf_mode": "full",
+      "full_report_pages": 43,
+      "marks": {
+        "win": "16 ダノンデサイル",
+        "second": "4 クロワデュノール",
+        "third": "9 カランダガン"
+      },
+      "bets": [
+        "ワイド 4-16",
+        "単勝 16",
+        "枠連 1-8",
+        "枠連 2-8",
+        "枠連 3-8",
+        "馬単 16-4"
+      ],
+      "purchase_decision": "buy",
+      "purchase_reason_code": "bought",
+      "total_stake_yen": 900,
+      "final_bets": [
+        {
+          "id": "B01",
+          "type": "ワイド",
+          "selection": [
+            4,
+            16
+          ],
+          "stake_yen": 100,
+          "market_odds": [
+            4.6,
+            5.2
+          ],
+          "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/wide/2605050812?ninki=0",
+          "observed_at": "2026-11-29T02:41:13.086+00:00",
+          "market_selection_id": "ワイド:[4,16]"
+        },
+        {
+          "id": "B02",
+          "type": "単勝",
+          "selection": [
+            16
+          ],
+          "stake_yen": 400,
+          "market_odds": 4.9,
+          "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2605050812?ninki=0",
+          "observed_at": "2026-11-29T02:41:12.520+00:00",
+          "market_selection_id": "単勝:[16]"
+        },
+        {
+          "id": "B03",
+          "type": "枠連",
+          "selection": [
+            1,
+            8
+          ],
+          "stake_yen": 100,
+          "market_odds": 40.9,
+          "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2605050812?ninki=0",
+          "observed_at": "2026-11-29T02:41:12.520+00:00",
+          "market_selection_id": "枠連:[1,8]"
+        },
+        {
+          "id": "B04",
+          "type": "枠連",
+          "selection": [
+            2,
+            8
+          ],
+          "stake_yen": 100,
+          "market_odds": 9.5,
+          "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2605050812?ninki=0",
+          "observed_at": "2026-11-29T02:41:12.520+00:00",
+          "market_selection_id": "枠連:[2,8]"
+        },
+        {
+          "id": "B05",
+          "type": "枠連",
+          "selection": [
+            3,
+            8
+          ],
+          "stake_yen": 100,
+          "market_odds": 12.4,
+          "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2605050812?ninki=0",
+          "observed_at": "2026-11-29T02:41:12.520+00:00",
+          "market_selection_id": "枠連:[3,8]"
+        },
+        {
+          "id": "B06",
+          "type": "馬単",
+          "selection": [
+            16,
+            4
+          ],
+          "stake_yen": 100,
+          "market_odds": 24.9,
+          "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/ut/2605050812?ninki=0",
+          "observed_at": "2026-11-29T02:41:12.857+00:00",
+          "market_selection_id": "馬単:[16,4]"
+        }
+      ],
+      "final_bets_fixed_at": "2026-11-29T02:41:13.304Z",
+      "step1_fixed_at": "2026-11-29T01:37:25.523+00:00",
+      "e2e_prediction": "e2e_validation/predictions/2026-11-29-japan-cup/v3.13-run46216095811-attempt1.json",
+      "proof_commit": "3721c5d512c1956aba5a9a510ad771c27841dc6a",
+      "purchase_budget_yen": 6000,
+      "note": "Frozen official-prerace JSON + JRA primary form and separately verified Sportnavi odds. Model is not historically calibrated; bets represent recommendations, not actual wagers."
     }
   ]
 }
