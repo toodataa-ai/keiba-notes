@@ -8,6 +8,9 @@ on:
       dates:
         description: 'Comma-separated YYYY-MM-DD (default: today and tomorrow, JST)'
         required: false
+      race_no:
+        description: 'Race number (default 11 = main race)'
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -27,10 +30,11 @@ jobs:
       - name: Fetch price-blind race cards (public JRA pages, 2.5 s apart)
         env:
           DATES: ${{ inputs.dates }}
+          RACE_NO: ${{ inputs.race_no }}
         run: |
           args=()
           if [ -n "${DATES:-}" ]; then IFS=',' read -ra ds <<< "$DATES"; for d in "${ds[@]}"; do args+=(--date "$d"); done; fi
-          python3 claude_track/fetch_race_inputs.py "${args[@]}"
+          python3 claude_track/fetch_race_inputs.py "${args[@]}" --race-no "${RACE_NO:-11}"
       - name: Commit new race cards only (never overwrites)
         run: |
           set -euo pipefail

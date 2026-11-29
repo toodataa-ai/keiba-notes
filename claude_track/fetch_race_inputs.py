@@ -121,7 +121,7 @@ class Client:
         return r.content
 
 
-def run(dates: list[str], out_root: Path, delay: float) -> int:
+def run(dates: list[str], out_root: Path, delay: float, race_no: int = 11) -> int:
     c = Client(delay)
     dli = decode(c.post("pw01dli00/F3"))
     drl = sorted({cn for cn in CNAME_RE.findall(dli) if cn.startswith("pw01drl") and any(cn[-11:-3] == d.replace("-", "") for d in dates)})
@@ -129,7 +129,7 @@ def run(dates: list[str], out_root: Path, delay: float) -> int:
     for cn in drl:
         page = decode(c.post(cn))
         for m in DDE_RE.finditer(page):
-            if m.group(6) != "11" or m.group(7) not in {d.replace("-", "") for d in dates} or m.group(0) in done:
+            if m.group(6) != f"{race_no:02d}" or m.group(7) not in {d.replace("-", "") for d in dates} or m.group(0) in done:
                 continue
             done.add(m.group(0))
             raw = c.post(m.group(0))
@@ -141,7 +141,7 @@ def run(dates: list[str], out_root: Path, delay: float) -> int:
             if now.isoformat() >= card["start_at"]:
                 print("skip (already started)", card["race_name"]); continue
             vcode = m.group(2)
-            rid = f"{card['date']}-{vcode}-11"
+            rid = f"{card['date']}-{vcode}-{race_no:02d}"
             doc = {"schema_version": 1, "race_id": rid, "venue": VENUES[vcode], "venue_code": vcode,
                    "source": "JRA official race card (出馬表)", "source_cname": m.group(0),
                    "source_html_sha256": hashlib.sha256(raw).hexdigest(), "captured_at": now.isoformat(timespec="seconds"),
@@ -159,10 +159,11 @@ def main():
     ap.add_argument("--date", action="append", help="YYYY-MM-DD (default: today and tomorrow, JST)")
     ap.add_argument("--out", default="claude_track/inputs")
     ap.add_argument("--delay", type=float, default=2.5)
+    ap.add_argument("--race-no", type=int, default=11, help="レース番号（既定11＝メイン。2026-11-29 に12Rを追加）")
     a = ap.parse_args()
     today = datetime.now(JST).date()
     dates = a.date or [today.isoformat(), (today + timedelta(days=1)).isoformat()]
-    n = run(dates, Path(a.out), a.delay)
+    n = run(dates, Path(a.out), a.delay, a.race_no)
     print("done", n)
     if n == 0:
         print("no race card saved (not published yet, or no main race on these dates)")

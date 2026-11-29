@@ -131,6 +131,7 @@ def main():
     ap.add_argument("--data", required=True)
     ap.add_argument("--dates", required=True)
     ap.add_argument("--cards", nargs="*", help="出馬表JSONを直接指定（試験用）")
+    ap.add_argument("--race-no", type=int, default=11, help="11以外のレース（例：12R）の出馬表を使う。出力は <日付>_<競馬場>_<R>R.json")
     ap.add_argument("--no-fetch", action="store_true", help="ネットから取らず、非公開データだけで作る（試験用）")
     ap.add_argument("--out-dir", default=str(ROOT / "docs/data/step1_factors"))
     a = ap.parse_args()
@@ -143,7 +144,16 @@ def main():
     from claude_track.fetch_odds import race_code
 
     dates = [d.strip() for d in a.dates.split(",") if d.strip()]
-    cards = [json.loads(Path(c).read_text(encoding="utf-8")) for c in a.cards] if a.cards else latest_cards(dates)
+    if a.cards:
+        cards = [json.loads(Path(c).read_text(encoding="utf-8")) for c in a.cards]
+    elif a.race_no != 11:
+        cards = []
+        for d_ in dates:
+            for dirp in sorted(glob.glob(str(ROOT / "claude_track/inputs" / f"{d_}-*-{a.race_no:02d}"))):
+                fs = sorted(glob.glob(dirp + "/*.json"))
+                if fs: cards.append(json.loads(Path(fs[-1]).read_text(encoding="utf-8")))
+    else:
+        cards = latest_cards(dates)
     if not cards:
         print("no cards"); return
     s = requests.Session(); s.headers["User-Agent"] = UA
@@ -226,7 +236,7 @@ def main():
         res = {"schema": "step1_factors_v1", "date": d, "venue": venue, "race_name": c.get("race_name"), "race_no": c.get("race_no"),
                "distance_m": dist, "coef_version": "step1_factor_coef.json", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S+09:00", time.gmtime(time.time() + 9 * 3600)),
                "usage": "勝率に mult_total を掛けて全頭の合計を1に直す。kick_reference は各馬の reason に必ず書く", "horses": out}
-        p = Path(a.out_dir) / f"{d}_{venue}.json"
+        p = Path(a.out_dir) / (f"{d}_{venue}.json" if c.get("race_no", 11) == 11 else f"{d}_{venue}_{c['race_no']}R.json")
         p.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print("saved", p, "馬", len(out), "調教師あり", sum(1 for x in out if x["trainer_id"]), "上がり順位あり", sum(1 for x in out if x["kick_factor"]["runs_used"]), file=sys.stderr)
 

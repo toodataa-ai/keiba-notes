@@ -167,7 +167,7 @@ def capture_race(doc: dict, session, now: datetime, delay: float, probe: bool = 
 
 
 def latest_cards(inputs_root: Path, dates: list[str]):
-    for d in sorted(inputs_root.glob("*-11")):
+    for d in sorted(inputs_root.glob("*-1[12]")):
         if not any(d.name.startswith(x) for x in dates):
             continue
         files = sorted(d.glob("*.json"))

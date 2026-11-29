@@ -95,7 +95,7 @@ def resolve_result(race_id: str, results_dir: Path):
     if direct.exists():
         return direct
     parts = race_id.split("-")
-    if len(parts) == 5 and parts[3] in VENUE_CODES:  # YYYY-MM-DD-VV-11
+    if len(parts) == 5 and parts[3] in VENUE_CODES and parts[4] == "11":  # YYYY-MM-DD-VV-11（ChatGPTの結果は11Rだけ）
         date, venue = "-".join(parts[:3]), VENUE_CODES[parts[3]]
         for f in sorted(results_dir.glob(f"{date}-*.json")):
             r = json.loads(f.read_text(encoding="utf-8"))
