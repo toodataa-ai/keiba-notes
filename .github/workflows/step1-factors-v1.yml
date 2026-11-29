@@ -5,6 +5,9 @@ on:
       dates:
         description: 'Comma-separated YYYY-MM-DD (default: today JST)'
         required: false
+      race_no:
+        description: 'Race number (default 11 = main race)'
+        required: false
   schedule:
     # 土日月 08:55 JST（出馬表の保存 08:40 のあと。保険。Claude の T2 からも起動して待つ）
     - cron: '55 23 * * 5,6,0'
@@ -36,7 +39,7 @@ jobs:
           set -euo pipefail
           D="${{ github.event.inputs.dates }}"
           [ -n "$D" ] || D=$(TZ=Asia/Tokyo date +%F)
-          python3 -m sim_v2.step1_factors --data private/data_v2 --dates "$D"
+          python3 -m sim_v2.step1_factors --data private/data_v2 --dates "$D" --race-no "${{ github.event.inputs.race_no || 11 }}"
       - name: Commit
         run: |
           set -euo pipefail

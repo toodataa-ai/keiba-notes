@@ -82,7 +82,7 @@ def build_doc(card: dict, code: str, parsed: dict, digest: str, now: datetime) -
 
 
 def latest_cards(inputs_root: Path, dates: list[str]):
-    for d in sorted(inputs_root.glob("*-11")):
+    for d in sorted(inputs_root.glob("*-1[12]")):
         if not any(d.name.startswith(x) for x in dates):
             continue
         files = sorted(d.glob("*.json"))
