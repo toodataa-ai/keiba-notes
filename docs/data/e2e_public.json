@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-23T10:23:01.767513+00:00",
+  "generated_at": "2026-11-29T11:27:25.712074+00:00",
   "mode": "jra_e2e_shadow_public",
   "production_effect": false,
   "policy": {
@@ -29,7 +29,7 @@
   },
   "review_completion": {
     "schema_version": 1,
-    "generated_at": "2026-11-23T10:23:00.124656+00:00",
+    "generated_at": "2026-11-29T11:27:23.692777+00:00",
     "policy": {
       "formal_grade_a_independent_of_research": true,
       "never_reconstruct_missing_prerace_experience": true,
@@ -40,12 +40,12 @@
     "latest_formal_prompt_version": "v3.13",
     "formal_grade_a": {
       "passed": true,
-      "validated_case_count": 37,
+      "validated_case_count": 40,
       "errors": []
     },
     "shadow_research": {
       "state": "evidence_incomplete",
-      "prerace_evidence_gap_count": 36,
+      "prerace_evidence_gap_count": 39,
       "evidence_gaps": [
         {
           "race_id": "2026-10-10-mimuro-stakes",
@@ -259,6 +259,24 @@
         },
         {
           "race_id": "2026-11-23-tokyo-sports-hai-2yo-stakes",
+          "version": "v3.13",
+          "cause": "race_context.race_category is required",
+          "source": "sealed_prediction_missing_prerace_fields"
+        },
+        {
+          "race_id": "2026-11-29-autumn-leaf-stakes",
+          "version": "v3.13",
+          "cause": "race_context.race_category is required",
+          "source": "sealed_prediction_missing_prerace_fields"
+        },
+        {
+          "race_id": "2026-11-29-japan-cup",
+          "version": "v3.13",
+          "cause": "race_context.race_category is required",
+          "source": "sealed_prediction_missing_prerace_fields"
+        },
+        {
+          "race_id": "2026-11-29-welcome-stakes",
           "version": "v3.13",
           "cause": "race_context.race_category is required",
           "source": "sealed_prediction_missing_prerace_fields"
@@ -617,16 +635,362 @@
         ],
         "weekly_improvement_decision": "not_evaluated",
         "decision_reason": "all_registered_main_races_including_holiday_monday_must_be_reviewed_before_weekly_decision"
+      },
+      {
+        "meeting_id": "2026-11-28-to-2026-11-30",
+        "dates": [
+          "2026-11-28",
+          "2026-11-29",
+          "2026-11-30"
+        ],
+        "registered_races": 3,
+        "expected_races": 7,
+        "formal_grade_a_review_state": "pending",
+        "races": [
+          {
+            "race_id": "2026-11-28-capital-stakes",
+            "date": null,
+            "formal_state": "pending",
+            "reasons": [
+              "missing_registry_entry"
+            ]
+          },
+          {
+            "race_id": "2026-11-28-kyoto-2yo-stakes",
+            "date": null,
+            "formal_state": "pending",
+            "reasons": [
+              "missing_registry_entry"
+            ]
+          },
+          {
+            "race_id": "2026-11-29-welcome-stakes",
+            "date": "2026-11-29",
+            "formal_state": "complete",
+            "reasons": []
+          },
+          {
+            "race_id": "2026-11-29-autumn-leaf-stakes",
+            "date": "2026-11-29",
+            "formal_state": "complete",
+            "reasons": []
+          },
+          {
+            "race_id": "2026-11-29-japan-cup",
+            "date": "2026-11-29",
+            "formal_state": "complete",
+            "reasons": []
+          },
+          {
+            "race_id": "2026-11-29-keihan-hai",
+            "date": null,
+            "formal_state": "pending",
+            "reasons": [
+              "missing_registry_entry"
+            ]
+          },
+          {
+            "race_id": "2026-11-30-shotou-stakes",
+            "date": null,
+            "formal_state": "pending",
+            "reasons": [
+              "missing_registry_entry"
+            ]
+          }
+        ],
+        "weekly_improvement_decision": "not_evaluated",
+        "decision_reason": "all_registered_main_races_including_holiday_monday_must_be_reviewed_before_weekly_decision"
       }
     ]
   },
   "totals": {
-    "prospective_strict_races": 37,
+    "prospective_strict_races": 40,
     "historical_replay_races": 0,
-    "prospective_prediction_entries": 37,
-    "prospective_results_joined": 37
+    "prospective_prediction_entries": 40,
+    "prospective_results_joined": 40
   },
   "races": [
+    {
+      "race_id": "2026-11-29-welcome-stakes",
+      "date": "2026-11-29",
+      "venue": "東京",
+      "surface": "turf",
+      "race_name": "ウェルカムステークス",
+      "race_no": 11,
+      "grade": "prospective_strict",
+      "status": "reviewed",
+      "cutoff_at": "2026-11-29T15:00:00+09:00",
+      "case_path": "data/e2e-shadow/cases/2026-11-29-welcome-stakes/case.json",
+      "result_path": "data/e2e-shadow/results/2026-11-29-welcome-stakes.json",
+      "official_result_at": "2026-11-29T11:19:00Z",
+      "official_going": "良",
+      "finish_order": [
+        6,
+        11,
+        3,
+        8,
+        10,
+        7,
+        5,
+        1,
+        9,
+        13,
+        12,
+        2,
+        4
+      ],
+      "predictions": [
+        {
+          "version": "v3.13",
+          "generated_at": "2026-11-29T02:33:47.397Z",
+          "information_cutoff_at": "2026-11-29T02:33:47.397Z",
+          "sample_origin": null,
+          "race_no": 11,
+          "race_name": "ウェルカムステークス",
+          "marks": {
+            "win": 6,
+            "second": 1,
+            "third": 9
+          },
+          "pace": null,
+          "going_probabilities": {},
+          "step1_ranking": [],
+          "bets": [
+            {
+              "id": "B01",
+              "type": "単勝",
+              "selection": [
+                4
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B02",
+              "type": "ワイド",
+              "selection": [
+                1,
+                4
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B03",
+              "type": "馬連",
+              "selection": [
+                1,
+                4
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B04",
+              "type": "馬単",
+              "selection": [
+                4,
+                1
+              ],
+              "stake_yen": 100
+            }
+          ],
+          "proof_commit": "131f188c7c8d10765797c81d2b91f5d65c29c481",
+          "prompt_manifest": null,
+          "prediction_path": "data/e2e-shadow/predictions/2026-11-29-welcome-stakes/v3.15-run46216095811-attempt1-sealed.json",
+          "source_prediction_path": "e2e_validation/predictions/2026-11-29-welcome-stakes/v3.15-run46216095811-attempt1-sealed.json"
+        }
+      ]
+    },
+    {
+      "race_id": "2026-11-29-japan-cup",
+      "date": "2026-11-29",
+      "venue": "東京",
+      "surface": "turf",
+      "race_name": "ジャパンカップ",
+      "race_no": 12,
+      "grade": "prospective_strict",
+      "status": "reviewed",
+      "cutoff_at": "2026-11-29T15:40:00+09:00",
+      "case_path": "data/e2e-shadow/cases/2026-11-29-japan-cup/case.json",
+      "result_path": "data/e2e-shadow/results/2026-11-29-japan-cup.json",
+      "official_result_at": "2026-11-29T11:19:00Z",
+      "official_going": "良",
+      "finish_order": [
+        8,
+        9,
+        16,
+        6,
+        4,
+        17,
+        14,
+        1,
+        10,
+        12,
+        3,
+        7,
+        18,
+        11,
+        2,
+        5,
+        15,
+        13
+      ],
+      "predictions": [
+        {
+          "version": "v3.13",
+          "generated_at": "2026-11-29T02:42:15.663Z",
+          "information_cutoff_at": "2026-11-29T02:42:15.663Z",
+          "sample_origin": null,
+          "race_no": 12,
+          "race_name": "ジャパンカップ",
+          "marks": {
+            "win": 16,
+            "second": 4,
+            "third": 9
+          },
+          "pace": null,
+          "going_probabilities": {},
+          "step1_ranking": [],
+          "bets": [
+            {
+              "id": "B01",
+              "type": "枠連",
+              "selection": [
+                2,
+                8
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B02",
+              "type": "単勝",
+              "selection": [
+                16
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B03",
+              "type": "馬単",
+              "selection": [
+                16,
+                4
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B04",
+              "type": "枠連",
+              "selection": [
+                1,
+                8
+              ],
+              "stake_yen": 100
+            }
+          ],
+          "proof_commit": "0f8bf30ab4720df9e12b633825f7051f75f14188",
+          "prompt_manifest": null,
+          "prediction_path": "data/e2e-shadow/predictions/2026-11-29-japan-cup/v3.15-run46216095811-attempt1-sealed.json",
+          "source_prediction_path": "e2e_validation/predictions/2026-11-29-japan-cup/v3.15-run46216095811-attempt1-sealed.json"
+        }
+      ]
+    },
+    {
+      "race_id": "2026-11-29-autumn-leaf-stakes",
+      "date": "2026-11-29",
+      "venue": "京都",
+      "surface": "dirt",
+      "race_name": "オータムリーフステークス",
+      "race_no": 11,
+      "grade": "prospective_strict",
+      "status": "reviewed",
+      "cutoff_at": "2026-11-29T15:15:00+09:00",
+      "case_path": "data/e2e-shadow/cases/2026-11-29-autumn-leaf-stakes/case.json",
+      "result_path": "data/e2e-shadow/results/2026-11-29-autumn-leaf-stakes.json",
+      "official_result_at": "2026-11-29T11:19:00Z",
+      "official_going": "良",
+      "finish_order": [
+        10,
+        9,
+        11,
+        7,
+        5,
+        2,
+        3,
+        1,
+        12,
+        4,
+        6,
+        8
+      ],
+      "predictions": [
+        {
+          "version": "v3.13",
+          "generated_at": "2026-11-29T02:38:11.537Z",
+          "information_cutoff_at": "2026-11-29T02:38:11.537Z",
+          "sample_origin": null,
+          "race_no": 11,
+          "race_name": "オータムリーフステークス",
+          "marks": {
+            "win": 3,
+            "second": 10,
+            "third": 11
+          },
+          "pace": null,
+          "going_probabilities": {},
+          "step1_ranking": [],
+          "bets": [
+            {
+              "id": "B01",
+              "type": "馬連",
+              "selection": [
+                2,
+                3
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B02",
+              "type": "馬単",
+              "selection": [
+                2,
+                3
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B03",
+              "type": "馬単",
+              "selection": [
+                3,
+                2
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B04",
+              "type": "枠連",
+              "selection": [
+                2,
+                3
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B05",
+              "type": "馬単",
+              "selection": [
+                2,
+                4
+              ],
+              "stake_yen": 100
+            }
+          ],
+          "proof_commit": "74652053fbc227118d675d35bde3501ce0287d5f",
+          "prompt_manifest": null,
+          "prediction_path": "data/e2e-shadow/predictions/2026-11-29-autumn-leaf-stakes/v3.15-run46216095811-attempt1-sealed.json",
+          "source_prediction_path": "e2e_validation/predictions/2026-11-29-autumn-leaf-stakes/v3.15-run46216095811-attempt1-sealed.json"
+        }
+      ]
+    },
     {
       "race_id": "2026-11-23-tokyo-sports-hai-2yo-stakes",
       "date": "2026-11-23",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-23T10:23:00.124656+00:00",
+  "generated_at": "2026-11-29T11:27:23.692777+00:00",
   "policy": {
     "formal_grade_a_independent_of_research": true,
     "never_reconstruct_missing_prerace_experience": true,
@@ -11,12 +11,12 @@
   "latest_formal_prompt_version": "v3.13",
   "formal_grade_a": {
     "passed": true,
-    "validated_case_count": 37,
+    "validated_case_count": 40,
     "errors": []
   },
   "shadow_research": {
     "state": "evidence_incomplete",
-    "prerace_evidence_gap_count": 36,
+    "prerace_evidence_gap_count": 39,
     "evidence_gaps": [
       {
         "race_id": "2026-10-10-mimuro-stakes",
@@ -230,6 +230,24 @@
       },
       {
         "race_id": "2026-11-23-tokyo-sports-hai-2yo-stakes",
+        "version": "v3.13",
+        "cause": "race_context.race_category is required",
+        "source": "sealed_prediction_missing_prerace_fields"
+      },
+      {
+        "race_id": "2026-11-29-autumn-leaf-stakes",
+        "version": "v3.13",
+        "cause": "race_context.race_category is required",
+        "source": "sealed_prediction_missing_prerace_fields"
+      },
+      {
+        "race_id": "2026-11-29-japan-cup",
+        "version": "v3.13",
+        "cause": "race_context.race_category is required",
+        "source": "sealed_prediction_missing_prerace_fields"
+      },
+      {
+        "race_id": "2026-11-29-welcome-stakes",
         "version": "v3.13",
         "cause": "race_context.race_category is required",
         "source": "sealed_prediction_missing_prerace_fields"
@@ -584,6 +602,71 @@
           "date": "2026-11-23",
           "formal_state": "complete",
           "reasons": []
+        }
+      ],
+      "weekly_improvement_decision": "not_evaluated",
+      "decision_reason": "all_registered_main_races_including_holiday_monday_must_be_reviewed_before_weekly_decision"
+    },
+    {
+      "meeting_id": "2026-11-28-to-2026-11-30",
+      "dates": [
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30"
+      ],
+      "registered_races": 3,
+      "expected_races": 7,
+      "formal_grade_a_review_state": "pending",
+      "races": [
+        {
+          "race_id": "2026-11-28-capital-stakes",
+          "date": null,
+          "formal_state": "pending",
+          "reasons": [
+            "missing_registry_entry"
+          ]
+        },
+        {
+          "race_id": "2026-11-28-kyoto-2yo-stakes",
+          "date": null,
+          "formal_state": "pending",
+          "reasons": [
+            "missing_registry_entry"
+          ]
+        },
+        {
+          "race_id": "2026-11-29-welcome-stakes",
+          "date": "2026-11-29",
+          "formal_state": "complete",
+          "reasons": []
+        },
+        {
+          "race_id": "2026-11-29-autumn-leaf-stakes",
+          "date": "2026-11-29",
+          "formal_state": "complete",
+          "reasons": []
+        },
+        {
+          "race_id": "2026-11-29-japan-cup",
+          "date": "2026-11-29",
+          "formal_state": "complete",
+          "reasons": []
+        },
+        {
+          "race_id": "2026-11-29-keihan-hai",
+          "date": null,
+          "formal_state": "pending",
+          "reasons": [
+            "missing_registry_entry"
+          ]
+        },
+        {
+          "race_id": "2026-11-30-shotou-stakes",
+          "date": null,
+          "formal_state": "pending",
+          "reasons": [
+            "missing_registry_entry"
+          ]
         }
       ],
       "weekly_improvement_decision": "not_evaluated",
