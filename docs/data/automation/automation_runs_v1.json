@@ -1,12 +1,23 @@
 {
  "schema_version": 2,
- "generated_at": "2026-11-29T01:29:19+00:00",
+ "generated_at": "2026-11-29T01:58:08+00:00",
  "keep_days": 14,
  "note": "GitHub Actionsの実行記録（開始・終了時刻は実際の値、UTC）。ClaudeのT2/T3・ChatGPTの手動実行は含まない。by＝G:GitHub定時／H:Haiku起動役／O:Opusタスク／手:手動・復旧・push。",
  "workflows": {
   "baba-forecast-archive-v1.yml": {
    "label": "予報・馬場ページの保存",
    "runs": [
+    {
+     "id": 46213516089,
+     "event": "schedule",
+     "created_at": "2026-11-29T01:57:19Z",
+     "started_at": "2026-11-29T01:57:19Z",
+     "ended_at": "2026-11-29T01:57:43Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "G"
+    },
     {
      "id": 46205138432,
      "event": "workflow_dispatch",
@@ -655,17 +666,6 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "H"
-    },
-    {
-     "id": 43940018691,
-     "event": "schedule",
-     "created_at": "2026-11-16T19:30:22Z",
-     "started_at": "2026-11-16T19:30:22Z",
-     "ended_at": "2026-11-16T19:30:48Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
     }
    ]
   },
@@ -2955,6 +2955,17 @@
   "claude-track-publish-v1.yml": {
    "label": "Claudeの予想の採点・公開",
    "runs": [
+    {
+     "id": 46211402366,
+     "event": "push",
+     "created_at": "2026-11-29T01:29:21Z",
+     "started_at": "2026-11-29T01:29:21Z",
+     "ended_at": "2026-11-29T01:29:43Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "手"
+    },
     {
      "id": 46211057725,
      "event": "push",
