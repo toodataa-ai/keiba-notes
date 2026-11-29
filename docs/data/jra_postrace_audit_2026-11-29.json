@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "meeting_id": "2026-11-28-to-2026-11-30",
+  "observed_at": "2026-11-29T11:19:00Z",
+  "status": "REVIEW_DATA_COMMITTED_CI_HTTP_PENDING",
+  "official_result_confirmed_races": [
+    "2026-11-29-welcome-stakes",
+    "2026-11-29-autumn-leaf-stakes",
+    "2026-11-29-japan-cup"
+  ],
+  "grade_a_case_candidates": [
+    "2026-11-29-welcome-stakes",
+    "2026-11-29-autumn-leaf-stakes",
+    "2026-11-29-japan-cup"
+  ],
+  "today_reviewed_count": 3,
+  "expected_weekly_registered_and_main_count": 7,
+  "immutable_prerace_predictions": true,
+  "immutable_final_bets": true,
+  "immutable_original_html_pdf": true,
+  "official_result_sources": [
+    "https://jra.jp/JRADB/accessS.html?CNAME=pw01sde0105202605081120261129%2F44",
+    "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde0108202605081120261129%2F22",
+    "https://jra.jp/JRADB/accessS.html?CNAME=pw01sde0105202605081220261129%2FF9"
+  ],
+  "refund_source_reviewed": true,
+  "weekly_improvement_decision": "not_evaluated",
+  "conservative_model_action": "no_change",
+  "weekly_reason": "Three-day meeting through Nov 30; missing Nov 28 two mains and Nov 29 Kyoto 12R; Nov 30 future. Never backfill.",
+  "official_schedule_sources": [
+    "https://www.jra.go.jp/news/202611/112301.html",
+    "https://www.jra.go.jp/news/202611/112601.html",
+    "https://www.jra.go.jp/keiba/calendar2026/2026/11/1128.html",
+    "https://www.jra.go.jp/keiba/calendar2026/2026/11/1130.html"
+  ],
+  "proof_evidence": [
+    {
+      "race_id": "2026-11-29-welcome-stakes",
+      "snapshot_proof": "c82ad239669b2a1dc7bea8fe1665d24425dfb20e",
+      "sealed_publication_commit": "131f188c7c8d10765797c81d2b91f5d65c29c481",
+      "source_publication_commit": "f2b88bf1015e57d43ab5cc0c87365c457bd50dc4",
+      "html_blob_sha": "7a9a51160d676b14a80535f0568ca6e37117816f",
+      "pdf_blob_sha": "2d6dd4543d23b4561446f1a944531d6ccb92b09b",
+      "final_bets_match": true
+    },
+    {
+      "race_id": "2026-11-29-autumn-leaf-stakes",
+      "snapshot_proof": "25dbbbdcec4b1609b947b1a9cb74ffadb1b6329f",
+      "sealed_publication_commit": "74652053fbc227118d675d35bde3501ce0287d5f",
+      "source_publication_commit": "2cb5887d5cb30604aa3427ffdb01b5c6c865368c",
+      "html_blob_sha": "bd08fd3288c8eebfdffb1f870584789364a258b1",
+      "pdf_blob_sha": "be8043ae2a5bba49ee0dabff56443cf57a462448",
+      "final_bets_match": true
+    },
+    {
+      "race_id": "2026-11-29-japan-cup",
+      "snapshot_proof": "ccd57d89fc26682cce17264ceb03c9f5d0a8d136",
+      "sealed_publication_commit": "0f8bf30ab4720df9e12b633825f7051f75f14188",
+      "source_publication_commit": "bb31814250a6c51a0402abe43dd673e0d5a438ee",
+      "html_blob_sha": "b167a80ae223c0c51df089125b659731ab629f86",
+      "pdf_blob_sha": "6fe6af159a3a09e8cba6239dda2dfcd2de839efe",
+      "final_bets_match": true
+    }
+  ],
+  "improvement_policy": {
+    "approval_classes": "A/B/C manual",
+    "automatic_promotion": false,
+    "preserve_old_versions": true,
+    "preserve_inflight_e2e": true,
+    "overfit_prevention": true,
+    "formal_prompt_changed": false
+  },
+  "publication_verification": {
+    "source_prerace_proof_bets_unchanged": true,
+    "original_html_pdf_git_blob_equality": true,
+    "formal_grade_a_strict_cases_validated": false,
+    "public_http_byte_parity_verified": false
+  },
+  "blockers": [
+    "Missing canonical Nov 28 two mains and Nov 29 Kyoto 12R; Nov 30 future. CI and public byte verification pending."
+  ]
+}
