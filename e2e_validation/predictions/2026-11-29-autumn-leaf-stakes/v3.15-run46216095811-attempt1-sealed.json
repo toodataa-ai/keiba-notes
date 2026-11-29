@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "purchase_strategy_version": "v3.15",
+  "model_version": "v3.13",
+  "status": "formal_prestart",
+  "source_race_id": "2026-11-29-autumn-leaf-stakes",
+  "source_prediction_sha256": "48321368a31525da2a47fc86cb54b750af7a63f0416c362b859a0a8d8dc0ec37",
+  "source_prediction_proof": "a19c6069440a6563af321870be2cddecdc01be99",
+  "source_prediction_path": "e2e_validation/predictions/2026-11-29-autumn-leaf-stakes/v3.13-run46216095811-attempt1.json",
+  "race_context": {
+    "date": "2026-11-29",
+    "venue": "京都",
+    "race_no": 11,
+    "race_name": "オータムリーフステークス",
+    "start_at": "2026-11-29T15:15:00+09:00",
+    "surface": "ダート",
+    "distance_m": 1400,
+    "official_source_url": "https://www.jra.go.jp/JRADB/accessD.html?CNAME=pw01dde0108202605081120261129%2F66",
+    "official_form_sha256": "dce8d573f4751e5786e759e7fd3ebc1d0f577ff00ec6e6cc0cb8422f6d414bda",
+    "official_going": "良",
+    "going_observed_at": "2026-11-29T11:36:42.918+09:00",
+    "sale_field_size": 12,
+    "place_paid_positions": 3,
+    "offered_types": [
+      "単勝",
+      "複勝",
+      "枠連",
+      "馬連",
+      "馬単",
+      "ワイド",
+      "三連複",
+      "三連単"
+    ]
+  },
+  "step1_fixed_at": "2026-11-29T01:37:22.389+00:00",
+  "source_final_bets_fixed_at": "2026-11-29T02:36:48.905Z",
+  "final_bets_fixed_at": "2026-11-29T02:38:11.537Z",
+  "proof_commit": "25dbbbdcec4b1609b947b1a9cb74ffadb1b6329f",
+  "quote_age_max_seconds": 85.814,
+  "quote_capture_span_seconds": 2.975,
+  "formal_bets": [
+    {
+      "type": "馬連",
+      "selection": [
+        2,
+        3
+      ],
+      "stake_yen": 100,
+      "market_odds": 30,
+      "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/ur/2608050811?ninki=0",
+      "observed_at": "2026-11-29T02:36:48.377+00:00",
+      "quote_verified": true,
+      "market_selection_id": "馬連:[2,3]"
+    },
+    {
+      "type": "馬単",
+      "selection": [
+        2,
+        3
+      ],
+      "stake_yen": 100,
+      "market_odds": 64.8,
+      "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/ut/2608050811?ninki=0",
+      "observed_at": "2026-11-29T02:36:48.531+00:00",
+      "quote_verified": true,
+      "market_selection_id": "馬単:[2,3]"
+    },
+    {
+      "type": "馬単",
+      "selection": [
+        3,
+        2
+      ],
+      "stake_yen": 100,
+      "market_odds": 54.2,
+      "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/ut/2608050811?ninki=0",
+      "observed_at": "2026-11-29T02:36:48.531+00:00",
+      "quote_verified": true,
+      "market_selection_id": "馬単:[3,2]"
+    },
+    {
+      "type": "枠連",
+      "selection": [
+        2,
+        3
+      ],
+      "stake_yen": 100,
+      "market_odds": 31.3,
+      "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2608050811?ninki=0",
+      "observed_at": "2026-11-29T02:36:48.222+00:00",
+      "market_selection_id": "枠連:[2,3]",
+      "quote_verified": true
+    },
+    {
+      "type": "馬単",
+      "selection": [
+        2,
+        4
+      ],
+      "stake_yen": 100,
+      "market_odds": 147.4,
+      "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/ut/2608050811?ninki=0",
+      "observed_at": "2026-11-29T02:36:48.531+00:00",
+      "market_selection_id": "馬単:[2,4]",
+      "quote_verified": true
+    }
+  ],
+  "regular_commands": [
+    {
+      "type": "馬連",
+      "method": "single",
+      "definition": {
+        "selection": [
+          2,
+          3
+        ]
+      },
+      "points": 1,
+      "unit_stake_yen": 100,
+      "stake_yen": 100,
+      "ticket_keys": [
+        "馬連:[2,3]"
+      ],
+      "source_strategy_id": "single:馬連:[2,3]",
+      "row": 1,
+      "category": "通常",
+      "jra_input": "2－3"
+    },
+    {
+      "type": "馬単",
+      "method": "single",
+      "definition": {
+        "selection": [
+          2,
+          3
+        ]
+      },
+      "points": 1,
+      "unit_stake_yen": 100,
+      "stake_yen": 100,
+      "ticket_keys": [
+        "馬単:[2,3]"
+      ],
+      "source_strategy_id": "single:馬単:[2,3]",
+      "row": 2,
+      "category": "通常",
+      "jra_input": "2→3"
+    },
+    {
+      "type": "馬単",
+      "method": "single",
+      "definition": {
+        "selection": [
+          3,
+          2
+        ]
+      },
+      "points": 1,
+      "unit_stake_yen": 100,
+      "stake_yen": 100,
+      "ticket_keys": [
+        "馬単:[3,2]"
+      ],
+      "source_strategy_id": "single:馬単:[3,2]",
+      "row": 3,
+      "category": "通常",
+      "jra_input": "3→2"
+    }
+  ],
+  "medium_command": {
+    "row": 4,
+    "category": "中穴",
+    "type": "枠連",
+    "method": "single",
+    "definition": {
+      "selection": [
+        2,
+        3
+      ]
+    },
+    "jra_input": "2－3",
+    "points": 1,
+    "unit_stake_yen": 100,
+    "stake_yen": 100,
+    "ticket_keys": [
+      "枠連:[2,3]"
+    ],
+    "minimum_verified_odds": 31.3,
+    "maximum_verified_odds": 31.3,
+    "indicative_minimum_payout_yen": 3130,
+    "model_expected_profit_yen": 63.0262,
+    "pricing_source": "verified-single",
+    "reason": "実測20倍以上・100倍未満の組番だけを選定。モデル期待利益がプラス。"
+  },
+  "large_command": {
+    "row": 5,
+    "category": "大穴",
+    "type": "馬単",
+    "method": "single",
+    "definition": {
+      "selection": [
+        2,
+        4
+      ]
+    },
+    "jra_input": "2→4",
+    "points": 1,
+    "unit_stake_yen": 100,
+    "stake_yen": 100,
+    "ticket_keys": [
+      "馬単:[2,4]"
+    ],
+    "minimum_verified_odds": 147.4,
+    "maximum_verified_odds": 147.4,
+    "indicative_minimum_payout_yen": 14740,
+    "model_expected_profit_yen": 3.7988,
+    "pricing_source": "verified-single",
+    "reason": "100円あたり1万円以上の的中払戻となる組番だけを選定。モデル期待利益がプラス。"
+  },
+  "total_stake_yen": 500,
+  "purchase_decision": "buy",
+  "command_count": 5,
+  "ticket_count": 5,
+  "purchase_metrics": {
+    "stake_yen": 500,
+    "ticket_count": 5,
+    "command_count": 5,
+    "modeled_expected_net_profit_yen": 230.5431,
+    "modeled_low_expected_net_profit_yen": 359.7067,
+    "modeled_union_hit_probability": 0.0591,
+    "modeled_net_loss_probability": 0.9409
+  },
+  "exacta_coverage_audit": [],
+  "comparison_to_v313": {
+    "expected_profit_yen": -1077.6733,
+    "union_hit_pp": -91.48,
+    "net_loss_pp": 20.57
+  },
+  "risk_disclosure": "3+2 actions may significantly lower union hit probability compared with original 60-ticket source. No guaranteed profit. Original odds and v3.13 score are unchanged.",
+  "selection_method": "bounded priced complete command sets, exact tuple expansion, 0 duplicated tickets, max 6000 yen. Not a proof of global optimum.",
+  "old_original_immutable": true
+}
