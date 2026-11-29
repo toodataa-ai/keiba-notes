@@ -1,0 +1,62 @@
+name: JRA step1-direct v1 - saved STEP1 to formal STEP2 publication
+on:
+  push:
+    branches: [main, jra-step1-direct-test]
+    paths:
+      - '.github/requests/jra-step1-direct-v1/*.json'
+      - '.github/scripts/jra-step1-direct-run-v1.sh'
+      - '.github/scripts/jra_step1_direct_compat.py'
+      - '.github/scripts/jra-gather-step1-direct-v1.py'
+  workflow_dispatch:
+    inputs:
+      race_ids:
+        description: 'space separated race ids, processed in order'
+        type: string
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: jra-v313-prestart-proof
+  cancel-in-progress: false
+jobs:
+  step2:
+    # main への push では何もしない（公開は手動起動のみ）。テスト用ブランチの push は公開しない試走。
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == 'jra-step1-direct-test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install approved renderer and readers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk poppler-utils
+          python3 -m pip install -q requests beautifulsoup4 weasyprint==68.0 pymupdf==1.26.4
+      - name: Run each race (dry run unless manually dispatched)
+        env:
+          RACE_IDS: ${{ inputs.race_ids }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && 'publish' || 'dry' }}
+        run: |
+          set -uo pipefail
+          if [[ "$MODE" == dry ]]; then
+            RACE_IDS=$(cd .github/requests/jra-step1-direct-v1 && ls *.json | sed 's/\.json$//' | tr '\n' ' ')
+          fi
+          START=$(git rev-parse HEAD); failed=""
+          for id in $RACE_IDS; do
+            [[ "$id" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$ ]] || { echo "::error::bad id"; exit 1; }
+            echo "::group::$id"
+            if [[ "$MODE" == publish ]]; then git fetch -q origin main; git reset -q --hard origin/main; else git reset -q --hard "$START"; git clean -qfd e2e_validation docs; fi
+            git clean -qfd e2e_validation docs
+            if bash .github/scripts/jra-step1-direct-run-v1.sh ".github/requests/jra-step1-direct-v1/$id.json" "$MODE"; then echo "OK $id"; else failed="$failed $id"; echo "::error::failed $id"; fi
+            echo "::endgroup::"
+          done
+          [[ -z "$failed" ]] || { echo "::error::failed:$failed"; exit 1; }
