@@ -1,0 +1,975 @@
+{
+ "schema": "step1_factors_v1",
+ "date": "2026-11-29",
+ "venue": "東京",
+ "race_name": "ウェルカムステークス",
+ "race_no": 11,
+ "distance_m": 2000,
+ "coef_version": "step1_factor_coef.json",
+ "generated_at": "2026-11-29T09:14:29+09:00",
+ "usage": "勝率に mult_total を掛けて全頭の合計を1に直す。kick_reference は各馬の reason に必ず書く",
+ "horses": [
+  {
+   "no": 1,
+   "name": "ローベルクランツ",
+   "horse_id": "2023107199",
+   "trainer": "小林 真也",
+   "trainer_id": "01185",
+   "trainer_factor": {
+    "t1": 0.0048,
+    "runs": 1313,
+    "top3": 294,
+    "top3_rate_raw": 0.224,
+    "base": 0.219,
+    "mult": 1.011
+   },
+   "kick_factor": {
+    "k2": 0.6633,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-10-04",
+      "code": "2608040209",
+      "venue": "京都",
+      "race": "大原S",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 34.4,
+      "rank": 1,
+      "field": 18,
+      "finish": 4,
+      "share_faster": 0.0
+     },
+     {
+      "date": "2026-06-28",
+      "code": "2603020211",
+      "venue": "福島",
+      "race": "ラジN",
+      "surface": "芝",
+      "dist": 1800,
+      "last3f": 34.3,
+      "rank": 3,
+      "field": 16,
+      "finish": 11,
+      "share_faster": 0.125
+     },
+     {
+      "date": "2026-05-10",
+      "code": "2605020611",
+      "venue": "東京",
+      "race": "NHK",
+      "surface": "芝",
+      "dist": 1600,
+      "last3f": 34.1,
+      "rank": 5,
+      "field": 18,
+      "finish": 4,
+      "share_faster": 0.222
+     }
+    ],
+    "mult": 1.514
+   },
+   "dist_factor": {
+    "apt": 0.0636,
+    "bucket_m": 2000,
+    "runs_in_bucket": 2,
+    "top3_in_bucket": 1,
+    "mult": 1.046
+   },
+   "mult_trainer": 1.011,
+   "mult_kick": 1.514,
+   "mult_dist": 1.046,
+   "mult_total": 1.601,
+   "kick_reference": "上がり3F順位（新しい順）：1位/18頭(34.4)・3位/16頭(34.3)・5位/18頭(34.1)",
+   "notes": []
+  },
+  {
+   "no": 2,
+   "name": "スパークリシャール",
+   "horse_id": "2021105609",
+   "trainer": "小島 茂之",
+   "trainer_id": "01068",
+   "trainer_factor": {
+    "t1": -0.0263,
+    "runs": 1997,
+    "top3": 384,
+    "top3_rate_raw": 0.192,
+    "base": 0.219,
+    "mult": 0.941
+   },
+   "kick_factor": {
+    "k2": 0.6093,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-11-15",
+      "code": "2608050412",
+      "venue": "京都",
+      "race": "ドンカ",
+      "surface": "芝",
+      "dist": 1800,
+      "last3f": 34.7,
+      "rank": 4,
+      "field": 16,
+      "finish": 2,
+      "share_faster": 0.188
+     },
+     {
+      "date": "2026-09-21",
+      "code": "2609040710",
+      "venue": "阪神",
+      "race": "Mキタ",
+      "surface": "芝",
+      "dist": 2200,
+      "last3f": 34.5,
+      "rank": 7,
+      "field": 16,
+      "finish": 5,
+      "share_faster": 0.375
+     },
+     {
+      "date": "2026-08-22",
+      "code": "2601020111",
+      "venue": "札幌",
+      "race": "WA2",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 35.9,
+      "rank": 1,
+      "field": 13,
+      "finish": 2,
+      "share_faster": 0.0
+     }
+    ],
+    "mult": 1.402
+   },
+   "dist_factor": {
+    "apt": 0.0213,
+    "bucket_m": 2000,
+    "runs_in_bucket": 7,
+    "top3_in_bucket": 3,
+    "mult": 1.015
+   },
+   "mult_trainer": 0.941,
+   "mult_kick": 1.402,
+   "mult_dist": 1.015,
+   "mult_total": 1.339,
+   "kick_reference": "上がり3F順位（新しい順）：4位/16頭(34.7)・7位/16頭(34.5)・1位/13頭(35.9)",
+   "notes": []
+  },
+  {
+   "no": 3,
+   "name": "スピンザブラッド",
+   "horse_id": "2021105244",
+   "trainer": "平岩 大典",
+   "trainer_id": "01219",
+   "trainer_factor": {
+    "t1": -0.0047,
+    "runs": 136,
+    "top3": 29,
+    "top3_rate_raw": 0.213,
+    "base": 0.219,
+    "mult": 0.989
+   },
+   "kick_factor": {
+    "k2": 0.5835,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-10-17",
+      "code": "2605040608",
+      "venue": "東京",
+      "race": "3歳上",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 34.8,
+      "rank": 4,
+      "field": 9,
+      "finish": 1,
+      "share_faster": 0.333
+     },
+     {
+      "date": "2026-08-29",
+      "code": "2604030307",
+      "venue": "新潟",
+      "race": "赤倉特",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 33.8,
+      "rank": 1,
+      "field": 17,
+      "finish": 3,
+      "share_faster": 0.0
+     },
+     {
+      "date": "2026-08-01",
+      "code": "2604020306",
+      "venue": "新潟",
+      "race": "月岡温",
+      "surface": "芝",
+      "dist": 1800,
+      "last3f": 33.9,
+      "rank": 5,
+      "field": 12,
+      "finish": 4,
+      "share_faster": 0.333
+     }
+    ],
+    "mult": 1.352
+   },
+   "dist_factor": {
+    "apt": 0.1128,
+    "bucket_m": 2000,
+    "runs_in_bucket": 4,
+    "top3_in_bucket": 2,
+    "mult": 1.082
+   },
+   "mult_trainer": 0.989,
+   "mult_kick": 1.352,
+   "mult_dist": 1.082,
+   "mult_total": 1.447,
+   "kick_reference": "上がり3F順位（新しい順）：4位/9頭(34.8)・1位/17頭(33.8)・5位/12頭(33.9)",
+   "notes": []
+  },
+  {
+   "no": 4,
+   "name": "カリーニョ",
+   "horse_id": "2021105585",
+   "trainer": "杉山 晴紀",
+   "trainer_id": "01157",
+   "trainer_factor": {
+    "t1": 0.0983,
+    "runs": 3224,
+    "top3": 1026,
+    "top3_rate_raw": 0.318,
+    "base": 0.219,
+    "mult": 1.249
+   },
+   "kick_factor": {
+    "k2": 0.516,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-10-04",
+      "code": "2608040209",
+      "venue": "京都",
+      "race": "大原S",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 34.8,
+      "rank": 5,
+      "field": 18,
+      "finish": 5,
+      "share_faster": 0.222
+     },
+     {
+      "date": "2026-08-09",
+      "code": "2607020606",
+      "venue": "中京",
+      "race": "浜名湖",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 33.4,
+      "rank": 2,
+      "field": 7,
+      "finish": 1,
+      "share_faster": 0.143
+     },
+     {
+      "date": "2026-06-21",
+      "code": "2609030609",
+      "venue": "阪神",
+      "race": "高砂特",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 37.1,
+      "rank": 5,
+      "field": 7,
+      "finish": 3,
+      "share_faster": 0.571
+     }
+    ],
+    "mult": 1.228
+   },
+   "dist_factor": {
+    "apt": 0.0935,
+    "bucket_m": 2000,
+    "runs_in_bucket": 17,
+    "top3_in_bucket": 13,
+    "mult": 1.068
+   },
+   "mult_trainer": 1.249,
+   "mult_kick": 1.228,
+   "mult_dist": 1.068,
+   "mult_total": 1.638,
+   "kick_reference": "上がり3F順位（新しい順）：5位/18頭(34.8)・2位/7頭(33.4)・5位/7頭(37.1)",
+   "notes": []
+  },
+  {
+   "no": 5,
+   "name": "オストラヴァ",
+   "horse_id": "2022105456",
+   "trainer": "林 徹",
+   "trainer_id": "01163",
+   "trainer_factor": {
+    "t1": 0.0275,
+    "runs": 1912,
+    "top3": 472,
+    "top3_rate_raw": 0.247,
+    "base": 0.219,
+    "mult": 1.065
+   },
+   "kick_factor": {
+    "k2": 0.647,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-11-07",
+      "code": "2605050110",
+      "venue": "東京",
+      "race": "ノベン",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 33.9,
+      "rank": 2,
+      "field": 11,
+      "finish": 5,
+      "share_faster": 0.091
+     },
+     {
+      "date": "2026-08-30",
+      "code": "2604030407",
+      "venue": "新潟",
+      "race": "日本海",
+      "surface": "芝",
+      "dist": 2200,
+      "last3f": 34.9,
+      "rank": 4,
+      "field": 12,
+      "finish": 3,
+      "share_faster": 0.25
+     },
+     {
+      "date": "2026-06-14",
+      "code": "2605030410",
+      "venue": "東京",
+      "race": "江の島",
+      "surface": "芝",
+      "dist": 2400,
+      "last3f": 34.2,
+      "rank": 2,
+      "field": 14,
+      "finish": 2,
+      "share_faster": 0.071
+     }
+    ],
+    "mult": 1.479
+   },
+   "dist_factor": {
+    "apt": -0.1133,
+    "bucket_m": 2000,
+    "runs_in_bucket": 2,
+    "top3_in_bucket": 1,
+    "mult": 0.924
+   },
+   "mult_trainer": 1.065,
+   "mult_kick": 1.479,
+   "mult_dist": 0.924,
+   "mult_total": 1.455,
+   "kick_reference": "上がり3F順位（新しい順）：2位/11頭(33.9)・4位/12頭(34.9)・2位/14頭(34.2)",
+   "notes": []
+  },
+  {
+   "no": 6,
+   "name": "ゴーラッキー",
+   "horse_id": "2023107056",
+   "trainer": "黒岩 陽一",
+   "trainer_id": "01133",
+   "trainer_factor": {
+    "t1": 0.0061,
+    "runs": 2070,
+    "top3": 466,
+    "top3_rate_raw": 0.225,
+    "base": 0.219,
+    "mult": 1.014
+   },
+   "kick_factor": {
+    "k2": 0.5277,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-09-21",
+      "code": "2609040711",
+      "venue": "阪神",
+      "race": "神戸新",
+      "surface": "芝",
+      "dist": 2400,
+      "last3f": 34.1,
+      "rank": 5,
+      "field": 11,
+      "finish": 4,
+      "share_faster": 0.364
+     },
+     {
+      "date": "2026-06-07",
+      "code": "2605030209",
+      "venue": "東京",
+      "race": "香港J",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 34.4,
+      "rank": 2,
+      "field": 8,
+      "finish": 1,
+      "share_faster": 0.125
+     },
+     {
+      "date": "2026-04-11",
+      "code": "2606030511",
+      "venue": "中山",
+      "race": "NZT",
+      "surface": "芝",
+      "dist": 1600,
+      "last3f": 34.4,
+      "rank": 7,
+      "field": 15,
+      "finish": 6,
+      "share_faster": 0.4
+     }
+    ],
+    "mult": 1.249
+   },
+   "dist_factor": {
+    "apt": 0.1328,
+    "bucket_m": 2000,
+    "runs_in_bucket": 1,
+    "top3_in_bucket": 1,
+    "mult": 1.097
+   },
+   "mult_trainer": 1.014,
+   "mult_kick": 1.249,
+   "mult_dist": 1.097,
+   "mult_total": 1.389,
+   "kick_reference": "上がり3F順位（新しい順）：5位/11頭(34.1)・2位/8頭(34.4)・7位/15頭(34.4)",
+   "notes": []
+  },
+  {
+   "no": 7,
+   "name": "マイネルブリックス",
+   "horse_id": "2021106816",
+   "trainer": "黒岩 陽一",
+   "trainer_id": "01133",
+   "trainer_factor": {
+    "t1": 0.0061,
+    "runs": 2070,
+    "top3": 466,
+    "top3_rate_raw": 0.225,
+    "base": 0.219,
+    "mult": 1.014
+   },
+   "kick_factor": {
+    "k2": 0.4815,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-10-24",
+      "code": "2604040311",
+      "venue": "新潟",
+      "race": "魚沼S",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 34.0,
+      "rank": 8,
+      "field": 12,
+      "finish": 10,
+      "share_faster": 0.583
+     },
+     {
+      "date": "2026-09-12",
+      "code": "2606040310",
+      "venue": "中山",
+      "race": "レイン",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 35.3,
+      "rank": 2,
+      "field": 11,
+      "finish": 2,
+      "share_faster": 0.091
+     },
+     {
+      "date": "2026-05-16",
+      "code": "2605020711",
+      "venue": "東京",
+      "race": "六社S",
+      "surface": "芝",
+      "dist": 2400,
+      "last3f": 34.2,
+      "rank": 7,
+      "field": 15,
+      "finish": 9,
+      "share_faster": 0.4
+     }
+    ],
+    "mult": 1.17
+   },
+   "dist_factor": {
+    "apt": -0.0125,
+    "bucket_m": 2000,
+    "runs_in_bucket": 8,
+    "top3_in_bucket": 2,
+    "mult": 0.991
+   },
+   "mult_trainer": 1.014,
+   "mult_kick": 1.17,
+   "mult_dist": 0.991,
+   "mult_total": 1.176,
+   "kick_reference": "上がり3F順位（新しい順）：8位/12頭(34.0)・2位/11頭(35.3)・7位/15頭(34.2)",
+   "notes": []
+  },
+  {
+   "no": 8,
+   "name": "マイネルフーガ",
+   "horse_id": "2022106813",
+   "trainer": "鈴木 慎太郎",
+   "trainer_id": "01179",
+   "trainer_factor": {
+    "t1": -0.0077,
+    "runs": 1350,
+    "top3": 285,
+    "top3_rate_raw": 0.211,
+    "base": 0.219,
+    "mult": 0.982
+   },
+   "kick_factor": {
+    "k2": 0.3995,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-11-07",
+      "code": "2605050110",
+      "venue": "東京",
+      "race": "ノベン",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 34.1,
+      "rank": 6,
+      "field": 11,
+      "finish": 2,
+      "share_faster": 0.455
+     },
+     {
+      "date": "2026-10-24",
+      "code": "2604040311",
+      "venue": "新潟",
+      "race": "魚沼S",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 34.0,
+      "rank": 8,
+      "field": 12,
+      "finish": 6,
+      "share_faster": 0.583
+     },
+     {
+      "date": "2026-09-12",
+      "code": "2606040310",
+      "venue": "中山",
+      "race": "レイン",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 35.9,
+      "rank": 5,
+      "field": 11,
+      "finish": 3,
+      "share_faster": 0.364
+     }
+    ],
+    "mult": 1.041
+   },
+   "dist_factor": {
+    "apt": -0.0057,
+    "bucket_m": 2000,
+    "runs_in_bucket": 7,
+    "top3_in_bucket": 4,
+    "mult": 0.996
+   },
+   "mult_trainer": 0.982,
+   "mult_kick": 1.041,
+   "mult_dist": 0.996,
+   "mult_total": 1.018,
+   "kick_reference": "上がり3F順位（新しい順）：6位/11頭(34.1)・8位/12頭(34.0)・5位/11頭(35.9)",
+   "notes": []
+  },
+  {
+   "no": 9,
+   "name": "カニキュル",
+   "horse_id": "2021104865",
+   "trainer": "菊沢 隆徳",
+   "trainer_id": "01115",
+   "trainer_factor": {
+    "t1": 0.0368,
+    "runs": 2197,
+    "top3": 563,
+    "top3_rate_raw": 0.256,
+    "base": 0.219,
+    "mult": 1.089
+   },
+   "kick_factor": {
+    "k2": 0.6188,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-10-18",
+      "code": "2604040211",
+      "venue": "新潟",
+      "race": "新潟牝",
+      "surface": "芝",
+      "dist": 2200,
+      "last3f": 34.9,
+      "rank": 5,
+      "field": 10,
+      "finish": 3,
+      "share_faster": 0.4
+     },
+     {
+      "date": "2026-08-09",
+      "code": "2604020606",
+      "venue": "新潟",
+      "race": "佐渡S",
+      "surface": "芝",
+      "dist": 1800,
+      "last3f": 32.5,
+      "rank": 1,
+      "field": 13,
+      "finish": 2,
+      "share_faster": 0.0
+     },
+     {
+      "date": "2026-04-19",
+      "code": "2603010411",
+      "venue": "福島",
+      "race": "福島牝",
+      "surface": "芝",
+      "dist": 1800,
+      "last3f": 34.1,
+      "rank": 3,
+      "field": 16,
+      "finish": 3,
+      "share_faster": 0.125
+     }
+    ],
+    "mult": 1.421
+   },
+   "dist_factor": {
+    "apt": 0.0873,
+    "bucket_m": 2000,
+    "runs_in_bucket": 4,
+    "top3_in_bucket": 3,
+    "mult": 1.063
+   },
+   "mult_trainer": 1.089,
+   "mult_kick": 1.421,
+   "mult_dist": 1.063,
+   "mult_total": 1.645,
+   "kick_reference": "上がり3F順位（新しい順）：5位/10頭(34.9)・1位/13頭(32.5)・3位/16頭(34.1)",
+   "notes": []
+  },
+  {
+   "no": 10,
+   "name": "ユキワリザクラ",
+   "horse_id": "2021103678",
+   "trainer": "田中 剛",
+   "trainer_id": "01119",
+   "trainer_factor": {
+    "t1": -0.0316,
+    "runs": 1846,
+    "top3": 345,
+    "top3_rate_raw": 0.187,
+    "base": 0.219,
+    "mult": 0.93
+   },
+   "kick_factor": {
+    "k2": 0.506,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-10-24",
+      "code": "2604040311",
+      "venue": "新潟",
+      "race": "魚沼S",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 34.1,
+      "rank": 11,
+      "field": 12,
+      "finish": 9,
+      "share_faster": 0.833
+     },
+     {
+      "date": "2026-05-03",
+      "code": "2605020409",
+      "venue": "東京",
+      "race": "府中S",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 33.6,
+      "rank": 1,
+      "field": 18,
+      "finish": 2,
+      "share_faster": 0.0
+     },
+     {
+      "date": "2026-02-22",
+      "code": "2605010810",
+      "venue": "東京",
+      "race": "ベス記",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 34.1,
+      "rank": 3,
+      "field": 14,
+      "finish": 6,
+      "share_faster": 0.143
+     }
+    ],
+    "mult": 1.211
+   },
+   "dist_factor": {
+    "apt": -0.0182,
+    "bucket_m": 2000,
+    "runs_in_bucket": 8,
+    "top3_in_bucket": 5,
+    "mult": 0.987
+   },
+   "mult_trainer": 0.93,
+   "mult_kick": 1.211,
+   "mult_dist": 0.987,
+   "mult_total": 1.112,
+   "kick_reference": "上がり3F順位（新しい順）：11位/12頭(34.1)・1位/18頭(33.6)・3位/14頭(34.1)",
+   "notes": []
+  },
+  {
+   "no": 11,
+   "name": "ログラール",
+   "horse_id": "2021105662",
+   "trainer": "松永 幹夫",
+   "trainer_id": "01092",
+   "trainer_factor": {
+    "t1": 0.0855,
+    "runs": 2777,
+    "top3": 848,
+    "top3_rate_raw": 0.305,
+    "base": 0.219,
+    "mult": 1.218
+   },
+   "kick_factor": {
+    "k2": 0.2672,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-10-18",
+      "code": "2605040712",
+      "venue": "東京",
+      "race": "甲斐路",
+      "surface": "芝",
+      "dist": 1800,
+      "last3f": 34.2,
+      "rank": 6,
+      "field": 16,
+      "finish": 2,
+      "share_faster": 0.312
+     },
+     {
+      "date": "2026-06-14",
+      "code": "2605030410",
+      "venue": "東京",
+      "race": "江の島",
+      "surface": "芝",
+      "dist": 2400,
+      "last3f": 36.4,
+      "rank": 12,
+      "field": 14,
+      "finish": 11,
+      "share_faster": 0.786
+     },
+     {
+      "date": "2026-05-03",
+      "code": "2605020409",
+      "venue": "東京",
+      "race": "府中S",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 36.0,
+      "rank": 16,
+      "field": 18,
+      "finish": 16,
+      "share_faster": 0.833
+     }
+    ],
+    "mult": 0.863
+   },
+   "dist_factor": {
+    "apt": 0.1287,
+    "bucket_m": 2000,
+    "runs_in_bucket": 7,
+    "top3_in_bucket": 4,
+    "mult": 1.094
+   },
+   "mult_trainer": 1.218,
+   "mult_kick": 0.863,
+   "mult_dist": 1.094,
+   "mult_total": 1.15,
+   "kick_reference": "上がり3F順位（新しい順）：6位/16頭(34.2)・12位/14頭(36.4)・16位/18頭(36.0)",
+   "notes": []
+  },
+  {
+   "no": 12,
+   "name": "ピンキープロミス",
+   "horse_id": "2020106475",
+   "trainer": "畠山 吉宏",
+   "trainer_id": "01048",
+   "trainer_factor": {
+    "t1": -0.0279,
+    "runs": 2307,
+    "top3": 440,
+    "top3_rate_raw": 0.191,
+    "base": 0.219,
+    "mult": 0.938
+   },
+   "kick_factor": {
+    "k2": 0.555,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-11-07",
+      "code": "2605050110",
+      "venue": "東京",
+      "race": "ノベン",
+      "surface": "芝",
+      "dist": 2000,
+      "last3f": 33.9,
+      "rank": 2,
+      "field": 11,
+      "finish": 8,
+      "share_faster": 0.091
+     },
+     {
+      "date": "2026-06-20",
+      "code": "2609030510",
+      "venue": "阪神",
+      "race": "ストー",
+      "surface": "芝",
+      "dist": 2200,
+      "last3f": 35.7,
+      "rank": 11,
+      "field": 18,
+      "finish": 8,
+      "share_faster": 0.556
+     },
+     {
+      "date": "2026-05-17",
+      "code": "2604010611",
+      "venue": "新潟",
+      "race": "弥彦S",
+      "surface": "芝",
+      "dist": 1800,
+      "last3f": 32.7,
+      "rank": 3,
+      "field": 15,
+      "finish": 9,
+      "share_faster": 0.133
+     }
+    ],
+    "mult": 1.298
+   },
+   "dist_factor": {
+    "apt": 0.036,
+    "bucket_m": 2000,
+    "runs_in_bucket": 19,
+    "top3_in_bucket": 5,
+    "mult": 1.026
+   },
+   "mult_trainer": 0.938,
+   "mult_kick": 1.298,
+   "mult_dist": 1.026,
+   "mult_total": 1.249,
+   "kick_reference": "上がり3F順位（新しい順）：2位/11頭(33.9)・11位/18頭(35.7)・3位/15頭(32.7)",
+   "notes": []
+  },
+  {
+   "no": 13,
+   "name": "アスクコモンタレヴ",
+   "horse_id": "2022102303",
+   "trainer": "梅田 智之",
+   "trainer_id": "01084",
+   "trainer_factor": {
+    "t1": -0.0319,
+    "runs": 2459,
+    "top3": 459,
+    "top3_rate_raw": 0.187,
+    "base": 0.219,
+    "mult": 0.929
+   },
+   "kick_factor": {
+    "k2": 0.75,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-11-15",
+      "code": "2608050412",
+      "venue": "京都",
+      "race": "ドンカ",
+      "surface": "芝",
+      "dist": 1800,
+      "last3f": 33.9,
+      "rank": 1,
+      "field": 16,
+      "finish": 4,
+      "share_faster": 0.0
+     },
+     {
+      "date": "2026-06-13",
+      "code": "2609030309",
+      "venue": "阪神",
+      "race": "三田特",
+      "surface": "芝",
+      "dist": 2200,
+      "last3f": 34.5,
+      "rank": 1,
+      "field": 9,
+      "finish": 1,
+      "share_faster": 0.0
+     },
+     {
+      "date": "2026-04-26",
+      "code": "2608030209",
+      "venue": "京都",
+      "race": "比良山",
+      "surface": "芝",
+      "dist": 2200,
+      "last3f": 33.8,
+      "rank": 1,
+      "field": 11,
+      "finish": 2,
+      "share_faster": 0.0
+     }
+    ],
+    "mult": 1.535
+   },
+   "dist_factor": {
+    "apt": 0.2079,
+    "bucket_m": 2000,
+    "runs_in_bucket": 5,
+    "top3_in_bucket": 4,
+    "mult": 1.111
+   },
+   "mult_trainer": 0.929,
+   "mult_kick": 1.535,
+   "mult_dist": 1.111,
+   "mult_total": 1.584,
+   "kick_reference": "上がり3F順位（新しい順）：1位/16頭(33.9)・1位/9頭(34.5)・1位/11頭(33.8)",
+   "notes": []
+  }
+ ]
+}
