@@ -194,6 +194,8 @@ def parse_official(soup, p):
             name = re.sub(r"^(?:JRA認定|J認|J交)", "", name)
             name = re.sub(r"JRA選定馬$", "", name)
             name = re.sub(r"^第[0-9]+回", "", name)
+            # 2026-11-30: 結果ページだけに付く読みがな「(ことじ)」を除く（ひらがなだけの括弧に限る）
+            name = re.sub(r"\([ぁ-ゖー]+\)", "", name)
             name = re.sub(r"賞(?=[ABC](?:[0-9]|特別))", "", name)
             # 2026-11-25: official "…賞Ａ特別" vs card "…Ａ"; 指定交流の括弧 [..]
             name = re.sub(r"(?<=[ABC])特別$", "", name)
