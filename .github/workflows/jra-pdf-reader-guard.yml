@@ -95,7 +95,11 @@ jobs:
                       source=json.loads(source_path.read_text(encoding='utf8'))
                       ranking=source['step1_ranking']
                       expected_marks={horse['mark'] for horse in ranking}
-                      if len(ranking)!=race['field_size'] or not {'◎','○','▲'}.issubset(expected_marks) or not expected_marks.issubset({'◎','○','▲','△','×'}):
+                      allowed_marks={'◎','○','▲','△','×'}
+                      # STEP1直結の経路（2026-11-29）だけは無印『－』を認める
+                      if 'step1-direct-v1' in source.get('input_source',''):
+                          allowed_marks.add('－')
+                      if len(ranking)!=race['field_size'] or not {'◎','○','▲'}.issubset(expected_marks) or not expected_marks.issubset(allowed_marks):
                           raise SystemExit('Sealed v3.15 STEP1 mark source malformed: '+race['id'])
                       if 'v3.15' not in document[0].get_text() or not all(
                           mark in text for mark in expected_marks):
