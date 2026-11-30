@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "generated_at": "2026-11-30T09:21:03+00:00",
+ "generated_at": "2026-11-30T09:22:45+00:00",
  "keep_days": 14,
  "note": "GitHub Actionsの実行記録（開始・終了時刻は実際の値、UTC）。ClaudeのT2/T3・ChatGPTの手動実行は含まない。by＝G:GitHub定時／H:Haiku起動役／O:Opusタスク／手:手動・復旧・push。",
  "workflows": {
@@ -2494,6 +2494,17 @@
    "label": "改善案と今の予想の採点",
    "runs": [
     {
+     "id": 46389887959,
+     "event": "workflow_dispatch",
+     "created_at": "2026-11-30T09:22:23Z",
+     "started_at": "2026-11-30T09:22:23Z",
+     "ended_at": "2026-11-30T09:22:27Z",
+     "status": "completed",
+     "conclusion": "cancelled",
+     "attempt": 1,
+     "by": "O"
+    },
+    {
      "id": 46294394829,
      "event": "schedule",
      "created_at": "2026-11-29T18:17:36Z",
@@ -2740,6 +2751,39 @@
   "jra-improvement-pipeline-v1.yml": {
    "label": "基準に届いたかの確認・通知",
    "runs": [
+    {
+     "id": 46389893071,
+     "event": "workflow_dispatch",
+     "created_at": "2026-11-30T09:22:25Z",
+     "started_at": "2026-11-30T09:22:25Z",
+     "ended_at": null,
+     "status": "in_progress",
+     "conclusion": null,
+     "attempt": 1,
+     "by": "O"
+    },
+    {
+     "id": 46389874283,
+     "event": "push",
+     "created_at": "2026-11-30T09:22:18Z",
+     "started_at": "2026-11-30T09:22:18Z",
+     "ended_at": "2026-11-30T09:22:33Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "手"
+    },
+    {
+     "id": 46389833079,
+     "event": "push",
+     "created_at": "2026-11-30T09:22:02Z",
+     "started_at": "2026-11-30T09:22:02Z",
+     "ended_at": "2026-11-30T09:22:18Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "手"
+    },
     {
      "id": 46389561038,
      "event": "push",
@@ -3064,6 +3108,28 @@
   "claude-track-publish-v1.yml": {
    "label": "Claudeの予想の採点・公開",
    "runs": [
+    {
+     "id": 46389874020,
+     "event": "push",
+     "created_at": "2026-11-30T09:22:18Z",
+     "started_at": "2026-11-30T09:22:18Z",
+     "ended_at": "2026-11-30T09:22:39Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "手"
+    },
+    {
+     "id": 46389833103,
+     "event": "push",
+     "created_at": "2026-11-30T09:22:02Z",
+     "started_at": "2026-11-30T09:22:02Z",
+     "ended_at": "2026-11-30T09:22:19Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "手"
+    },
     {
      "id": 46389561346,
      "event": "push",
