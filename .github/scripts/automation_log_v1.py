@@ -13,6 +13,7 @@ TRACKED = [  # workflow file, label
     ("claude-race-data-v1.yml", "出馬表の取得"),
     ("baba-going-live-v1.yml", "馬場の朝の予測"),
     ("step1-factors-v1.yml", "STEP1の補助データの作成"),
+    ("upcoming-schedule-update-v1.yml", "開催日程の自動登録"),
     ("going-labels-update-v1.yml", "新しいレースの追加取得"),
     ("derived-refresh-v1.yml", "各ページ・予想の数字の作り直し（週次）"),
     ("baba-data-refresh-v1.yml", "馬場の学習データの更新（週次）"),

@@ -1,0 +1,37 @@
+name: Update upcoming race schedule v1
+on:
+  schedule:
+    - cron: '40 21 * * *'   # 毎日 06:40 JST（保険。遅れても可）
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: upcoming-schedule-update-v1
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install -q requests beautifulsoup4
+      - name: JRA開催日程から今後2週間分を登録
+        run: python3 .github/scripts/update_upcoming_schedule_v1.py
+      - name: 形式の検査
+        run: |
+          python3 - <<'PY'
+          import json,re
+          d=json.load(open('docs/data/upcoming_schedule.json',encoding='utf-8'))
+          ds=[x['date'] for x in d['days']]
+          assert ds==sorted(set(ds)), 'dates must be sorted/unique'
+          for x in d['days']:
+              for r in x['races']:
+                  assert re.fullmatch(r'\d{2}:\d{2}',r['post_time']) and r['source_url'].startswith('https://www.jra.go.jp/')
+          print('ok',len(ds))
+          PY
+      - name: 変更があれば保存
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/upcoming_schedule.json
+          git diff --cached --quiet && { echo 変更なし; exit 0; }
+          git commit -m "chore: 開催日程を自動登録"
+          git pull --rebase -q origin main && git push origin HEAD:main
