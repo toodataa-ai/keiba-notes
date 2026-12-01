@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mode": "local_daily_shadow_public_view",
   "production_effect": false,
-  "updated_at": "2026-12-01T20:08:57+09:00",
+  "updated_at": "2026-12-02T06:13:33+09:00",
   "model_version": "local-daily-shadow-v0.1",
   "notice": "地方競馬Shadowは研究用です。JRA正式予想・正式成績には直接反映しません。発走前predictionは結果確定後も改変しません。",
   "venues": [
@@ -53812,13 +53812,13 @@
       "distance": 900,
       "class": "こも掛け特別Ｃ１一",
       "scheduled_start_at": "2026-12-01T20:40:00+09:00",
-      "status": "predicted",
+      "status": "reviewed",
       "model_version": "local-daily-shadow-v0.1",
       "information_cutoff_at": "2026-12-01T20:07:39+09:00",
       "proof_commit": "733013bd1f591c5ea24084cfd0319b242779a642",
       "prediction_path": "data/local-racing-shadow/predictions/2026-12-01/20261201-kanazawa-12.json",
-      "result_path": null,
-      "review_path": null,
+      "result_path": "data/local-racing-shadow/results/2026-12-01/20261201-kanazawa-12.json",
+      "review_path": "data/local-racing-shadow/reviews/2026-12-01/20261201-kanazawa-12.json",
       "preview": {
         "top_pick": {
           "horse_no": 5,
@@ -53837,13 +53837,13 @@
       "distance": 1800,
       "class": "宮前坂賞Ｂ３一選抜特別",
       "scheduled_start_at": "2026-12-01T20:50:00+09:00",
-      "status": "predicted",
+      "status": "reviewed",
       "model_version": "local-daily-shadow-v0.1",
       "information_cutoff_at": "2026-12-01T20:07:36+09:00",
       "proof_commit": "733013bd1f591c5ea24084cfd0319b242779a642",
       "prediction_path": "data/local-racing-shadow/predictions/2026-12-01/20261201-oi-12.json",
-      "result_path": null,
-      "review_path": null,
+      "result_path": "data/local-racing-shadow/results/2026-12-01/20261201-oi-12.json",
+      "review_path": "data/local-racing-shadow/reviews/2026-12-01/20261201-oi-12.json",
       "preview": {
         "top_pick": {
           "horse_no": 5,
@@ -54653,6 +54653,23 @@
       },
       "findings": [],
       "path": "data/local-racing-shadow/analysis/2026-11-30-summary.json"
+    },
+    {
+      "date": "2026-12-01",
+      "scope": "predictions_with_valid_proof_only",
+      "reviewed_races": 2,
+      "summary": {
+        "reviewed": 2,
+        "evaluable": 2,
+        "top_pick_wins": 1,
+        "top_pick_top3": 1,
+        "win_rate": 0.5,
+        "top3_rate": 0.5,
+        "mean_absolute_top_pick_rank_error": 2.0,
+        "small_sample_warning": true
+      },
+      "findings": [],
+      "path": "data/local-racing-shadow/analysis/2026-12-01-summary.json"
     }
   ],
   "daily_coverage": [
@@ -55322,6 +55339,13 @@
       "verified_settlement_count": 47,
       "status": "SUCCESS",
       "path": "data/local-racing-shadow/closure/2026-11-30-postrace-closure.json"
+    },
+    {
+      "date": "2026-12-01",
+      "official_cancellation_count": 0,
+      "verified_settlement_count": 2,
+      "status": "SUCCESS",
+      "path": "data/local-racing-shadow/closure/2026-12-01-postrace-closure.json"
     }
   ]
 }

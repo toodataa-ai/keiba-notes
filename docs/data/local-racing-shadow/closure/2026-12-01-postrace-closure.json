@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "status": "SUCCESS",
+  "official_result_count": 2,
+  "official_cancellation_count": 0,
+  "verified_settlement_count": 2,
+  "verified_at": "2026-12-02T06:12:05+09:00",
+  "cancelled_races": {},
+  "verified_payouts": {
+    "20261201-kanazawa-12": {
+      "status": "VERIFIED_OFFICIAL_PAYOUT",
+      "refund_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_babaCode=22&k_raceDate=2026%2F12%2F01",
+      "winner_payouts": [
+        {
+          "horse_no": 5,
+          "amount_yen_per_100": 120
+        }
+      ],
+      "prediction_sha256": "febe514074b32e1fc371a2ce3d98ab8ff12862606302fb5f979acf8876a67ed5",
+      "proof_commit": "733013bd1f591c5ea24084cfd0319b242779a642",
+      "result_sha256": "4c66ef98ab18d6179d37b574a856c705add5b8d521c3970442b3a6ae14a86d61",
+      "review_sha256": "8009aa63e56bca431c193374330e8ba6270713e727db2c5bab1b642bf0e93f50"
+    },
+    "20261201-oi-12": {
+      "status": "VERIFIED_OFFICIAL_PAYOUT",
+      "refund_source_url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RefundMoneyList?k_babaCode=20&k_raceDate=2026%2F12%2F01",
+      "winner_payouts": [
+        {
+          "horse_no": 1,
+          "amount_yen_per_100": 160
+        }
+      ],
+      "prediction_sha256": "e36503667f29b055bd4b5a2bab7e527438391beb8a80bd41681367056b89a9cd",
+      "proof_commit": "733013bd1f591c5ea24084cfd0319b242779a642",
+      "result_sha256": "962d0c0a62880724378a4cdbd72f020f67e065400b9bd0bdd2ed9a3cb9ffab9b",
+      "review_sha256": "bae39f6f71371006fceeddef686a148fd318fd414ee6716032f4ca3758d70c30"
+    }
+  },
+  "reconciliation": {
+    "expected_predictions": 2,
+    "verified_review_ids": [
+      "20261201-kanazawa-12",
+      "20261201-oi-12"
+    ],
+    "official_cancelled_ids": [],
+    "unresolved_ids": [],
+    "complete": true
+  }
+}
