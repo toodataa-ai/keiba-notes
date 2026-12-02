@@ -1,12 +1,23 @@
 {
  "schema_version": 2,
- "generated_at": "2026-12-02T17:35:26+00:00",
+ "generated_at": "2026-12-02T18:18:00+00:00",
  "keep_days": 14,
  "note": "GitHub Actionsの実行記録（開始・終了時刻は実際の値、UTC）。ClaudeのT2/T3・ChatGPTの手動実行は含まない。by＝G:GitHub定時／H:Haiku起動役／O:Opusタスク／手:手動・復旧・push。",
  "workflows": {
   "baba-forecast-archive-v1.yml": {
    "label": "予報・馬場ページの保存",
    "runs": [
+    {
+     "id": 46928040630,
+     "event": "schedule",
+     "created_at": "2026-12-02T16:43:01Z",
+     "started_at": "2026-12-02T16:43:01Z",
+     "ended_at": "2026-12-02T16:43:28Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "G"
+    },
     {
      "id": 46847237645,
      "event": "workflow_dispatch",
@@ -655,23 +666,23 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "H"
-    },
-    {
-     "id": 44786107501,
-     "event": "schedule",
-     "created_at": "2026-11-20T17:44:04Z",
-     "started_at": "2026-11-20T17:44:04Z",
-     "ended_at": "2026-11-20T17:44:31Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
     }
    ]
   },
   "local-racing-shadow-postrace.yml": {
    "label": "地方競馬：前日の回顧",
    "runs": [
+    {
+     "id": 46929646264,
+     "event": "schedule",
+     "created_at": "2026-12-02T16:53:50Z",
+     "started_at": "2026-12-02T16:53:50Z",
+     "ended_at": "2026-12-02T16:57:17Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "G"
+    },
     {
      "id": 46746080292,
      "event": "workflow_dispatch",
@@ -1982,6 +1993,17 @@
    "label": "各ページ・予想の数字の作り直し（週次）",
    "runs": [
     {
+     "id": 46930318440,
+     "event": "schedule",
+     "created_at": "2026-12-02T16:58:34Z",
+     "started_at": "2026-12-02T16:58:34Z",
+     "ended_at": "2026-12-02T17:05:07Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "G"
+    },
+    {
      "id": 45547161880,
      "event": "schedule",
      "created_at": "2026-11-25T04:29:49Z",
@@ -2020,6 +2042,18 @@
   "baba-data-refresh-v1.yml": {
    "label": "馬場の学習データの更新（週次）",
    "runs": [
+    {
+     "id": 46930949024,
+     "event": "schedule",
+     "created_at": "2026-12-02T17:02:28Z",
+     "started_at": "2026-12-02T17:02:28Z",
+     "ended_at": "2026-12-02T17:07:49Z",
+     "status": "completed",
+     "conclusion": "failure",
+     "attempt": 1,
+     "by": "G",
+     "fail_kind": ""
+    },
     {
      "id": 45511798089,
      "event": "workflow_dispatch",
