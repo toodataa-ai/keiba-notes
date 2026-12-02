@@ -7,6 +7,8 @@
 <title>サイト利用状況・過去閲覧推移｜AIによる競馬予想研究所</title>
 <link rel="stylesheet" href="usage-analytics.css?v=1">
 <script src="usage-analytics.js?v=20261106-zero-fill-latest" defer></script>
+<style>.owner-box{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:#1d2028}.owner-box button{padding:8px 14px;border:0;border-radius:8px;background:#17171a;color:#fff;font:inherit;cursor:pointer}.owner-box button[hidden]{display:none}</style>
+<script src="owner-toggle.js?v=1" defer></script>
 </head>
 <body>
 <header class="hero"><div class="wrap">
@@ -16,6 +18,7 @@
 </div></header>
 <main class="wrap">
 <p id="status" class="status" role="status">集計先を確認しています…</p>
+<div id="ownerBox" class="status owner-box"><span id="ownerState" role="status">この端末の設定を確認しています…</span><button type="button" id="ownerToggle" hidden></button></div>
 <section aria-label="閲覧カウンター" class="grid">
 <article class="stat"><h2>今日のページ表示</h2><strong id="pvToday">—</strong><small>PV・日本時間</small></article>
 <article class="stat"><h2>累計ページ表示</h2><strong id="pvTotal">—</strong><small>計測開始以降のPV</small></article>
