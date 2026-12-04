@@ -1,12 +1,23 @@
 {
  "schema_version": 2,
- "generated_at": "2026-12-04T19:04:14+00:00",
+ "generated_at": "2026-12-04T21:11:54+00:00",
  "keep_days": 14,
  "note": "GitHub Actionsの実行記録（開始・終了時刻は実際の値、UTC）。ClaudeのT2/T3・ChatGPTの手動実行は含まない。by＝G:GitHub定時／H:Haiku起動役／O:Opusタスク／手:手動・復旧・push。",
  "workflows": {
   "baba-forecast-archive-v1.yml": {
    "label": "予報・馬場ページの保存",
    "runs": [
+    {
+     "id": 47426022445,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-04T21:10:50Z",
+     "started_at": "2026-12-04T21:10:50Z",
+     "ended_at": "2026-12-04T21:11:18Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "H"
+    },
     {
      "id": 47391697348,
      "event": "schedule",
@@ -655,23 +666,23 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "G"
-    },
-    {
-     "id": 44970036454,
-     "event": "schedule",
-     "created_at": "2026-11-22T01:08:36Z",
-     "started_at": "2026-11-22T01:08:36Z",
-     "ended_at": "2026-11-22T01:08:59Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
     }
    ]
   },
   "local-racing-shadow-postrace.yml": {
    "label": "地方競馬：前日の回顧",
    "runs": [
+    {
+     "id": 47426032015,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-04T21:10:54Z",
+     "started_at": "2026-12-04T21:10:54Z",
+     "ended_at": null,
+     "status": "in_progress",
+     "conclusion": null,
+     "attempt": 1,
+     "by": "H"
+    },
     {
      "id": 47318554730,
      "event": "schedule",
@@ -1048,6 +1059,17 @@
   "local-racing-shadow-prerace-generic.yml": {
    "label": "地方競馬：予想の固定",
    "runs": [
+    {
+     "id": 47426041481,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-04T21:10:58Z",
+     "started_at": "2026-12-04T21:10:58Z",
+     "ended_at": null,
+     "status": "pending",
+     "conclusion": null,
+     "attempt": 1,
+     "by": "H"
+    },
     {
      "id": 47322958462,
      "event": "schedule",
@@ -1792,6 +1814,17 @@
   "going-labels-update-v1.yml": {
    "label": "新しいレースの追加取得",
    "runs": [
+    {
+     "id": 47426012566,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-04T21:10:47Z",
+     "started_at": "2026-12-04T21:10:47Z",
+     "ended_at": null,
+     "status": "in_progress",
+     "conclusion": null,
+     "attempt": 1,
+     "by": "H"
+    },
     {
      "id": 47317736925,
      "event": "schedule",
@@ -3238,6 +3271,17 @@
   "claude-track-publish-v1.yml": {
    "label": "Claudeの予想の採点・公開",
    "runs": [
+    {
+     "id": 47408503270,
+     "event": "schedule",
+     "created_at": "2026-12-04T19:27:33Z",
+     "started_at": "2026-12-04T19:27:33Z",
+     "ended_at": "2026-12-04T19:27:57Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "G"
+    },
     {
      "id": 47110237100,
      "event": "schedule",
