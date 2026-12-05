@@ -20,8 +20,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   step2:
-    # main への push では何もしない（公開は手動起動のみ）。テスト用ブランチの push は公開しない試走。
-    if: github.event_name == 'workflow_dispatch' || github.ref_name == 'jra-step1-direct-test'
+    # main の明示承認付き当日リクエスト変更のみ公開。テストブランチは従来通り試走。
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == 'main' || github.ref_name == 'jra-step1-direct-test'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -30,21 +30,53 @@ jobs:
           ref: ${{ github.event_name == 'workflow_dispatch' && 'main' || github.sha }}
           fetch-depth: 0
           persist-credentials: true
+      - name: Select explicitly authorized changed requests
+        id: select
+        if: github.event_name == 'push' && github.ref_name == 'main'
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, pathlib, re, subprocess
+          now=dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
+          today=now.date().isoformat()
+          before,after=os.environ['BEFORE'],os.environ['AFTER']
+          paths=subprocess.check_output(['git','diff','--name-only','--diff-filter=AM',before,after,'--','.github/requests/jra-step1-direct-v1/'],text=True).splitlines()
+          published={x['id'] for x in json.loads(pathlib.Path('docs/data/races.json').read_text())['races']}
+          selected=[]
+          for path in paths:
+              if not re.fullmatch(r'\.github/requests/jra-step1-direct-v1/20\d{2}-\d{2}-\d{2}-[a-z0-9-]+\.json',path): continue
+              req=json.loads(pathlib.Path(path).read_text())
+              race=req['race']; rid=race['slug']
+              if req.get('auto_publish') is not True or req.get('route')!='step1-direct-v1': continue
+              if pathlib.Path(path).stem!=rid or rid[:10]!=today or rid in published: continue
+              if dt.datetime.fromisoformat(race['start_at'])<=now: continue
+              if req['step1_path']!='e2e_validation/step1/'+rid+'.json': raise ValueError('invalid STEP1 path: '+rid)
+              selected.append((race['start_at'],rid))
+          ids=' '.join(rid for _,rid in sorted(selected))
+          print('AUTHORIZED_TODAY_IDS',ids)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('race_ids='+ids,file=f)
+          PY
       - uses: actions/setup-node@v4
+        if: github.event_name != 'push' || github.ref_name != 'main' || steps.select.outputs.race_ids != ''
         with:
           node-version: '22'
       - uses: actions/setup-python@v5
+        if: github.event_name != 'push' || github.ref_name != 'main' || steps.select.outputs.race_ids != ''
         with:
           python-version: '3.12'
       - name: Install approved renderer and readers
+        if: github.event_name != 'push' || github.ref_name != 'main' || steps.select.outputs.race_ids != ''
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk poppler-utils
           python3 -m pip install -q requests beautifulsoup4 weasyprint==68.0 pymupdf==1.26.4
-      - name: Run each race (dry run unless manually dispatched)
+      - name: Run each race (publish only on authorized main or manual dispatch)
+        if: github.event_name != 'push' || github.ref_name != 'main' || steps.select.outputs.race_ids != ''
         env:
-          RACE_IDS: ${{ inputs.race_ids }}
-          MODE: ${{ github.event_name == 'workflow_dispatch' && 'publish' || 'dry' }}
+          RACE_IDS: ${{ github.event_name == 'workflow_dispatch' && inputs.race_ids || steps.select.outputs.race_ids }}
+          MODE: ${{ (github.event_name == 'workflow_dispatch' || github.ref_name == 'main') && 'publish' || 'dry' }}
         run: |
           set -uo pipefail
           if [[ "$MODE" == dry ]]; then
