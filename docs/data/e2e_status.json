@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T11:27:21+00:00",
+  "generated_at": "2026-12-05T12:16:52+00:00",
   "mode": "report_only",
   "case_counts": {
-    "strict": 40,
+    "strict": 43,
     "historical_replay": 0,
     "synthetic": 0,
-    "prediction_entries": 40
+    "prediction_entries": 43
   },
   "versions": {
     "v3.12": {
@@ -57,11 +57,11 @@
     },
     "v3.13": {
       "all_non_synthetic": {
-        "cases": 36,
-        "honmei_win_rate": 0.25,
-        "honmei_top3_rate": 0.5,
-        "top3_marks_capture_rate": 0.453704,
-        "winner_in_top3_marks_rate": 0.611111,
+        "cases": 39,
+        "honmei_win_rate": 0.230769,
+        "honmei_top3_rate": 0.461538,
+        "top3_marks_capture_rate": 0.435897,
+        "winner_in_top3_marks_rate": 0.589744,
         "winner_mean_rank": null,
         "winner_mrr": null,
         "win_brier": null,
@@ -69,21 +69,21 @@
         "top3_brier": null,
         "going_log_loss": null,
         "pace_log_loss": null,
-        "stake_yen": 105100,
+        "stake_yen": 109700,
         "payout_yen": 66090,
-        "roi_pct": 62.883,
-        "bet_cases": 36,
+        "roi_pct": 60.246,
+        "bet_cases": 39,
         "probability_cases": {
           "win": 0,
           "top3": 0
         }
       },
       "strict": {
-        "cases": 36,
-        "honmei_win_rate": 0.25,
-        "honmei_top3_rate": 0.5,
-        "top3_marks_capture_rate": 0.453704,
-        "winner_in_top3_marks_rate": 0.611111,
+        "cases": 39,
+        "honmei_win_rate": 0.230769,
+        "honmei_top3_rate": 0.461538,
+        "top3_marks_capture_rate": 0.435897,
+        "winner_in_top3_marks_rate": 0.589744,
         "winner_mean_rank": null,
         "winner_mrr": null,
         "win_brier": null,
@@ -91,10 +91,10 @@
         "top3_brier": null,
         "going_log_loss": null,
         "pace_log_loss": null,
-        "stake_yen": 105100,
+        "stake_yen": 109700,
         "payout_yen": 66090,
-        "roi_pct": 62.883,
-        "bet_cases": 36,
+        "roi_pct": 60.246,
+        "bet_cases": 39,
         "probability_cases": {
           "win": 0,
           "top3": 0
@@ -169,7 +169,7 @@
   "coverage": {
     "strict_probability_win_cases": 0,
     "strict_probability_top3_cases": 0,
-    "strict_bet_cases": 40
+    "strict_bet_cases": 43
   },
   "errors": [],
   "entries": [
@@ -1757,6 +1757,126 @@
       "metrics": {
         "honmei_win": 1,
         "honmei_top3": 1,
+        "top3_marks_capture": 0.333333,
+        "winner_in_top3_marks": 1,
+        "winner_rank": null,
+        "winner_mrr": null,
+        "stake_yen": 400,
+        "payout_yen": 0,
+        "roi_pct": 0.0,
+        "going_log_loss": null,
+        "pace_log_loss": null,
+        "win_brier": null,
+        "win_log_loss": null,
+        "top3_brier": null,
+        "win_probability_coverage": false,
+        "top3_probability_coverage": false
+      }
+    },
+    {
+      "race_id": "2026-12-05-hida-stakes",
+      "date": "2026-12-05",
+      "venue": "中京",
+      "surface": "turf",
+      "race": "飛騨ステークス",
+      "grade": "prospective_strict",
+      "version": "v3.13",
+      "prediction_path": "e2e_validation/predictions/2026-12-05-hida-stakes/v3.15-run47467431160-attempt1-sealed.json",
+      "proof": {
+        "grade": "prospective_strict",
+        "proof_commit": "b91a316a63797c16b4789157588082a07df320a9",
+        "proof_commit_at": "2026-12-05T02:28:52+00:00",
+        "read_from_proof_commit": true
+      },
+      "manifest": {
+        "present": true,
+        "valid": true,
+        "path": "e2e_validation/manifests/v3.13.json",
+        "component_count": 104
+      },
+      "metrics": {
+        "honmei_win": 0,
+        "honmei_top3": 0,
+        "top3_marks_capture": 0.333333,
+        "winner_in_top3_marks": 0,
+        "winner_rank": null,
+        "winner_mrr": null,
+        "stake_yen": 2800,
+        "payout_yen": 0,
+        "roi_pct": 0.0,
+        "going_log_loss": null,
+        "pace_log_loss": null,
+        "win_brier": null,
+        "win_log_loss": null,
+        "top3_brier": null,
+        "win_probability_coverage": false,
+        "top3_probability_coverage": false
+      }
+    },
+    {
+      "race_id": "2026-12-05-naruo-kinen",
+      "date": "2026-12-05",
+      "venue": "阪神",
+      "surface": "turf",
+      "race": "鳴尾記念",
+      "grade": "prospective_strict",
+      "version": "v3.13",
+      "prediction_path": "e2e_validation/predictions/2026-12-05-naruo-kinen/v3.15-run47467431160-attempt1-sealed.json",
+      "proof": {
+        "grade": "prospective_strict",
+        "proof_commit": "36dfdad941f3aea022df4aac80bd004c0fc597a8",
+        "proof_commit_at": "2026-12-05T02:33:30+00:00",
+        "read_from_proof_commit": true
+      },
+      "manifest": {
+        "present": true,
+        "valid": true,
+        "path": "e2e_validation/manifests/v3.13.json",
+        "component_count": 104
+      },
+      "metrics": {
+        "honmei_win": 0,
+        "honmei_top3": 0,
+        "top3_marks_capture": 0.0,
+        "winner_in_top3_marks": 0,
+        "winner_rank": null,
+        "winner_mrr": null,
+        "stake_yen": 1400,
+        "payout_yen": 0,
+        "roi_pct": 0.0,
+        "going_log_loss": null,
+        "pace_log_loss": null,
+        "win_brier": null,
+        "win_log_loss": null,
+        "top3_brier": null,
+        "win_probability_coverage": false,
+        "top3_probability_coverage": false
+      }
+    },
+    {
+      "race_id": "2026-12-05-stayers-stakes",
+      "date": "2026-12-05",
+      "venue": "中山",
+      "surface": "turf",
+      "race": "スポーツニッポン賞ステイヤーズステークス",
+      "grade": "prospective_strict",
+      "version": "v3.13",
+      "prediction_path": "e2e_validation/predictions/2026-12-05-stayers-stakes/v3.15-run47467431160-attempt1-sealed.json",
+      "proof": {
+        "grade": "prospective_strict",
+        "proof_commit": "063118acb55cd5c33226365b09e35f2d6639ec58",
+        "proof_commit_at": "2026-12-05T02:37:19+00:00",
+        "read_from_proof_commit": true
+      },
+      "manifest": {
+        "present": true,
+        "valid": true,
+        "path": "e2e_validation/manifests/v3.13.json",
+        "component_count": 104
+      },
+      "metrics": {
+        "honmei_win": 0,
+        "honmei_top3": 0,
         "top3_marks_capture": 0.333333,
         "winner_in_top3_marks": 1,
         "winner_rank": null,
