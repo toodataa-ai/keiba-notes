@@ -14,6 +14,9 @@ UNMARKED='－'
 MARKS=('◎','○','▲','△','×',UNMARKED)
 GRADES=('A+','A','B+','B','B-','C+','C')
 REPLACE=[
+ # Decode only the primary official card; keep odds collector decoding unchanged.
+ (" raw,soup=load(race['official'])",
+  " raw,soup=load_official_card(race['official'])"),
  # 2026-12-06 user-authorized execution-only current going fix; preserve sealed base.
  (r""" require('良' in text(tables[0]) or '稍重' in text(tables[0]) or '重' in text(tables[0]),'official going unavailable')
  m=re.search(r'(?:芝|ダート)\s*(良|稍重|重|不良)',text(tables[0]))
@@ -38,6 +41,20 @@ REPLACE=[
 ]
 def require(ok,msg):
  if not ok:raise RuntimeError('BLOCKER step1-direct: '+msg)
+def decode_official_card(raw):
+ # JRA legacy Shift_JIS/Windows-31J and UTF-8 must not be guessed by bs4
+ # (the observed Nakayama response was interpreted as a non-Japanese codec).
+ from bs4 import BeautifulSoup
+ candidates={}
+ for encoding in ('utf-8-sig','cp932','euc_jp'):
+  try:decoded=raw.decode(encoding,errors='strict')
+  except UnicodeDecodeError:continue
+  if '出馬表' in decoded and '発走時刻' in decoded and '天候' in decoded:
+   candidates[decoded]=encoding
+ require(len(candidates)==1,'official Japanese card encoding missing or ambiguous')
+ decoded,encoding=next(iter(candidates.items()))
+ return BeautifulSoup(decoded,'html.parser'),encoding
+
 def extract_official_going(soup, table, race):
  # Current race header only. Past-performance table cells are never a source.
  # NFKC handles full-width date, distance, punctuation and race numbers.
@@ -45,7 +62,13 @@ def extract_official_going(soup, table, race):
  def norm(t):return re.sub(r'\s+',' ',unicodedata.normalize('NFKC',t)).strip()
  from bs4 import NavigableString, Tag, Comment
  pieces=[]
- for x in reversed(list(table.previous_elements)):
+ first_number=table.select_one('td.num')
+ require(first_number is not None,'official first horse row missing')
+ anchor=first_number.find_parent('tr')
+ require(anchor is not None,'official first horse row structure')
+ # The JRA outer table can contain the current metadata before the actual horse rows.
+ # Read only the prefix before the first horse row, excluding all historical runs.
+ for x in reversed(list(anchor.previous_elements)):
   if isinstance(x,Comment):continue
   if isinstance(x,NavigableString):
    if x.parent.name not in ('script','style','noscript'):pieces.append(str(x))
@@ -63,9 +86,6 @@ def extract_official_going(soup, table, race):
  heading_numbers={int(x) for x in re.findall(identity,header)}
  block_re=day+r'\s*(?:\([^)]*\))?\s*'+meeting+r'\s*発走時刻\s*:?\s*(\d{1,2})時\s*(\d{1,2})分'
  hits=list(re.finditer(block_re,header))
- if len(hits)!=1:
-  print('OFFICIAL_GOING_HEADER_DIAGNOSTIC',repr(header[-3500:]),'match_count',len(hits),flush=True)
-  print('OFFICIAL_GOING_HEADER_TAGS',[(x.name,x.get('class'),x.get('id')) for x in list(table.find_all_previous(['h1','h2','h3','section','header']))[:15]],flush=True)
  require(len(hits)==1,'official current race header missing or ambiguous')
  match=hits[0]
  # A changed post time must be reconciled, never silently accepted.
@@ -95,11 +115,16 @@ def test_official_going():
  for venue,name,surface,dist,going,minute,meeting in cases:
   race=dict(venue=venue,name=name,surface=surface,distance_m=dist,race_no=11,start_at=f'2026-12-06T15:{minute:02d}:00+09:00')
   heading=f'2026年12月6日（日曜）{meeting}回{venue}2日 11レース'
-  html=f'<h1>出馬表{heading}</h1><div>2026年12月6日（日曜） {meeting}回{venue}2日 発走時刻：15時{minute}分</div><ul><li>天候<span>曇</span></li><li>{surface}<span>{going}</span></li></ul><h2>{name}</h2><p>コース：{dist:,}メートル（{surface}・右）</p><table><tr><td>前走 芝 良 ダート 稍重</td></tr></table>'
+  html=f'<h1>出馬表{heading}</h1><div>2026年12月6日（日曜） {meeting}回{venue}2日 発走時刻：15時{minute}分</div><ul><li>天候<span>曇</span></li><li>{surface}<span>{going}</span></li></ul><h2>{name}</h2><p>コース：{dist:,}メートル（{surface}・右）</p><table><tr><td class="num">1</td><td>前走 芝 良 ダート 稍重</td></tr></table>'
   def check(markup,ctx):
    soup=BeautifulSoup(markup,'html.parser')
    return extract_official_going(soup,soup.select_one('table'),ctx)
   require(check(html,race)==going,'official going regression: '+venue)
+  # Exercise UTF-8 and Windows-31J bytes, including a header inside the outer table.
+  wrapped='<table><tr><td>'+html.split('<table>',1)[0]+'</td></tr>'+html.split('<table>',1)[1]
+  for codec in ('utf-8','cp932'):
+   decoded,detected=decode_official_card(wrapped.encode(codec))
+   require(extract_official_going(decoded,decoded.select_one('table'),race)==going,'encoded outer-table header regression: '+venue+' '+codec)
   icon_html=html.replace(heading,heading.replace(' 11レース','')).replace('<h2>', '<img alt="11レース"><h2>')
   require(check(icon_html,race)==going,'official race icon regression: '+venue)
   try:check(icon_html.replace('alt="11レース"','alt="12レース"'),race)
@@ -110,7 +135,7 @@ def test_official_going():
    try:check(bad,ctx)
    except RuntimeError:continue
    raise RuntimeError('BLOCKER going negative fixture accepted '+venue)
- print('PASS_STEP1_DIRECT_CURRENT_GOING_HEADER_FIXTURES 8 positives 36 negatives',flush=True)
+ print('PASS_STEP1_DIRECT_CURRENT_GOING_HEADER_FIXTURES 16 positives 36 negatives (UTF-8/CP932 and outer-table cases)',flush=True)
 
 def load_base():
  test_official_going()
@@ -121,6 +146,12 @@ def load_base():
  m=types.ModuleType('jra_gather_step1_direct_base');m.__file__=str(BASE)
  exec(compile(s,str(BASE),'exec'),m.__dict__)
  m.extract_official_going=extract_official_going
+ def load_official_card(url):
+  raw,_=m.load(url)
+  soup,encoding=decode_official_card(raw)
+  print('OFFICIAL_CARD_ENCODING_VERIFIED',encoding,flush=True)
+  return raw,soup
+ m.load_official_card=load_official_card
  original=m.rating_for
  def rating_for(p,prev,grade):
   # 9軸の評価は従来と同じ作り方。9番目（基礎能力）は保存した総合評価をそのまま使う
