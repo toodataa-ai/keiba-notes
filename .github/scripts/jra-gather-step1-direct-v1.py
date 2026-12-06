@@ -14,6 +14,12 @@ UNMARKED='－'
 MARKS=('◎','○','▲','△','×',UNMARKED)
 GRADES=('A+','A','B+','B','B-','C+','C')
 REPLACE=[
+ # 2026-12-06 user-authorized execution-only current going fix; preserve sealed base.
+ (r""" require('良' in text(tables[0]) or '稍重' in text(tables[0]) or '重' in text(tables[0]),'official going unavailable')
+ m=re.search(r'(?:芝|ダート)\s*(良|稍重|重|不良)',text(tables[0]))
+ return data,m.group(1) if m else '未確認',hashlib.sha256(raw).hexdigest()""",
+  """ going=extract_official_going(soup,tables[0],race)
+ return data,going,hashlib.sha256(raw).hexdigest()"""),
  # 勝率: 評価と印からの再計算をやめ、保存値を使う
  (""" vals=[gradew[h['overall_grade']]*markw[h['mark']] for h in scored]
  total=sum(vals)
@@ -32,13 +38,70 @@ REPLACE=[
 ]
 def require(ok,msg):
  if not ok:raise RuntimeError('BLOCKER step1-direct: '+msg)
+def extract_official_going(soup, table, race):
+ # Current race header only. Past-performance table cells are never a source.
+ # NFKC handles full-width date, distance, punctuation and race numbers.
+ import unicodedata
+ def norm(t):return re.sub(r'\s+',' ',unicodedata.normalize('NFKC',t)).strip()
+ pieces=[str(x) for x in reversed(table.find_all_previous(string=True))
+         if x.parent.name not in ('script','style','noscript')]
+ header=norm(' '.join(pieces))
+ d=datetime.fromisoformat(race['start_at'])
+ day=rf'{d.year}年\s*0?{d.month}月\s*0?{d.day}日'
+ meeting=rf'\d+回\s*{re.escape(race["venue"])}\s*\d+日'
+ # Heading binds the response to the requested date, venue and race number.
+ identity=day+r'\s*(?:\([^)]*\))?\s*'+meeting+rf'\s*{race["race_no"]}\s*レース'
+ require(re.search(identity,header),'official card date/venue/race number mismatch')
+ # The dated current-race metadata must precede the race's conditions.
+ block_re=day+r'\s*(?:\([^)]*\))?\s*'+meeting+r'\s*発走時刻\s*:?\s*(\d{1,2})時\s*(\d{1,2})分'
+ hits=list(re.finditer(block_re,header))
+ require(len(hits)==1,'official current race header missing or ambiguous')
+ match=hits[0]
+ # A changed post time must be reconciled, never silently accepted.
+ require((int(match[1]),int(match[2]))==(d.hour,d.minute),'official post time differs from fixed race context')
+ block=header[match.end():]
+ surface=race['surface']
+ require(surface in ('芝','ダート'),'unsupported official surface')
+ course=re.findall(r'コース\s*:?\s*([0-9,]+)\s*メートル\s*\(\s*(芝|ダート)',block)
+ require(len(course)==1 and (int(course[0][0].replace(',','')),course[0][1])==(race['distance_m'],surface),'official course or distance mismatch')
+ condition=block.split('コース',1)[0]
+ require(race['name'].replace(' ','') in condition.replace(' ',''),'official race name mismatch')
+ # Only labelled current weather/going in this bounded header qualifies.
+ observations=re.findall(r'天候\s*:?\s*(?:晴|曇|小雨|雨|小雪|雪|霧)\s*(芝|ダート)\s*:?\s*(不良|稍重|重|良)(?![好重良])',condition)
+ require(len(observations)==1 and observations[0][0]==surface,'official going unavailable or ambiguous')
+ return observations[0][1]
+
+def test_official_going():
+ from bs4 import BeautifulSoup
+ cases=[
+  ('中山','ラピスラズリステークス','芝',1200,'良',20,5),
+  ('阪神','りんくうステークス','ダート',1200,'不良',11,5),
+  ('中京','チャンピオンズカップ','ダート',1800,'重',40,4),
+  ('中京','チャンピオンズカップ','ダート',1800,'稍重',40,4)]
+ for venue,name,surface,dist,going,minute,meeting in cases:
+  race=dict(venue=venue,name=name,surface=surface,distance_m=dist,race_no=11,start_at=f'2026-12-06T15:{minute:02d}:00+09:00')
+  heading=f'2026年12月6日（日曜）{meeting}回{venue}2日 11レース'
+  html=f'<h1>出馬表{heading}</h1><div>2026年12月6日（日曜） {meeting}回{venue}2日 発走時刻：15時{minute}分</div><ul><li>天候<span>曇</span></li><li>{surface}<span>{going}</span></li></ul><h2>{name}</h2><p>コース：{dist:,}メートル（{surface}・右）</p><table><tr><td>前走 芝 良 ダート 稍重</td></tr></table>'
+  def check(markup,ctx):
+   soup=BeautifulSoup(markup,'html.parser')
+   return extract_official_going(soup,soup.select_one('table'),ctx)
+  require(check(html,race)==going,'official going regression: '+venue)
+  negatives=[(html,dict(race,race_no=12)),(html,dict(race,venue='東京')),(html,dict(race,start_at=race['start_at'].replace('12-06','12-05'))),(html,dict(race,distance_m=999)),(html,dict(race,surface='芝' if surface=='ダート' else 'ダート')),(html.replace(f'<li>{surface}<span>{going}</span></li>',''),race),(html.replace('天候','過去の天候').replace('過去の天候','未掲載'),race),(html.replace('</ul>',f'<li>天候 曇 {surface} 良</li></ul>'),race)]
+  for bad,ctx in negatives:
+   try:check(bad,ctx)
+   except RuntimeError:continue
+   raise RuntimeError('BLOCKER going negative fixture accepted '+venue)
+ print('PASS_STEP1_DIRECT_CURRENT_GOING_HEADER_FIXTURES 4 positives 32 negatives',flush=True)
+
 def load_base():
+ test_official_going()
  s=BASE.read_text(encoding='utf-8')
  for old,new in REPLACE:
   require(s.count(old)==1,'base adapter changed: '+old[:60])
   s=s.replace(old,new)
  m=types.ModuleType('jra_gather_step1_direct_base');m.__file__=str(BASE)
  exec(compile(s,str(BASE),'exec'),m.__dict__)
+ m.extract_official_going=extract_official_going
  original=m.rating_for
  def rating_for(p,prev,grade):
   # 9軸の評価は従来と同じ作り方。9番目（基礎能力）は保存した総合評価をそのまま使う
