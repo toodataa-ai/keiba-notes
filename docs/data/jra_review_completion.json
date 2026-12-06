@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T12:16:55.759988+00:00",
+  "generated_at": "2026-12-06T10:10:37.169672+00:00",
   "policy": {
     "formal_grade_a_independent_of_research": true,
     "never_reconstruct_missing_prerace_experience": true,
@@ -11,12 +11,12 @@
   "latest_formal_prompt_version": "v3.13",
   "formal_grade_a": {
     "passed": true,
-    "validated_case_count": 43,
+    "validated_case_count": 46,
     "errors": []
   },
   "shadow_research": {
     "state": "evidence_incomplete",
-    "prerace_evidence_gap_count": 42,
+    "prerace_evidence_gap_count": 45,
     "evidence_gaps": [
       {
         "race_id": "2026-10-10-mimuro-stakes",
@@ -266,6 +266,24 @@
       },
       {
         "race_id": "2026-12-05-stayers-stakes",
+        "version": "v3.13",
+        "cause": "race_context.race_category is required",
+        "source": "sealed_prediction_missing_prerace_fields"
+      },
+      {
+        "race_id": "2026-12-06-champions-cup",
+        "version": "v3.13",
+        "cause": "race_context.race_category is required",
+        "source": "sealed_prediction_missing_prerace_fields"
+      },
+      {
+        "race_id": "2026-12-06-lapis-lazuli-stakes",
+        "version": "v3.13",
+        "cause": "race_context.race_category is required",
+        "source": "sealed_prediction_missing_prerace_fields"
+      },
+      {
+        "race_id": "2026-12-06-rinku-stakes",
         "version": "v3.13",
         "cause": "race_context.race_category is required",
         "source": "sealed_prediction_missing_prerace_fields"
@@ -689,6 +707,56 @@
       ],
       "weekly_improvement_decision": "not_evaluated",
       "decision_reason": "all_registered_main_races_including_holiday_monday_must_be_reviewed_before_weekly_decision"
+    },
+    {
+      "meeting_id": "2026-12-05-to-2026-12-06",
+      "dates": [
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "registered_races": 6,
+      "expected_races": 6,
+      "formal_grade_a_review_state": "complete",
+      "races": [
+        {
+          "race_id": "2026-12-05-hida-stakes",
+          "date": "2026-12-05",
+          "formal_state": "complete",
+          "reasons": []
+        },
+        {
+          "race_id": "2026-12-05-naruo-kinen",
+          "date": "2026-12-05",
+          "formal_state": "complete",
+          "reasons": []
+        },
+        {
+          "race_id": "2026-12-05-stayers-stakes",
+          "date": "2026-12-05",
+          "formal_state": "complete",
+          "reasons": []
+        },
+        {
+          "race_id": "2026-12-06-rinku-stakes",
+          "date": "2026-12-06",
+          "formal_state": "complete",
+          "reasons": []
+        },
+        {
+          "race_id": "2026-12-06-champions-cup",
+          "date": "2026-12-06",
+          "formal_state": "complete",
+          "reasons": []
+        },
+        {
+          "race_id": "2026-12-06-lapis-lazuli-stakes",
+          "date": "2026-12-06",
+          "formal_state": "complete",
+          "reasons": []
+        }
+      ],
+      "weekly_improvement_decision": "no_change",
+      "decision_reason": "all_main_races_reviewed_but_insufficient_paired_e2e_evidence"
     }
   ]
 }

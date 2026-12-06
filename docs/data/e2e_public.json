@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T12:16:58.231820+00:00",
+  "generated_at": "2026-12-06T10:10:39.390256+00:00",
   "mode": "jra_e2e_shadow_public",
   "production_effect": false,
   "policy": {
@@ -29,7 +29,7 @@
   },
   "review_completion": {
     "schema_version": 1,
-    "generated_at": "2026-12-05T12:16:55.759988+00:00",
+    "generated_at": "2026-12-06T10:10:37.169672+00:00",
     "policy": {
       "formal_grade_a_independent_of_research": true,
       "never_reconstruct_missing_prerace_experience": true,
@@ -40,12 +40,12 @@
     "latest_formal_prompt_version": "v3.13",
     "formal_grade_a": {
       "passed": true,
-      "validated_case_count": 43,
+      "validated_case_count": 46,
       "errors": []
     },
     "shadow_research": {
       "state": "evidence_incomplete",
-      "prerace_evidence_gap_count": 42,
+      "prerace_evidence_gap_count": 45,
       "evidence_gaps": [
         {
           "race_id": "2026-10-10-mimuro-stakes",
@@ -295,6 +295,24 @@
         },
         {
           "race_id": "2026-12-05-stayers-stakes",
+          "version": "v3.13",
+          "cause": "race_context.race_category is required",
+          "source": "sealed_prediction_missing_prerace_fields"
+        },
+        {
+          "race_id": "2026-12-06-champions-cup",
+          "version": "v3.13",
+          "cause": "race_context.race_category is required",
+          "source": "sealed_prediction_missing_prerace_fields"
+        },
+        {
+          "race_id": "2026-12-06-lapis-lazuli-stakes",
+          "version": "v3.13",
+          "cause": "race_context.race_category is required",
+          "source": "sealed_prediction_missing_prerace_fields"
+        },
+        {
+          "race_id": "2026-12-06-rinku-stakes",
           "version": "v3.13",
           "cause": "race_context.race_category is required",
           "source": "sealed_prediction_missing_prerace_fields"
@@ -718,16 +736,871 @@
         ],
         "weekly_improvement_decision": "not_evaluated",
         "decision_reason": "all_registered_main_races_including_holiday_monday_must_be_reviewed_before_weekly_decision"
+      },
+      {
+        "meeting_id": "2026-12-05-to-2026-12-06",
+        "dates": [
+          "2026-12-05",
+          "2026-12-06"
+        ],
+        "registered_races": 6,
+        "expected_races": 6,
+        "formal_grade_a_review_state": "complete",
+        "races": [
+          {
+            "race_id": "2026-12-05-hida-stakes",
+            "date": "2026-12-05",
+            "formal_state": "complete",
+            "reasons": []
+          },
+          {
+            "race_id": "2026-12-05-naruo-kinen",
+            "date": "2026-12-05",
+            "formal_state": "complete",
+            "reasons": []
+          },
+          {
+            "race_id": "2026-12-05-stayers-stakes",
+            "date": "2026-12-05",
+            "formal_state": "complete",
+            "reasons": []
+          },
+          {
+            "race_id": "2026-12-06-rinku-stakes",
+            "date": "2026-12-06",
+            "formal_state": "complete",
+            "reasons": []
+          },
+          {
+            "race_id": "2026-12-06-champions-cup",
+            "date": "2026-12-06",
+            "formal_state": "complete",
+            "reasons": []
+          },
+          {
+            "race_id": "2026-12-06-lapis-lazuli-stakes",
+            "date": "2026-12-06",
+            "formal_state": "complete",
+            "reasons": []
+          }
+        ],
+        "weekly_improvement_decision": "no_change",
+        "decision_reason": "all_main_races_reviewed_but_insufficient_paired_e2e_evidence"
       }
     ]
   },
   "totals": {
-    "prospective_strict_races": 43,
+    "prospective_strict_races": 46,
     "historical_replay_races": 0,
-    "prospective_prediction_entries": 43,
-    "prospective_results_joined": 43
+    "prospective_prediction_entries": 46,
+    "prospective_results_joined": 46
   },
   "races": [
+    {
+      "race_id": "2026-12-06-rinku-stakes",
+      "date": "2026-12-06",
+      "venue": "阪神",
+      "surface": "dirt",
+      "race_name": "りんくうステークス",
+      "race_no": 11,
+      "grade": "prospective_strict",
+      "status": "reviewed",
+      "cutoff_at": "2026-12-06T15:10:00+09:00",
+      "case_path": "data/e2e-shadow/cases/2026-12-06-rinku-stakes/case.json",
+      "result_path": "data/e2e-shadow/results/2026-12-06-rinku-stakes.json",
+      "official_result_at": "2026-12-06T10:05:00Z",
+      "official_going": "不良",
+      "finish_order": [
+        9,
+        6,
+        12,
+        11,
+        1,
+        16,
+        4,
+        8,
+        2,
+        14,
+        13,
+        3,
+        10,
+        15,
+        7,
+        5
+      ],
+      "predictions": [
+        {
+          "version": "v3.13",
+          "generated_at": "2026-12-06T03:12:37.090Z",
+          "information_cutoff_at": "2026-12-06T03:12:37.090Z",
+          "sample_origin": null,
+          "race_no": 11,
+          "race_name": "りんくうステークス",
+          "marks": {
+            "win": 11,
+            "second": 6,
+            "third": 14
+          },
+          "pace": null,
+          "going_probabilities": {},
+          "step1_ranking": [],
+          "bets": [
+            {
+              "id": "B01",
+              "type": "三連複",
+              "selection": [
+                1,
+                11,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B02",
+              "type": "三連複",
+              "selection": [
+                1,
+                6,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B03",
+              "type": "三連複",
+              "selection": [
+                1,
+                6,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B04",
+              "type": "三連複",
+              "selection": [
+                1,
+                6,
+                8
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B05",
+              "type": "三連複",
+              "selection": [
+                1,
+                6,
+                9
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B06",
+              "type": "三連複",
+              "selection": [
+                1,
+                8,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B07",
+              "type": "三連複",
+              "selection": [
+                1,
+                8,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B08",
+              "type": "三連複",
+              "selection": [
+                1,
+                8,
+                9
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B09",
+              "type": "三連複",
+              "selection": [
+                1,
+                9,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B10",
+              "type": "三連複",
+              "selection": [
+                1,
+                9,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B11",
+              "type": "三連複",
+              "selection": [
+                6,
+                11,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B12",
+              "type": "三連複",
+              "selection": [
+                6,
+                8,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B13",
+              "type": "三連複",
+              "selection": [
+                6,
+                8,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B14",
+              "type": "三連複",
+              "selection": [
+                6,
+                8,
+                9
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B15",
+              "type": "三連複",
+              "selection": [
+                6,
+                9,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B16",
+              "type": "三連複",
+              "selection": [
+                6,
+                9,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B17",
+              "type": "三連複",
+              "selection": [
+                8,
+                11,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B18",
+              "type": "三連複",
+              "selection": [
+                8,
+                9,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B19",
+              "type": "三連複",
+              "selection": [
+                8,
+                9,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B20",
+              "type": "三連複",
+              "selection": [
+                9,
+                11,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B21",
+              "type": "馬単",
+              "selection": [
+                1,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B22",
+              "type": "馬単",
+              "selection": [
+                11,
+                1
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B23",
+              "type": "馬単",
+              "selection": [
+                11,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B24",
+              "type": "馬単",
+              "selection": [
+                11,
+                6
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B25",
+              "type": "馬単",
+              "selection": [
+                11,
+                8
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B26",
+              "type": "馬単",
+              "selection": [
+                11,
+                9
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B27",
+              "type": "馬単",
+              "selection": [
+                14,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B28",
+              "type": "馬単",
+              "selection": [
+                6,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B29",
+              "type": "馬単",
+              "selection": [
+                8,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B30",
+              "type": "馬単",
+              "selection": [
+                9,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B31",
+              "type": "馬連",
+              "selection": [
+                1,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B32",
+              "type": "馬連",
+              "selection": [
+                11,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B33",
+              "type": "馬連",
+              "selection": [
+                6,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B34",
+              "type": "馬連",
+              "selection": [
+                8,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B35",
+              "type": "馬連",
+              "selection": [
+                9,
+                11
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B36",
+              "type": "枠連",
+              "selection": [
+                1,
+                7
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B37",
+              "type": "三連単",
+              "selection": [
+                11,
+                1,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B38",
+              "type": "三連単",
+              "selection": [
+                11,
+                1,
+                6
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B39",
+              "type": "三連単",
+              "selection": [
+                11,
+                1,
+                8
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B40",
+              "type": "三連単",
+              "selection": [
+                11,
+                1,
+                9
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B41",
+              "type": "三連単",
+              "selection": [
+                11,
+                14,
+                1
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B42",
+              "type": "三連単",
+              "selection": [
+                11,
+                14,
+                6
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B43",
+              "type": "三連単",
+              "selection": [
+                11,
+                14,
+                8
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B44",
+              "type": "三連単",
+              "selection": [
+                11,
+                14,
+                9
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B45",
+              "type": "三連単",
+              "selection": [
+                11,
+                6,
+                1
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B46",
+              "type": "三連単",
+              "selection": [
+                11,
+                6,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B47",
+              "type": "三連単",
+              "selection": [
+                11,
+                6,
+                8
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B48",
+              "type": "三連単",
+              "selection": [
+                11,
+                6,
+                9
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B49",
+              "type": "三連単",
+              "selection": [
+                11,
+                8,
+                1
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B50",
+              "type": "三連単",
+              "selection": [
+                11,
+                8,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B51",
+              "type": "三連単",
+              "selection": [
+                11,
+                8,
+                6
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B52",
+              "type": "三連単",
+              "selection": [
+                11,
+                8,
+                9
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B53",
+              "type": "三連単",
+              "selection": [
+                11,
+                9,
+                1
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B54",
+              "type": "三連単",
+              "selection": [
+                11,
+                9,
+                14
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B55",
+              "type": "三連単",
+              "selection": [
+                11,
+                9,
+                6
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B56",
+              "type": "三連単",
+              "selection": [
+                11,
+                9,
+                8
+              ],
+              "stake_yen": 100
+            }
+          ],
+          "proof_commit": "6286db25c24f2383ee7742ed13399fe525f28812",
+          "prompt_manifest": null,
+          "prediction_path": "data/e2e-shadow/predictions/2026-12-06-rinku-stakes/v3.15-run47601813005-attempt1-sealed.json",
+          "source_prediction_path": "e2e_validation/predictions/2026-12-06-rinku-stakes/v3.15-run47601813005-attempt1-sealed.json"
+        }
+      ]
+    },
+    {
+      "race_id": "2026-12-06-lapis-lazuli-stakes",
+      "date": "2026-12-06",
+      "venue": "中山",
+      "surface": "turf",
+      "race_name": "ラピスラズリステークス",
+      "race_no": 11,
+      "grade": "prospective_strict",
+      "status": "reviewed",
+      "cutoff_at": "2026-12-06T15:20:00+09:00",
+      "case_path": "data/e2e-shadow/cases/2026-12-06-lapis-lazuli-stakes/case.json",
+      "result_path": "data/e2e-shadow/results/2026-12-06-lapis-lazuli-stakes.json",
+      "official_result_at": "2026-12-06T10:05:00Z",
+      "official_going": "良",
+      "finish_order": [
+        1,
+        2,
+        10,
+        4,
+        6,
+        12,
+        13,
+        15,
+        5,
+        14,
+        9,
+        3,
+        7,
+        11,
+        8,
+        16
+      ],
+      "predictions": [
+        {
+          "version": "v3.13",
+          "generated_at": "2026-12-06T03:49:08.177Z",
+          "information_cutoff_at": "2026-12-06T03:49:08.177Z",
+          "sample_origin": null,
+          "race_no": 11,
+          "race_name": "ラピスラズリステークス",
+          "marks": {
+            "win": 5,
+            "second": 4,
+            "third": 10
+          },
+          "pace": null,
+          "going_probabilities": {},
+          "step1_ranking": [],
+          "bets": [
+            {
+              "id": "B01",
+              "type": "馬単",
+              "selection": [
+                6,
+                5
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B02",
+              "type": "馬単",
+              "selection": [
+                5,
+                6
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B03",
+              "type": "馬単",
+              "selection": [
+                6,
+                4
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B04",
+              "type": "馬連",
+              "selection": [
+                5,
+                6
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B05",
+              "type": "馬単",
+              "selection": [
+                6,
+                1
+              ],
+              "stake_yen": 100
+            }
+          ],
+          "proof_commit": "9110f3dc5f02c52e5600790b89da5c23d5590525",
+          "prompt_manifest": null,
+          "prediction_path": "data/e2e-shadow/predictions/2026-12-06-lapis-lazuli-stakes/v3.15-run47604869563-attempt1-sealed.json",
+          "source_prediction_path": "e2e_validation/predictions/2026-12-06-lapis-lazuli-stakes/v3.15-run47604869563-attempt1-sealed.json"
+        }
+      ]
+    },
+    {
+      "race_id": "2026-12-06-champions-cup",
+      "date": "2026-12-06",
+      "venue": "中京",
+      "surface": "dirt",
+      "race_name": "チャンピオンズカップ",
+      "race_no": 11,
+      "grade": "prospective_strict",
+      "status": "reviewed",
+      "cutoff_at": "2026-12-06T15:40:00+09:00",
+      "case_path": "data/e2e-shadow/cases/2026-12-06-champions-cup/case.json",
+      "result_path": "data/e2e-shadow/results/2026-12-06-champions-cup.json",
+      "official_result_at": "2026-12-06T10:05:00Z",
+      "official_going": "重",
+      "finish_order": [
+        11,
+        12,
+        4,
+        7,
+        10,
+        5,
+        2,
+        3,
+        8,
+        16,
+        6,
+        1,
+        13,
+        14,
+        9,
+        15
+      ],
+      "predictions": [
+        {
+          "version": "v3.13",
+          "generated_at": "2026-12-06T03:16:59.952Z",
+          "information_cutoff_at": "2026-12-06T03:16:59.952Z",
+          "sample_origin": null,
+          "race_no": 11,
+          "race_name": "チャンピオンズカップ",
+          "marks": {
+            "win": 11,
+            "second": 13,
+            "third": 12
+          },
+          "pace": null,
+          "going_probabilities": {},
+          "step1_ranking": [],
+          "bets": [
+            {
+              "id": "B01",
+              "type": "枠連",
+              "selection": [
+                2,
+                7
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B02",
+              "type": "枠連",
+              "selection": [
+                5,
+                7
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B03",
+              "type": "枠連",
+              "selection": [
+                2,
+                6
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B04",
+              "type": "枠連",
+              "selection": [
+                2,
+                5
+              ],
+              "stake_yen": 100
+            },
+            {
+              "id": "B05",
+              "type": "馬単",
+              "selection": [
+                12,
+                10
+              ],
+              "stake_yen": 100
+            }
+          ],
+          "proof_commit": "8caeb685e711762320ee74aa1f983da0822824e9",
+          "prompt_manifest": null,
+          "prediction_path": "data/e2e-shadow/predictions/2026-12-06-champions-cup/v3.15-run47601813005-attempt1-sealed.json",
+          "source_prediction_path": "e2e_validation/predictions/2026-12-06-champions-cup/v3.15-run47601813005-attempt1-sealed.json"
+        }
+      ]
+    },
     {
       "race_id": "2026-12-05-stayers-stakes",
       "date": "2026-12-05",

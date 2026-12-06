@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T12:16:52+00:00",
+  "generated_at": "2026-12-06T10:10:34+00:00",
   "mode": "report_only",
   "case_counts": {
-    "strict": 43,
+    "strict": 46,
     "historical_replay": 0,
     "synthetic": 0,
-    "prediction_entries": 43
+    "prediction_entries": 46
   },
   "versions": {
     "v3.12": {
@@ -57,11 +57,11 @@
     },
     "v3.13": {
       "all_non_synthetic": {
-        "cases": 39,
-        "honmei_win_rate": 0.230769,
-        "honmei_top3_rate": 0.461538,
-        "top3_marks_capture_rate": 0.435897,
-        "winner_in_top3_marks_rate": 0.589744,
+        "cases": 42,
+        "honmei_win_rate": 0.238095,
+        "honmei_top3_rate": 0.452381,
+        "top3_marks_capture_rate": 0.436508,
+        "winner_in_top3_marks_rate": 0.571429,
         "winner_mean_rank": null,
         "winner_mrr": null,
         "win_brier": null,
@@ -69,21 +69,21 @@
         "top3_brier": null,
         "going_log_loss": null,
         "pace_log_loss": null,
-        "stake_yen": 109700,
+        "stake_yen": 116300,
         "payout_yen": 66090,
-        "roi_pct": 60.246,
-        "bet_cases": 39,
+        "roi_pct": 56.827,
+        "bet_cases": 42,
         "probability_cases": {
           "win": 0,
           "top3": 0
         }
       },
       "strict": {
-        "cases": 39,
-        "honmei_win_rate": 0.230769,
-        "honmei_top3_rate": 0.461538,
-        "top3_marks_capture_rate": 0.435897,
-        "winner_in_top3_marks_rate": 0.589744,
+        "cases": 42,
+        "honmei_win_rate": 0.238095,
+        "honmei_top3_rate": 0.452381,
+        "top3_marks_capture_rate": 0.436508,
+        "winner_in_top3_marks_rate": 0.571429,
         "winner_mean_rank": null,
         "winner_mrr": null,
         "win_brier": null,
@@ -91,10 +91,10 @@
         "top3_brier": null,
         "going_log_loss": null,
         "pace_log_loss": null,
-        "stake_yen": 109700,
+        "stake_yen": 116300,
         "payout_yen": 66090,
-        "roi_pct": 60.246,
-        "bet_cases": 39,
+        "roi_pct": 56.827,
+        "bet_cases": 42,
         "probability_cases": {
           "win": 0,
           "top3": 0
@@ -169,7 +169,7 @@
   "coverage": {
     "strict_probability_win_cases": 0,
     "strict_probability_top3_cases": 0,
-    "strict_bet_cases": 43
+    "strict_bet_cases": 46
   },
   "errors": [],
   "entries": [
@@ -1882,6 +1882,126 @@
         "winner_rank": null,
         "winner_mrr": null,
         "stake_yen": 400,
+        "payout_yen": 0,
+        "roi_pct": 0.0,
+        "going_log_loss": null,
+        "pace_log_loss": null,
+        "win_brier": null,
+        "win_log_loss": null,
+        "top3_brier": null,
+        "win_probability_coverage": false,
+        "top3_probability_coverage": false
+      }
+    },
+    {
+      "race_id": "2026-12-06-champions-cup",
+      "date": "2026-12-06",
+      "venue": "中京",
+      "surface": "dirt",
+      "race": "チャンピオンズカップ",
+      "grade": "prospective_strict",
+      "version": "v3.13",
+      "prediction_path": "e2e_validation/predictions/2026-12-06-champions-cup/v3.15-run47601813005-attempt1-sealed.json",
+      "proof": {
+        "grade": "prospective_strict",
+        "proof_commit": "8caeb685e711762320ee74aa1f983da0822824e9",
+        "proof_commit_at": "2026-12-06T03:17:39+00:00",
+        "read_from_proof_commit": true
+      },
+      "manifest": {
+        "present": true,
+        "valid": true,
+        "path": "e2e_validation/manifests/v3.13.json",
+        "component_count": 104
+      },
+      "metrics": {
+        "honmei_win": 1,
+        "honmei_top3": 1,
+        "top3_marks_capture": 0.666667,
+        "winner_in_top3_marks": 1,
+        "winner_rank": null,
+        "winner_mrr": null,
+        "stake_yen": 500,
+        "payout_yen": 0,
+        "roi_pct": 0.0,
+        "going_log_loss": null,
+        "pace_log_loss": null,
+        "win_brier": null,
+        "win_log_loss": null,
+        "top3_brier": null,
+        "win_probability_coverage": false,
+        "top3_probability_coverage": false
+      }
+    },
+    {
+      "race_id": "2026-12-06-lapis-lazuli-stakes",
+      "date": "2026-12-06",
+      "venue": "中山",
+      "surface": "turf",
+      "race": "ラピスラズリステークス",
+      "grade": "prospective_strict",
+      "version": "v3.13",
+      "prediction_path": "e2e_validation/predictions/2026-12-06-lapis-lazuli-stakes/v3.15-run47604869563-attempt1-sealed.json",
+      "proof": {
+        "grade": "prospective_strict",
+        "proof_commit": "9110f3dc5f02c52e5600790b89da5c23d5590525",
+        "proof_commit_at": "2026-12-06T03:49:48+00:00",
+        "read_from_proof_commit": true
+      },
+      "manifest": {
+        "present": true,
+        "valid": true,
+        "path": "e2e_validation/manifests/v3.13.json",
+        "component_count": 104
+      },
+      "metrics": {
+        "honmei_win": 0,
+        "honmei_top3": 0,
+        "top3_marks_capture": 0.333333,
+        "winner_in_top3_marks": 0,
+        "winner_rank": null,
+        "winner_mrr": null,
+        "stake_yen": 500,
+        "payout_yen": 0,
+        "roi_pct": 0.0,
+        "going_log_loss": null,
+        "pace_log_loss": null,
+        "win_brier": null,
+        "win_log_loss": null,
+        "top3_brier": null,
+        "win_probability_coverage": false,
+        "top3_probability_coverage": false
+      }
+    },
+    {
+      "race_id": "2026-12-06-rinku-stakes",
+      "date": "2026-12-06",
+      "venue": "阪神",
+      "surface": "dirt",
+      "race": "りんくうステークス",
+      "grade": "prospective_strict",
+      "version": "v3.13",
+      "prediction_path": "e2e_validation/predictions/2026-12-06-rinku-stakes/v3.15-run47601813005-attempt1-sealed.json",
+      "proof": {
+        "grade": "prospective_strict",
+        "proof_commit": "6286db25c24f2383ee7742ed13399fe525f28812",
+        "proof_commit_at": "2026-12-06T03:13:24+00:00",
+        "read_from_proof_commit": true
+      },
+      "manifest": {
+        "present": true,
+        "valid": true,
+        "path": "e2e_validation/manifests/v3.13.json",
+        "component_count": 104
+      },
+      "metrics": {
+        "honmei_win": 0,
+        "honmei_top3": 0,
+        "top3_marks_capture": 0.333333,
+        "winner_in_top3_marks": 0,
+        "winner_rank": null,
+        "winner_mrr": null,
+        "stake_yen": 5600,
         "payout_yen": 0,
         "roi_pct": 0.0,
         "going_log_loss": null,
