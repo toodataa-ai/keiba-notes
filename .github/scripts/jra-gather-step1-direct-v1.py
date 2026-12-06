@@ -63,6 +63,9 @@ def extract_official_going(soup, table, race):
  heading_numbers={int(x) for x in re.findall(identity,header)}
  block_re=day+r'\s*(?:\([^)]*\))?\s*'+meeting+r'\s*発走時刻\s*:?\s*(\d{1,2})時\s*(\d{1,2})分'
  hits=list(re.finditer(block_re,header))
+ if len(hits)!=1:
+  print('OFFICIAL_GOING_HEADER_DIAGNOSTIC',repr(header[-3500:]),'match_count',len(hits),flush=True)
+  print('OFFICIAL_GOING_HEADER_TAGS',[(x.name,x.get('class'),x.get('id')) for x in list(table.find_all_previous(['h1','h2','h3','section','header']))[:15]],flush=True)
  require(len(hits)==1,'official current race header missing or ambiguous')
  match=hits[0]
  # A changed post time must be reconciled, never silently accepted.
