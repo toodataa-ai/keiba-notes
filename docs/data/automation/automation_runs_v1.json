@@ -1,12 +1,23 @@
 {
  "schema_version": 2,
- "generated_at": "2026-12-06T21:15:59+00:00",
+ "generated_at": "2026-12-07T00:12:09+00:00",
  "keep_days": 14,
  "note": "GitHub Actionsの実行記録（開始・終了時刻は実際の値、UTC）。ClaudeのT2/T3・ChatGPTの手動実行は含まない。by＝G:GitHub定時／H:Haiku起動役／O:Opusタスク／手:手動・復旧・push。",
  "workflows": {
   "baba-forecast-archive-v1.yml": {
    "label": "予報・馬場ページの保存",
    "runs": [
+    {
+     "id": 47720699575,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-07T00:11:12Z",
+     "started_at": "2026-12-07T00:11:12Z",
+     "ended_at": "2026-12-07T00:11:41Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "手"
+    },
     {
      "id": 47702232662,
      "event": "workflow_dispatch",
@@ -655,17 +666,6 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "G"
-    },
-    {
-     "id": 45361629885,
-     "event": "workflow_dispatch",
-     "created_at": "2026-11-24T09:03:54Z",
-     "started_at": "2026-11-24T09:03:54Z",
-     "ended_at": "2026-11-24T09:04:20Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "H"
     }
    ]
   },
@@ -1009,28 +1009,6 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "G"
-    },
-    {
-     "id": 45070649752,
-     "event": "workflow_dispatch",
-     "created_at": "2026-11-22T21:11:04Z",
-     "started_at": "2026-11-22T21:11:04Z",
-     "ended_at": "2026-11-22T21:14:17Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "H"
-    },
-    {
-     "id": 44971518981,
-     "event": "schedule",
-     "created_at": "2026-11-22T01:27:06Z",
-     "started_at": "2026-11-22T01:27:06Z",
-     "ended_at": "2026-11-22T01:30:35Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
     }
    ]
   },
@@ -1345,34 +1323,23 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "G"
-    },
-    {
-     "id": 45070652317,
-     "event": "workflow_dispatch",
-     "created_at": "2026-11-22T21:11:05Z",
-     "started_at": "2026-11-22T21:11:05Z",
-     "ended_at": "2026-11-22T21:16:48Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "H"
-    },
-    {
-     "id": 44976649493,
-     "event": "schedule",
-     "created_at": "2026-11-22T02:33:24Z",
-     "started_at": "2026-11-22T02:33:24Z",
-     "ended_at": "2026-11-22T02:35:26Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
     }
    ]
   },
   "claude-race-data-v1.yml": {
    "label": "出馬表の取得",
    "runs": [
+    {
+     "id": 47720704905,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-07T00:11:15Z",
+     "started_at": "2026-12-07T00:11:15Z",
+     "ended_at": "2026-12-07T00:11:38Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "O"
+    },
     {
      "id": 47607347382,
      "event": "schedule",
@@ -1504,23 +1471,23 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "G"
-    },
-    {
-     "id": 44980688555,
-     "event": "schedule",
-     "created_at": "2026-11-22T03:27:04Z",
-     "started_at": "2026-11-22T03:27:04Z",
-     "ended_at": "2026-11-22T03:27:52Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
     }
    ]
   },
   "baba-going-live-v1.yml": {
    "label": "馬場の朝の予測",
    "runs": [
+    {
+     "id": 47720702241,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-07T00:11:13Z",
+     "started_at": "2026-12-07T00:11:13Z",
+     "ended_at": null,
+     "status": "in_progress",
+     "conclusion": null,
+     "attempt": 1,
+     "by": "O"
+    },
     {
      "id": 47617811911,
      "event": "schedule",
@@ -1659,29 +1626,6 @@
      "created_at": "2026-11-23T00:11:26Z",
      "started_at": "2026-11-23T00:11:26Z",
      "ended_at": "2026-11-23T00:19:22Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "O"
-    },
-    {
-     "id": 44990445287,
-     "event": "schedule",
-     "created_at": "2026-11-22T05:40:49Z",
-     "started_at": "2026-11-22T05:40:49Z",
-     "ended_at": "2026-11-22T05:44:29Z",
-     "status": "completed",
-     "conclusion": "failure",
-     "attempt": 1,
-     "by": "G",
-     "fail_kind": ""
-    },
-    {
-     "id": 44965413994,
-     "event": "workflow_dispatch",
-     "created_at": "2026-11-22T00:11:32Z",
-     "started_at": "2026-11-22T00:11:32Z",
-     "ended_at": "2026-11-22T00:19:19Z",
      "status": "completed",
      "conclusion": "success",
      "attempt": 1,
@@ -2544,39 +2488,6 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "O"
-    },
-    {
-     "id": 45000117107,
-     "event": "schedule",
-     "created_at": "2026-11-22T07:51:27Z",
-     "started_at": "2026-11-22T07:51:27Z",
-     "ended_at": "2026-11-22T07:51:43Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
-    },
-    {
-     "id": 44997655131,
-     "event": "schedule",
-     "created_at": "2026-11-22T07:18:49Z",
-     "started_at": "2026-11-22T07:18:49Z",
-     "ended_at": "2026-11-22T07:19:06Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
-    },
-    {
-     "id": 44966200695,
-     "event": "workflow_dispatch",
-     "created_at": "2026-11-22T00:21:13Z",
-     "started_at": "2026-11-22T00:21:13Z",
-     "ended_at": "2026-11-22T00:23:40Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "O"
     }
    ]
   },
@@ -2776,39 +2687,6 @@
      "created_at": "2026-11-23T09:18:12Z",
      "started_at": "2026-11-23T09:18:12Z",
      "ended_at": "2026-11-23T09:18:46Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "O"
-    },
-    {
-     "id": 45044963273,
-     "event": "schedule",
-     "created_at": "2026-11-22T16:38:24Z",
-     "started_at": "2026-11-22T16:38:24Z",
-     "ended_at": "2026-11-22T16:38:40Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
-    },
-    {
-     "id": 45043113604,
-     "event": "schedule",
-     "created_at": "2026-11-22T16:18:44Z",
-     "started_at": "2026-11-22T16:18:44Z",
-     "ended_at": "2026-11-22T16:18:59Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
-    },
-    {
-     "id": 45006849612,
-     "event": "workflow_dispatch",
-     "created_at": "2026-11-22T09:17:55Z",
-     "started_at": "2026-11-22T09:17:55Z",
-     "ended_at": "2026-11-22T09:18:16Z",
      "status": "completed",
      "conclusion": "success",
      "attempt": 1,
@@ -3078,28 +2956,6 @@
      "created_at": "2026-11-23T09:21:06Z",
      "started_at": "2026-11-23T09:21:06Z",
      "ended_at": "2026-11-23T09:21:33Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "O"
-    },
-    {
-     "id": 45049188312,
-     "event": "schedule",
-     "created_at": "2026-11-22T17:23:35Z",
-     "started_at": "2026-11-22T17:23:35Z",
-     "ended_at": "2026-11-22T17:23:54Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
-    },
-    {
-     "id": 45007012593,
-     "event": "workflow_dispatch",
-     "created_at": "2026-11-22T09:19:57Z",
-     "started_at": "2026-11-22T09:19:57Z",
-     "ended_at": "2026-11-22T09:20:34Z",
      "status": "completed",
      "conclusion": "success",
      "attempt": 1,
@@ -3468,39 +3324,6 @@
      "created_at": "2026-11-23T09:19:33Z",
      "started_at": "2026-11-23T09:19:33Z",
      "ended_at": "2026-11-23T09:19:52Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "手"
-    },
-    {
-     "id": 45051640096,
-     "event": "schedule",
-     "created_at": "2026-11-22T17:50:01Z",
-     "started_at": "2026-11-22T17:50:01Z",
-     "ended_at": "2026-11-22T17:50:17Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
-    },
-    {
-     "id": 45007101571,
-     "event": "workflow_dispatch",
-     "created_at": "2026-11-22T09:20:55Z",
-     "started_at": "2026-11-22T09:20:55Z",
-     "ended_at": "2026-11-22T09:21:16Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "O"
-    },
-    {
-     "id": 45007012347,
-     "event": "push",
-     "created_at": "2026-11-22T09:19:57Z",
-     "started_at": "2026-11-22T09:19:57Z",
-     "ended_at": "2026-11-22T09:20:12Z",
      "status": "completed",
      "conclusion": "success",
      "attempt": 1,
@@ -4137,39 +3960,6 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "手"
-    },
-    {
-     "id": 45052895554,
-     "event": "schedule",
-     "created_at": "2026-11-22T18:03:38Z",
-     "started_at": "2026-11-22T18:03:38Z",
-     "ended_at": "2026-11-22T18:03:56Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
-    },
-    {
-     "id": 45007012309,
-     "event": "push",
-     "created_at": "2026-11-22T09:19:57Z",
-     "started_at": "2026-11-22T09:19:57Z",
-     "ended_at": "2026-11-22T09:20:19Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "手"
-    },
-    {
-     "id": 45006964471,
-     "event": "workflow_dispatch",
-     "created_at": "2026-11-22T09:19:20Z",
-     "started_at": "2026-11-22T09:19:20Z",
-     "ended_at": "2026-11-22T09:19:43Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "O"
     }
    ]
   }
