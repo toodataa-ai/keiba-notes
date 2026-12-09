@@ -1,26 +1,26 @@
 {
  "version": 1,
  "races_train": 6713,
- "races_test": 7984,
+ "races_test": 8054,
  "existing": [
   {
    "label": "走破タイムの指数",
-   "mult_per_sd": 1.551,
+   "mult_per_sd": 1.548,
    "added": false
   },
   {
    "label": "序盤の位置取り",
-   "mult_per_sd": 0.75,
+   "mult_per_sd": 0.752,
    "added": false
   },
   {
    "label": "騎手",
-   "mult_per_sd": 1.266,
+   "mult_per_sd": 1.265,
    "added": false
   },
   {
    "label": "年齢（平均との差）",
-   "mult_per_sd": 0.813,
+   "mult_per_sd": 0.814,
    "added": false
   },
   {
@@ -35,27 +35,27 @@
   },
   {
    "label": "過去最高の指数",
-   "mult_per_sd": 1.199,
+   "mult_per_sd": 1.203,
    "added": false
   },
   {
    "label": "出走数",
-   "mult_per_sd": 0.835,
+   "mult_per_sd": 0.834,
    "added": false
   },
   {
    "label": "初出走",
-   "mult_per_sd": 0.847,
+   "mult_per_sd": 0.844,
    "added": false
   },
   {
    "label": "近3走の人気",
-   "mult_per_sd": 0.848,
+   "mult_per_sd": 0.846,
    "added": false
   },
   {
    "label": "前走からのクラス差",
-   "mult_per_sd": 1.162,
+   "mult_per_sd": 1.161,
    "added": false
   },
   {
@@ -75,7 +75,7 @@
   },
   {
    "label": "近3走の着差",
-   "mult_per_sd": 0.933,
+   "mult_per_sd": 0.934,
    "added": false
   },
   {
@@ -84,18 +84,18 @@
    "added": false
   },
   {
-   "label": "馬番（内→外）",
-   "mult_per_sd": 1.036,
-   "added": false
-  },
-  {
    "label": "芝ダートの替わり",
-   "mult_per_sd": 0.966,
+   "mult_per_sd": 0.965,
    "added": false
   },
   {
    "label": "父の芝ダート傾向",
    "mult_per_sd": 1.035,
+   "added": false
+  },
+  {
+   "label": "馬番（内→外）",
+   "mult_per_sd": 1.034,
    "added": false
   },
   {
@@ -105,12 +105,17 @@
   },
   {
    "label": "距離短縮",
-   "mult_per_sd": 1.029,
+   "mult_per_sd": 1.028,
    "added": false
   },
   {
    "label": "馬体重の増減幅",
-   "mult_per_sd": 0.978,
+   "mult_per_sd": 0.977,
+   "added": false
+  },
+  {
+   "label": "道悪の適性",
+   "mult_per_sd": 0.985,
    "added": false
   },
   {
@@ -119,18 +124,13 @@
    "added": false
   },
   {
-   "label": "道悪の適性",
-   "mult_per_sd": 0.986,
-   "added": false
-  },
-  {
    "label": "前走からの間隔",
-   "mult_per_sd": 1.009,
+   "mult_per_sd": 1.008,
    "added": false
   },
   {
    "label": "馬体重の増減",
-   "mult_per_sd": 0.997,
+   "mult_per_sd": 0.999,
    "added": false
   }
  ],
@@ -138,7 +138,7 @@
   {
    "label": "上がり順位のよさ",
    "key": "kick",
-   "mult_per_sd": 1.333,
+   "mult_per_sd": 1.328,
    "cap_min": 0.65,
    "cap_max": 1.53,
    "what": "直近3走の上がり3Fが、そのレースの出走馬の中で何番目だったか",
@@ -147,7 +147,7 @@
   {
    "label": "調教師の強さ",
    "key": "trainer",
-   "mult_per_sd": 1.16,
+   "mult_per_sd": 1.159,
    "cap_min": 0.8,
    "cap_max": 1.25,
    "what": "その調教師の過去のJRA成績（3着内率−全体）。レースによらない絶対的な強さ",
@@ -166,7 +166,7 @@
  "overlap": {
   "T1": {
    "alone_mult": 1.16,
-   "joint_mult": 1.16,
+   "joint_mult": 1.159,
    "top_corr": [
     {
      "label": "近3走の人気",
@@ -184,12 +184,12 @@
    "ref_label": "騎手",
    "ref_corr": 0.37,
    "mult_without_ref": 1.226,
-   "ref_mult_before": 1.302,
-   "ref_mult_after": 1.267
+   "ref_mult_before": 1.301,
+   "ref_mult_after": 1.266
   },
   "K2": {
-   "alone_mult": 1.333,
-   "joint_mult": 1.333,
+   "alone_mult": 1.329,
+   "joint_mult": 1.328,
    "top_corr": [
     {
      "label": "初出走",
@@ -206,9 +206,9 @@
    ],
    "ref_label": "上がりの指数",
    "ref_corr": 0.36,
-   "mult_without_ref": 1.385,
-   "ref_mult_before": 1.249,
-   "ref_mult_after": 1.208
+   "mult_without_ref": 1.381,
+   "ref_mult_before": 1.25,
+   "ref_mult_after": 1.209
   }
  }
 }
