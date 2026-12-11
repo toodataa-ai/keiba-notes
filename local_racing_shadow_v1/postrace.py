@@ -214,7 +214,9 @@ def parse_official(soup, p):
             # A grade token never directly follows another Latin letter, so
             # "C2" inside a title such as "JBC2026" is not a class label
             # (2026-11-02 Funabashi 12R: "JBC2026...まであと1日C1六七").
-            grade = re.compile(r"(?<![A-Za-z])[ABC][1-9]")
+            # 2026-12-12: 切れた題名が級別に直接つながる形（"…FestivaC2"）も許す。
+            # "JBC2026" は級別の直後が数字なので、直後が数字でないことで除く。
+            grade = re.compile(r"[ABC][1-9](?![0-9])")
             f, s = grade.search(full), grade.search(shortened)
             if not f or not s or f.group() != s.group():
                 return False
@@ -240,6 +242,17 @@ def parse_official(soup, p):
             and clean(p["race_name"]).endswith("3歳")
             and clean(official_name) == clean(p["race_name"]) + "以上特別"
         )
+        # 2026-12-12: 結果ページ側の題名が「…Ｃ２一３歳以上」を「…Ｃ２一３」のように
+        # 末尾の「3歳以上(特別)」の途中で切る場合（園田10R）。切れた先頭12字以上が
+        # 完全に一致し、残りが「3歳以上(特別)」の続きだけのときに限り許す。
+        _cardc, _offc = clean(p["race_name"]), clean(official_name)
+        clipped_age_tail = any(
+            len(_cardc) >= 12 and _cardc.endswith(tail[:k]) and _offc == _cardc + tail[k:]
+            for tail in ("3歳以上特別", "3歳以上") for k in range(1, len(tail)))
+        # 同じ題名の逆向き（公式側が切れている）
+        clipped_age_tail = clipped_age_tail or any(
+            len(_offc) >= 12 and _offc.endswith(tail[:k]) and _cardc == _offc + tail[k:]
+            for tail in ("3歳以上特別", "3歳以上") for k in range(1, len(tail)))
         # NAR RaceList can clip the middle of a long 2/3-year-old title while
         # keeping the age token (2026-11-11 Nagoya 5R: "...コメッ2歳" for
         # "...コメット賞2歳特別"). Accept only: identical age token, the clipped
@@ -266,6 +279,7 @@ def parse_official(soup, p):
                 full_official_key != full_card_key and
                 not clipped_final_paren and
                 not clipped_age_suffix and
+                not clipped_age_tail and
                 not clipped_age_title(standard_name, card_name) and
                 not clipped_age_title(card_name, standard_name) and
                 (len(card_name) < 6 or card_name not in standard_name) and
