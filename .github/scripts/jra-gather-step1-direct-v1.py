@@ -137,6 +137,47 @@ def test_official_going():
    raise RuntimeError('BLOCKER going negative fixture accepted '+venue)
  print('PASS_STEP1_DIRECT_CURRENT_GOING_HEADER_FIXTURES 16 positives 36 negatives (UTF-8/CP932 and outer-table cases)',flush=True)
 
+VENUE_JA={'nakayama':'中山','hanshin':'阪神','chukyo':'中京','tokyo':'東京','kyoto':'京都','kokura':'小倉','niigata':'新潟','fukushima':'福島','sapporo':'札幌','hakodate':'函館'}
+def _klass(t):
+ for pat,k in (('GIII','G3'),('GⅢ','G3'),('GII','G2'),('GⅡ','G2'),('GI','G1'),('GⅠ','G1'),(' L ','OP'),(' OP ','OP'),('3勝','3勝')):
+  if pat in ' '+t+' ':return k
+ return 'other'
+def fallback_form(race):
+ """JRA の出馬表の代わり：docs/data/race_cards/<日付>_<競馬場>[_<R>R].json（オッズなし）。"""
+ date=race['slug'][:10];venue=VENUE_JA.get(race['venue'],race['venue'])
+ name='%s_%s.json'%(date,venue) if race['race_no']==11 else '%s_%s_%dR.json'%(date,venue,race['race_no'])
+ p=Path('docs/data/race_cards')/name
+ require(p.exists(),'JRA card 403 and shared price-blind card missing: '+str(p))
+ raw=p.read_bytes();card=json.loads(raw)
+ require(card.get('date')==date and card.get('race_no')==race['race_no'] and card.get('venue')==venue,'shared card does not match the race')
+ require(card.get('price_blind') is True,'shared card is not price-blind')
+ data={}
+ for h in card['horses']:
+  past=[]
+  for x in h.get('past') or []:
+   t=x.get('excerpt') or '';parts=t.split(' ')
+   where=parts[1] if len(parts)>1 else ''
+   tm=re.search(r'(\d+:\d+\.\d+)',t)
+   past.append(dict(date=x.get('date'),course=where,distance_m=x.get('distance_m'),surface=x.get('surface'),finish=x.get('finish'),
+     class_name=_klass(t),time=tm.group(1) if tm else None,
+     same_condition=bool(where==venue and x.get('distance_m')==race['distance_m'] and x.get('surface')==race['surface']),
+     source_excerpt=('(Sportnavi) '+t)[:260]))
+  data[h['number']]=dict(number=h['number'],name=h['name'],jockey='%s %skg'%(h.get('jockey') or '',h.get('weight_kg')),
+    weight_kg=h.get('weight_kg'),past=past,source_url=card.get('source_url') or race['official'])
+ require(len(data)>=9,'shared card unexpectedly few horses')
+ going=None
+ try:
+  import requests
+  sys.path.insert(0,'baba_models_v2');import going_sportnavi
+  r=requests.get('https://sports.yahoo.co.jp/keiba/race/denma/'+race['race_code'],timeout=25,headers={'User-Agent':going_sportnavi.UA})
+  hdr=going_sportnavi.parse_header(r.text) if r.status_code==200 else None
+  if hdr and hdr[0]==date and hdr[1]==race['surface']:going=hdr[3]
+ except Exception as exc:print('SPORTNAVI_GOING_FAILED',exc,flush=True)
+ if going is None:
+  m=re.search(r'(?:芝|ダート)\s*(良|稍重|重|不良)',' '.join(card.get('going_cells') or []))
+  going=m.group(1) if m else '未確認'
+ print('OFFICIAL_CARD_FALLBACK',p,'going',going,flush=True)
+ return data,going,hashlib.sha256(raw).hexdigest()
 def load_base():
  test_official_going()
  s=BASE.read_text(encoding='utf-8')
@@ -152,6 +193,16 @@ def load_base():
   print('OFFICIAL_CARD_ENCODING_VERIFIED',encoding,flush=True)
   return raw,soup
  m.load_official_card=load_official_card
+ jra_form=m.official_form
+ def official_form(race):
+  # 2026-12-12 ユーザー了承：JRA の出馬表が 403 のときは、オッズ除去済みの共通出馬表
+  # （docs/data/race_cards/、Sportnavi由来）と Sportnavi の出馬表見出しの現在の馬場を使う。
+  try:return jra_form(race)
+  except Exception as exc:
+   if '403' not in str(exc):raise
+   print('OFFICIAL_CARD_JRA_403_FALLBACK',exc,flush=True)
+   return fallback_form(race)
+ m.official_form=official_form
  original=m.rating_for
  def rating_for(p,prev,grade):
   # 9軸の評価は従来と同じ作り方。9番目（基礎能力）は保存した総合評価をそのまま使う

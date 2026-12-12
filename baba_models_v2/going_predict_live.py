@@ -222,7 +222,12 @@ def run_live(track, day, out_dir='live'):
             rec['surfaces'].append(result_record(track, day, s, info, rows, P5 if P5 is not None else P2, 'official morning page', extra))
     import os; os.makedirs(out_dir, exist_ok=True)
     f = f'{out_dir}/{day.isoformat()}_{track}.json'
-    json.dump(rec, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('saved', f, rec['status'])
+    def _clean(x):                  # NaN は標準のJSONで読めないので null にする（含水率の欠測など）
+        if isinstance(x, float) and x != x: return None
+        if isinstance(x, dict): return {k: _clean(v) for k, v in x.items()}
+        if isinstance(x, list): return [_clean(v) for v in x]
+        return x
+    json.dump(_clean(rec), open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, allow_nan=False); print('saved', f, rec['status'])
 
 
 def run_replay(track, day):
