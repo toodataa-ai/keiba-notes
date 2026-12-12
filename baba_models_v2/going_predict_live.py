@@ -183,10 +183,19 @@ def run_live(track, day, out_dir='live'):
     ja = {v: k for k, v in sd.TRACK_RO.items()}[track]
     page = None
     for name in ('index.html', 'index2.html', 'index3.html'):
-        r = requests.get('https://www.jra.go.jp/keiba/baba/' + name, timeout=30, headers={'User-Agent': jw.UA})
-        p = parse_going_page(r.content.decode('cp932', errors='replace'))
+        try:
+            r = requests.get('https://www.jra.go.jp/keiba/baba/' + name, timeout=30, headers={'User-Agent': jw.UA})
+            r.raise_for_status()
+            p = parse_going_page(r.content.decode('cp932', errors='replace'))
+        except Exception as e:      # 2026-12-08〜 JRA が 403 を返す
+            print('JRA going page failed', name, e, file=sys.stderr); continue
         if p['venue'] == ja and p['date'] == day.isoformat():
             page = p; break
+    if not page:                    # 代わり：Sportnavi の出馬表の見出し（含水率なし）
+        import going_sportnavi
+        page = going_sportnavi.going_page(ja, day.isoformat())
+        if page:
+            print('using Sportnavi going (JRA page unavailable):', page['source_races'], file=sys.stderr)
     rec = {'track': track, 'date': day.isoformat(), 'generated_at_jst': datetime.now(JST).isoformat(timespec='seconds'),
            'model': 'G5 (rain scenario x JMA rain probability)' if pops else 'G2 (no forecast; forecast could not be read)',
            'record_only': False, 'forecast': {'pops': pops, 'rule': 'p_wet = 1 - prod(1-p_block)^(overlap/6h), window = 08:00 .. race start'}, 'surfaces': []}
@@ -194,8 +203,10 @@ def run_live(track, day, out_dir='live'):
         print('no official going page for', track, day, '- nothing saved'); return
     else:
         g = {'turf': sd.GOING[page['turf_going']], 'dirt': sd.GOING[page['dirt_going']]}
-        m = {'turf': np.nanmean([page['moist_turf_goal'] or np.nan, page['moist_turf_4c'] or np.nan]),
-             'dirt': np.nanmean([page['moist_dirt_goal'] or np.nan, page['moist_dirt_4c'] or np.nan])}
+        with np.errstate(all='ignore'):
+            import warnings; warnings.simplefilter('ignore', RuntimeWarning)
+            m = {'turf': np.nanmean([page['moist_turf_goal'] or np.nan, page['moist_turf_4c'] or np.nan]),
+                 'dirt': np.nanmean([page['moist_dirt_goal'] or np.nan, page['moist_dirt_4c'] or np.nan])}
         rec['status'] = 'ok'; rec['official_page'] = page
         for s, o in (('turf', 'dirt'), ('dirt', 'turf')):
             info = {'morning': g[s], 'morning_other': g[o], 'moist0': float(m[s])}
@@ -261,6 +272,11 @@ def _list_today_once(day):
             print('list_today failed', name, e, file=sys.stderr); continue
         if p.get('date') == day.isoformat() and p.get('venue') in sd.TRACK_RO and sd.TRACK_RO[p['venue']] not in found:
             found.append(sd.TRACK_RO[p['venue']])
+    if not found:                   # JRA が読めないとき：Claude用の出馬表（Sportnavi/JRA）にある開催場
+        import going_sportnavi
+        found = [sd.TRACK_RO[v] for v in going_sportnavi.venues_today(day.isoformat()) if v in sd.TRACK_RO]
+        if found:
+            print('venues from claude_track/inputs (JRA going page unavailable):', found, file=sys.stderr)
     return found
 
 
