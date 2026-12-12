@@ -34,7 +34,10 @@ jobs:
         run: |
           args=()
           if [ -n "${DATES:-}" ]; then IFS=',' read -ra ds <<< "$DATES"; for d in "${ds[@]}"; do args+=(--date "$d"); done; fi
-          python3 claude_track/fetch_race_inputs.py "${args[@]}" --race-no "${RACE_NO:-11}"
+          if ! python3 claude_track/fetch_race_inputs.py "${args[@]}" --race-no "${RACE_NO:-11}"; then
+            echo "JRA card fetch failed (403 since 2026-12-08?) -> Sportnavi fallback"
+            python3 -m claude_track.fetch_race_inputs_sportnavi "${args[@]}" --race-no "${RACE_NO:-11}"
+          fi
       - name: Publish the latest price-blind cards to the shared folder
         env:
           DATES: ${{ inputs.dates }}
