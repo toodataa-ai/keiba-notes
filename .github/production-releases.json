@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_public_release": "release/jra-site-v1.70-20261202",
-  "current_public_version": "1.70",
+  "current_public_release": "release/jra-site-v1.71-20261212",
+  "current_public_version": "1.71",
   "policy": {
     "snapshot_scope": "successful_production_UI_deploys_only",
     "rollback_scope": "only_verified_release_branches",
@@ -1488,6 +1488,27 @@
       "note": "2026-12-02ユーザー明示承認済み。自動運用：開催のない日の保険の抜けを⚠にしない：夕方の3処理（改善案の採点・基準の確認・Claude予想の採点）は、実際に必要な開催日（土日月）だけを予定として数える。開催のない日に保険の定時が動かなくても⚠を出さない。動いた実行は、これまでどおり記録して表示する。",
       "user_approval_quote": "本番OK",
       "staging_candidate_id": "ui-ops-insurance-v1",
+      "user_approved": true,
+      "immutable_prediction_source_preserved": true,
+      "presentation_only": true,
+      "staging_identity_not_in_production": true,
+      "new_entry_pages": [],
+      "scope_files": [
+        "docs/operations.html"
+      ],
+      "public_http_files_verified": null
+    },
+    {
+      "release_id": "release/jra-site-v1.71-20261212",
+      "branch": "release/jra-site-v1.71-20261212",
+      "commit_sha": "f59bacd9afbd3977a5d971d32e111b7f89a55181",
+      "deployed_at": "2026-12-12T14:12:03+09:00",
+      "workflow_run_id": 48934877601,
+      "validation_workflow_run_id": 48934877601,
+      "public_version": "1.71",
+      "note": "2026-12-12ユーザー明示承認済み。自動運用：開催日程の登録は22時間まで遅れても定時として数える：開催日程の登録（毎日06:40）は、GitHubの定時が半日遅れても毎日動いている。表の待ち時間をこの行だけ11時間→22時間に延ばし、遅れて動いた日を⚠にしない。",
+      "user_approval_quote": "本番OK",
+      "staging_candidate_id": "ui-ops-schedule-window-v1",
       "user_approved": true,
       "immutable_prediction_source_preserved": true,
       "presentation_only": true,
