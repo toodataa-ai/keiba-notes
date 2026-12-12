@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "generated_at": "2026-12-12T00:28:31+00:00",
+ "generated_at": "2026-12-12T00:46:47+00:00",
  "keep_days": 14,
  "note": "GitHub Actionsの実行記録（開始・終了時刻は実際の値、UTC）。ClaudeのT2/T3・ChatGPTの手動実行は含まない。by＝G:GitHub定時／H:Haiku起動役／O:Opusタスク／手:手動・復旧・push。",
  "workflows": {
@@ -1712,6 +1712,28 @@
    "label": "STEP1の補助データの作成",
    "runs": [
     {
+     "id": 48907817710,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-12T00:43:14Z",
+     "started_at": "2026-12-12T00:43:14Z",
+     "ended_at": null,
+     "status": "in_progress",
+     "conclusion": null,
+     "attempt": 1,
+     "by": "O"
+    },
+    {
+     "id": 48907798525,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-12T00:43:04Z",
+     "started_at": "2026-12-12T00:43:04Z",
+     "ended_at": "2026-12-12T00:46:21Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "O"
+    },
+    {
      "id": 47751156871,
      "event": "schedule",
      "created_at": "2026-12-07T04:42:32Z",
@@ -3260,6 +3282,17 @@
   "claude-track-publish-v1.yml": {
    "label": "Claudeの予想の採点・公開",
    "runs": [
+    {
+     "id": 48907819773,
+     "event": "push",
+     "created_at": "2026-12-12T00:43:15Z",
+     "started_at": "2026-12-12T00:43:15Z",
+     "ended_at": "2026-12-12T00:43:42Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "手"
+    },
     {
      "id": 48709173695,
      "event": "schedule",
