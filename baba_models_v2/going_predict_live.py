@@ -6,7 +6,7 @@ Inputs known by the morning of race day D:
   * JMA observed hourly weather D-3 .. D (up to now)
 Output: probabilities (良/稍重/重/不良) for each race number, per surface.  Not wired into any official prediction.
 """
-import argparse, glob, json, sys, time
+import argparse, glob, json, os, subprocess, sys, time
 from datetime import date, datetime, timedelta, timezone
 import numpy as np, pandas as pd
 import requests
@@ -200,7 +200,7 @@ def run_live(track, day, out_dir='live'):
            'model': 'G5 (rain scenario x JMA rain probability)' if pops else 'G2 (no forecast; forecast could not be read)',
            'record_only': False, 'forecast': {'pops': pops, 'rule': 'p_wet = 1 - prod(1-p_block)^(overlap/6h), window = 08:00 .. race start'}, 'surfaces': []}
     if not page or page['turf_going'] is None:
-        print('no official going page for', track, day, '- nothing saved'); return
+        sys.exit(f'no going page for {track} {day} - nothing saved')
     else:
         g = {'turf': sd.GOING[page['turf_going']], 'dirt': sd.GOING[page['dirt_going']]}
         with np.errstate(all='ignore'):
@@ -254,14 +254,37 @@ def run_replay(track, day):
     return out
 
 
+SCHEDULE = '../docs/data/upcoming_schedule.json'
+
+
+def scheduled_tracks(day, path=SCHEDULE):
+    """racecourses that the published schedule lists for `day` ([] when the date is not listed)."""
+    with open(path, encoding='utf-8') as f:
+        days = json.load(f)['days']
+    return sorted({sd.TRACK_RO[r['track']] for d in days if d['date'] == day.isoformat()
+                   for r in d['races'] if r['track'] in sd.TRACK_RO})
+
+
+def refresh_cards():
+    """race cards are committed after this job has checked out main: take the latest ones."""
+    if not os.environ.get('GITHUB_ACTIONS'):
+        return
+    subprocess.run('git fetch -q --depth=1 origin main && git checkout -q origin/main -- ../claude_track/inputs',
+                   shell=True, check=False, stdout=sys.stderr)
+
+
 def list_today(day, wait_minutes=0):
-    """poll until the JRA pages show `day` (the morning notice appears about 09:15 JST) or the time runs out."""
+    """poll until every scheduled racecourse of `day` is found, or the time runs out."""
     t0 = time.time()
+    expected = set(scheduled_tracks(day))
     while True:
+        refresh_cards()
         found = _list_today_once(day)
-        if found or time.time() - t0 >= wait_minutes * 60:
+        if (found and expected <= set(found)) or time.time() - t0 >= wait_minutes * 60:
             return found
-        print('JRA going page is not updated for', day, 'yet; waiting', file=sys.stderr)
+        if not expected and not found and wait_minutes == 0:
+            return found
+        print('racecourses for', day, 'not complete yet:', found, 'expected', sorted(expected), '; waiting', file=sys.stderr)
         time.sleep(120)
 
 
@@ -291,7 +314,12 @@ if __name__ == '__main__':
     ap.add_argument('--list-today', action='store_true'); ap.add_argument('--wait-minutes', type=int, default=0)
     a = ap.parse_args()
     if a.list_today:
-        print(json.dumps(list_today(date.fromisoformat(a.date) if a.date else datetime.now(JST).date(), a.wait_minutes)))
+        day = date.fromisoformat(a.date) if a.date else datetime.now(JST).date()
+        found = list_today(day, a.wait_minutes)
+        expected = scheduled_tracks(day)
+        if expected and not found:      # a race day with no racecourse found must not look like success
+            sys.exit(f'race day {day} ({expected}) but no racecourse was detected')
+        print(json.dumps(sorted(set(found) | set(expected))))
         sys.exit(0)
     if not a.track:
         ap.error('--track is required')
