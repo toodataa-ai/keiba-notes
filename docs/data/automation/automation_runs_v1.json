@@ -1,12 +1,23 @@
 {
  "schema_version": 2,
- "generated_at": "2026-12-14T00:09:55+00:00",
+ "generated_at": "2026-12-14T00:12:33+00:00",
  "keep_days": 14,
  "note": "GitHub Actionsの実行記録（開始・終了時刻は実際の値、UTC）。ClaudeのT2/T3・ChatGPTの手動実行は含まない。by＝G:GitHub定時／H:Haiku起動役／O:Opusタスク／手:手動・復旧・push。",
  "workflows": {
   "baba-forecast-archive-v1.yml": {
    "label": "予報・馬場ページの保存",
    "runs": [
+    {
+     "id": 49183298610,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-14T00:11:05Z",
+     "started_at": "2026-12-14T00:11:05Z",
+     "ended_at": "2026-12-14T00:12:08Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "手"
+    },
     {
      "id": 49164305485,
      "event": "workflow_dispatch",
@@ -657,17 +668,6 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "G"
-    },
-    {
-     "id": 46612798378,
-     "event": "workflow_dispatch",
-     "created_at": "2026-12-01T09:03:58Z",
-     "started_at": "2026-12-01T09:03:58Z",
-     "ended_at": "2026-12-01T09:04:33Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "H"
     }
    ]
   },
@@ -1346,6 +1346,17 @@
    "label": "出馬表の取得",
    "runs": [
     {
+     "id": 49183303221,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-14T00:11:07Z",
+     "started_at": "2026-12-14T00:11:07Z",
+     "ended_at": null,
+     "status": "in_progress",
+     "conclusion": null,
+     "attempt": 1,
+     "by": "O"
+    },
+    {
      "id": 49097171029,
      "event": "schedule",
      "created_at": "2026-12-13T10:15:16Z",
@@ -1554,6 +1565,17 @@
   "baba-going-live-v1.yml": {
    "label": "馬場の朝の予測",
    "runs": [
+    {
+     "id": 49183300872,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-14T00:11:06Z",
+     "started_at": "2026-12-14T00:11:06Z",
+     "ended_at": null,
+     "status": "in_progress",
+     "conclusion": null,
+     "attempt": 1,
+     "by": "O"
+    },
     {
      "id": 49108219612,
      "event": "schedule",
