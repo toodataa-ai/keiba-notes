@@ -77,3 +77,23 @@ class TestRefreshStale(unittest.TestCase):
             self.assertNotEqual(out[0]["fetched"], "2026-11-03")
         finally:
             c.DATA = old
+
+
+class TestIncompleteHorses(unittest.TestCase):
+    def test_picks_recent_jra_rows_without_ninki(self):
+        import json, tempfile, pathlib
+        d = pathlib.Path(tempfile.mkdtemp())
+        old = c.DATA
+        c.DATA = d
+        try:
+            row = lambda date, venue="東京", ninki=None, fin=3: {"date": date, "venue": venue, "finish": fin, "ninki": ninki}
+            rows = [{"id": "a", "history": [row("2026-11-28")]},                      # 直近・人気なし → 取り直す
+                    {"id": "b", "history": [row("2026-11-28", ninki=4)]},             # 人気あり → 対象外
+                    {"id": "c", "history": [row("2026-10-01")]},                      # 30日より前 → 対象外
+                    {"id": "e", "history": [row("2026-11-28", venue="大井")]},        # JRA以外 → 対象外
+                    {"id": "f", "history": [row("2026-11-28", fin="中止")]},          # 着順なし → 対象外
+                    {"id": "g", "history": [row("2026-12-16")]}]                      # 当日（まだ走っていない扱い） → 対象外
+            (d / "horses_2022.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+            self.assertEqual(c.incomplete_horses("2026-12-16"), {"a"})
+        finally:
+            c.DATA = old

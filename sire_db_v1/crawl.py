@@ -229,6 +229,30 @@ def refresh_stale(get, parse, ids, max_minutes, t0) -> tuple[int, set]:
 PARSE_V = 3   # 2 = 2026-11-06 の読み取り修正（直線レースのタイム・上がり）／3 = 2026-11-13 初出走の馬体重（増減なし）を読む
 
 
+JRA = {"札幌", "函館", "福島", "新潟", "東京", "中山", "中京", "京都", "阪神", "小倉"}
+RECHECK_DAYS = 30   # この日数以内のレースで人気が空の行がある馬は、履歴を取り直す
+
+
+def incomplete_horses(today: str, days: int = RECHECK_DAYS) -> set[str]:
+    """履歴に「JRAのレースで着順があるのに人気が空」の行（直近 days 日のレース）を持つ馬。
+    レースの翌日ごろに取ると、馬のページも人気・オッズ・通過順位がまだ空のことがある（2026-11-28 以降で約1,200頭）。
+    取り直しの控え（stale_horses.txt）に足すと、refresh_stale が取り直して同じ行を置き換える。
+    まだ未完成なら次回また控えに入る。days を過ぎた行は対象外（本当に人気の無い例外で取り直しが続かないように）。"""
+    since = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=days)).strftime("%Y-%m-%d")
+    out = set()
+    for p in sorted(DATA.glob("horses_*.jsonl")):
+        for line in p.open(encoding="utf-8"):
+            try:
+                rec = json.loads(line)
+            except Exception:
+                continue
+            for r in rec.get("history") or []:
+                if (r.get("venue") in JRA and isinstance(r.get("finish"), int) and r.get("ninki") is None
+                        and since <= (r.get("date") or "") < today):
+                    out.add(rec["id"]); break
+    return out
+
+
 def needs_refetch(rec) -> bool:
     """修正前に取った馬で、直線レースなどの欄がずれて取れた可能性のある履歴を持つもの"""
     if rec.get("parse_v", 1) >= PARSE_V:
@@ -314,6 +338,13 @@ def main():
     t0 = time.time(); nr = nh = 0
     nf = refetch(get, parse_horse, a.max_minutes, t0)
     print("refetched horses (parse fix):", nf, flush=True)
+    _today0 = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
+    inc = incomplete_horses(_today0) - stale
+    if inc:
+        stale |= inc
+        with stale_p.open("a") as f:
+            f.write("".join(x + "\n" for x in sorted(inc)))
+    print("horses with incomplete recent rows (added to refetch):", len(inc), flush=True)
     before_stale = set(stale)
     ns, stale = refresh_stale(get, parse_horse, stale, a.max_minutes / 2, t0)
     _today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
