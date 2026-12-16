@@ -60,5 +60,67 @@ class T(unittest.TestCase):
             self.assertEqual(rc.drop_incomplete(d), [])
 
 
+MONTH_HTML = """<table id="schedule"><tbody>
+<tr><td class="hr-tableSchedule__data--date" rowspan="2"> 12日（土） <p><a href="/keiba/race/list/26060503">5回中山3日</a></p></td>
+<td><a href="/keiba/race/index/2606050311">ターコイズS</a></td></tr>
+<tr><td class="hr-tableSchedule__data--date"> 12日（土） <p><a href="/keiba/race/list/26090503">5回阪神3日</a></p></td></tr>
+<tr><td class="hr-tableSchedule__data--date"> 13日（日） <p><a href="/keiba/race/list/26060504">5回中山4日</a></p></td></tr>
+<tr><td class="hr-tableSchedule__data--date"> 26日（土） <p><a href="/keiba/race/list/26060507">5回中山7日</a></p></td></tr>
+<tr><td> 12日 <a href="/keiba/race/list/26420501">地方（対象外）</a></td></tr>
+</tbody></table>"""
+
+
+def day_html(day, n=12):
+    return "".join(f'<a href="/keiba/race/index/{day}{r:02d}">{r}R</a>' for r in range(1, n + 1)) + '<a href="/keiba/race/index/2605050711">他の日</a>'
+
+
+class TestSchedule(unittest.TestCase):
+    def test_parse_monthly(self):
+        from sire_db_v1 import schedule as s
+        got = s.parse_monthly(BeautifulSoup(MONTH_HTML, "html.parser"), 2026, 12)
+        self.assertEqual(got, [("2026-12-12", "26060503"), ("2026-12-12", "26090503"), ("2026-12-13", "26060504"), ("2026-12-26", "26060507")])
+
+    def test_parse_daylist(self):
+        from sire_db_v1 import schedule as s
+        got = s.parse_daylist(BeautifulSoup(day_html("26060503"), "html.parser"), "26060503")
+        self.assertEqual(len(got), 12); self.assertEqual(got[10], "2606050311")
+
+    def test_sportnavi_codes_past_days_only_and_cached(self):
+        import tempfile
+        from pathlib import Path
+        from sire_db_v1 import schedule as s
+        calls = []
+
+        def get(u):
+            calls.append(u)
+            if "monthly" in u:
+                return BeautifulSoup(MONTH_HTML if "month=12" in u else "<p></p>", "html.parser")
+            return BeautifulSoup(day_html(u.rsplit("/", 1)[1]), "html.parser")
+        with tempfile.TemporaryDirectory() as d:
+            cp = Path(d) / "c.json"
+            got = s.sportnavi_codes(get, cp, "2026-11", today="2026-12-16")
+            self.assertEqual(len(got), 36)                                 # 12/12 の2場＋12/13 の1場、各12R（12/26 はまだ）
+            self.assertIn(("2026-12-13", "2606050411"), got)
+            self.assertFalse(any(c.startswith("26060507") for _, c in got))
+            n_day = sum(1 for u in calls if "/race/list/" in u)
+            self.assertEqual(n_day, 3)
+            calls.clear()
+            got2 = s.sportnavi_codes(get, cp, "2026-11", today="2026-12-16")
+            self.assertEqual(set(got2), set(got))
+            self.assertEqual(sum(1 for u in calls if "/race/list/" in u), 0)   # 2回目は控えを使い、日のページは読まない
+
+    def test_race_codes_union_with_labels(self):
+        import tempfile
+        from pathlib import Path
+        from sire_db_v1 import schedule as s
+        get = lambda u: BeautifulSoup(MONTH_HTML if "month=12" in u else (day_html(u.rsplit("/", 1)[1]) if "/race/list/" in u else "<p></p>"), "html.parser")
+        with tempfile.TemporaryDirectory() as d:
+            got = s.race_codes(["2026"], get, Path(d) / "c.json", today="2026-12-16")
+            lab = s.race_codes(["2026"])
+            self.assertTrue(set(lab) <= set(got))
+            self.assertIn(("2026-12-12", "2609050311"), got)
+            self.assertEqual(got, sorted(set(got), reverse=True))
+
+
 if __name__ == "__main__":
     unittest.main()

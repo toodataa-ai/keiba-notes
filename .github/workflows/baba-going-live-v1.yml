@@ -53,30 +53,16 @@ jobs:
       - name: Tests
         working-directory: baba_models_v2
         run: python -W ignore -m unittest test_jra_going_now test_going_predict_live test_going_forecast test_going_sportnavi
-      - name: Refresh the last few race days' official results (previous-day features)
+      - name: Set the date and track (the JRA results database is no longer read; see the comment)
         working-directory: baba_models_v2
         run: |
           D="${{ inputs.date }}"; if [ -z "$D" ]; then D=$(TZ=Asia/Tokyo date +%F); fi
           T="${{ matrix.track }}"
           echo "DAY=$D" >> "$GITHUB_ENV"; echo "TRACK=$T" >> "$GITHUB_ENV"
-          python - <<PY
-          import datetime as dt
-          d=dt.date.fromisoformat("$D"); a=(d.replace(day=1)-dt.timedelta(days=1)).strftime('%Y%m'); b=d.strftime('%Y%m')
-          open('/tmp/range','w').write(a+' '+b)
-          PY
-          read A B < /tmp/range || true
-          python jra_going_labels.py index --start $A --end $B --out /tmp/days.json || echo '{"days": []}' > /tmp/days.json   # JRA 403（2026-12-08〜）でも続ける
-          python - <<PY
-          import json, datetime as dt
-          d=dt.date.fromisoformat("$D"); lo=(d-dt.timedelta(days=5)).isoformat(); hi=(d-dt.timedelta(days=1)).isoformat()
-          TJ={'fukushima':'福島','tokyo':'東京','kyoto':'京都','nakayama':'中山','hanshin':'阪神','niigata':'新潟','chukyo':'中京','kokura':'小倉','sapporo':'札幌','hakodate':'函館'}['$T']
-          x=json.load(open('/tmp/days.json',encoding='utf-8'))
-          x['days']=[r for r in x['days'] if lo<=r['date']<=hi and r['track']==TJ]
-          print('recent days', [r['date'] for r in x['days']])
-          json.dump(x,open('/tmp/days_recent.json','w',encoding='utf-8'),ensure_ascii=False)
-          PY
+          # 前の開催日の公式の馬場（JRA のレース結果データベース /JRADB/accessS.html）は、2026-12-09 から
+          # GitHub Actions からのアクセスが 403 で拒否されるため取りに行かない（ユーザー決定 2026-12-16）。
+          # going_predict_live.py は保存済みの going_labels と、あれば going_labels/recent/*.csv を使う。
           mkdir -p going_labels/recent
-          python jra_going_labels.py collect --days /tmp/days_recent.json --year "${D:0:4}" --out going_labels/recent/recent.csv || true
       - name: Predict (record only)
         working-directory: baba_models_v2
         run: python -W ignore going_predict_live.py --track "$TRACK" --date "$DAY"

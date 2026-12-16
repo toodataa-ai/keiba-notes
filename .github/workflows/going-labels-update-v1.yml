@@ -5,7 +5,7 @@ on:
     # 毎日 06:10 JST（前日までの開催分を足す。GitHub の定時は遅れることがある＝Claude の朝の起動役からも起動する）
     - cron: '10 21 * * *'
 permissions:
-  contents: write
+  contents: read
   actions: write
 concurrency:
   group: going-labels-update
@@ -13,30 +13,13 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 10
+    # 2026-12-16（ユーザー決定）：JRA のレース結果データベース（/JRADB/accessS.html）が 2026-12-09 から
+    # GitHub Actions からのアクセスを 403 で拒否するため、ここでは JRA を読まない。
+    # 取得するレースの一覧は、取得プログラム自身がスポーツナビの開催一覧から作る（sire_db_v1/schedule.py）。
+    # この処理は毎朝（と Claude の朝の起動役 D1 から）取得プログラムを起動するだけ。表示名は実行記録の照合に使うので変えない。
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - run: python -m pip install --disable-pip-version-check requests beautifulsoup4
-      - run: python -m unittest test_jra_going_labels
-        working-directory: baba_models_v2
-      - name: Add newly held races to the per-year lists (only days before today, only days not yet listed)
-        id: upd
-        run: |
-          set -euo pipefail
-          python baba_models_v2/jra_going_labels.py update --dir baba_models_v2/going_labels --work "$RUNNER_TEMP" | tee "$RUNNER_TEMP/upd.txt"
-          echo "new=$(sed -n 's/.*new races \([0-9]*\).*/\1/p' "$RUNNER_TEMP/upd.txt" | tail -1)" >> "$GITHUB_OUTPUT"
-      - name: Commit the list
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add baba_models_v2/going_labels
-          git diff --cached --quiet && { echo 'nothing new'; exit 0; }
-          git commit -q -m "取得対象のレース一覧に、新しく開催された分を追加（自動）"
-          ok=0; for i in 1 2 3 4 5; do if git pull --rebase --autostash -q origin main && git push -q origin HEAD:main; then ok=1; break; fi; sleep $((i*3)); done; [ "$ok" = 1 ] || { echo 'push failed'; exit 1; }
-      - name: Start the crawlers (horses and race pages) now instead of waiting for their 6-hour schedule
-        if: ${{ steps.upd.outputs.new != '' && steps.upd.outputs.new != '0' }}
+      - name: Start the crawlers (horses and race pages); they build the race list from the Sportnavi schedule
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 DATA = Path(os.environ["SIRE_DATA_DIR"]) if os.environ.get("SIRE_DATA_DIR") else ROOT / "sire_db_v1" / "data"
 LABELS = ROOT / "baba_models_v2" / "going_labels"
 UA = "keiba-notes research/1.0 (low rate, research only; contact: github.com/toodataa-ai/keiba-notes)"
@@ -74,18 +75,11 @@ def _t(x) -> str:
     return re.sub(r"\s+", " ", x.get_text(" ", strip=True)).strip()
 
 
-def race_codes(years) -> list[tuple[str, str]]:
-    out = []
-    for y in years:
-        p = LABELS / f"jra_going_{y}.csv"
-        if not p.exists():
-            continue
-        for r in csv.DictReader(p.open(encoding="utf-8")):
-            v = VENUE.get(r["track"])
-            if v:
-                out.append((r["date"], f"{r['date'][2:4]}{v}{int(r['kai']):02d}{int(r['nichime']):02d}{int(r['race_no']):02d}"))
-    out.sort(reverse=True)
-    return out
+def race_codes(years, get=None) -> list[tuple[str, str]]:
+    """[(date, code)] 新しい順。code = 年2桁+競馬場+回+日目+R。
+    保存済みの JRA 馬場ラベル（読むだけ）＋スポーツナビの開催一覧（get を渡したとき）。sire_db_v1/schedule.py を参照。"""
+    from sire_db_v1.schedule import race_codes as _rc
+    return _rc(years, get, DATA / "schedule_race_pages.json" if get is not None else None)
 
 
 def cell(c) -> str:
@@ -162,7 +156,7 @@ def main():
     print("incomplete pages removed (will refetch):", len(gone), flush=True)
     done_p = DATA / "race_pages_done.txt"
     done = set(done_p.read_text().split()) if done_p.exists() else set()
-    todo = [(d, c) for d, c in race_codes(a.years.split(",")) if c not in done]
+    todo = [(d, c) for d, c in race_codes(a.years.split(","), get) if c not in done]
     print("race pages todo:", len(todo))
     t0 = time.time(); n = 0; n_wait = 0
     for d, code in todo:
