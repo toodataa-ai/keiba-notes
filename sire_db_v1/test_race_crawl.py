@@ -28,6 +28,37 @@ class T(unittest.TestCase):
         self.assertTrue(c and c[0][0] >= c[-1][0])
         self.assertEqual(len(c[0][1]), 10)
 
+    # ---- 未完成ページ（人気が「-」・通過順位が空）を取得済みにしない ----
+    HEAD = ["着順", "枠番", "馬番", "馬名", "タイム", "通過順位 上がり3Fタイム", "騎手名", "人気 （オッズ）", "調教師"]
+
+    def pages(self, pops):
+        rows = [[str(i + 1), "1", str(i + 1), "馬", "1:32.7", "13-12 34.0", "騎手", p, "調教師"] for i, p in enumerate(pops)]
+        rows.append(["取消", "8", "9", "馬", "", "", "騎手", "-", "調教師"])     # 取消の馬の「-」は数えない
+        return {"result": {"tables": [[self.HEAD] + rows]}}
+
+    def test_complete_page(self):
+        self.assertTrue(rc.is_complete(self.pages(["4 (6.2)", "14 (91.3)"])))
+
+    def test_incomplete_page(self):
+        self.assertFalse(rc.is_complete(self.pages(["- (6.2)", "- (91.3)"])))
+        self.assertFalse(rc.is_complete(self.pages(["4 (6.2)", "- (91.3)"])))
+        self.assertFalse(rc.is_complete({"result": {"tables": []}}))
+
+    def test_drop_incomplete(self):
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d); (d / "race_pages").mkdir()
+            recs = [{"code": "A", "pages": self.pages(["1 (2.0)"])}, {"code": "B", "pages": self.pages(["- (2.0)"])},
+                    {"code": "C", "pages": self.pages(["- (2.0)"]), "incomplete": True}]
+            (d / "race_pages" / "2026.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
+            (d / "race_pages_done.txt").write_text("A\nB\nC\n")
+            self.assertEqual(rc.drop_incomplete(d), ["B"])
+            left = [json.loads(x)["code"] for x in (d / "race_pages" / "2026.jsonl").read_text().splitlines()]
+            self.assertEqual(left, ["A", "C"])
+            self.assertEqual((d / "race_pages_done.txt").read_text().split(), ["A", "C"])
+            self.assertEqual(rc.drop_incomplete(d), [])
+
 
 if __name__ == "__main__":
     unittest.main()
