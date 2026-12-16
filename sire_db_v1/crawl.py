@@ -12,6 +12,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 # 馬ごとの生データは公開リポジトリに置かない：環境変数 SIRE_DATA_DIR（非公開リポジトリの中）に保存する
 DATA = Path(os.environ["SIRE_DATA_DIR"]) if os.environ.get("SIRE_DATA_DIR") else ROOT / "sire_db_v1" / "data"
 LABELS = ROOT / "baba_models_v2" / "going_labels"
@@ -27,20 +28,11 @@ def _t(x) -> str:
     return re.sub(r"\s+", " ", x.get_text(" ", strip=True)).strip()
 
 
-def race_codes(years) -> list[tuple[str, str]]:
-    """[(date, code)] 新しい順。code = 年2桁+競馬場+回+日目+R。"""
-    out = []
-    for y in years:
-        p = LABELS / f"jra_going_{y}.csv"
-        if not p.exists():
-            continue
-        for r in csv.DictReader(p.open(encoding="utf-8")):
-            v = VENUE.get(r["track"])
-            if not v:
-                continue
-            out.append((r["date"], f"{r['date'][2:4]}{v}{int(r['kai']):02d}{int(r['nichime']):02d}{int(r['race_no']):02d}"))
-    out.sort(reverse=True)
-    return out
+def race_codes(years, get=None) -> list[tuple[str, str]]:
+    """[(date, code)] 新しい順。code = 年2桁+競馬場+回+日目+R。
+    保存済みの JRA 馬場ラベル（読むだけ）＋スポーツナビの開催一覧（get を渡したとき）。sire_db_v1/schedule.py を参照。"""
+    from sire_db_v1.schedule import race_codes as _rc
+    return _rc(years, get, DATA / "schedule_sire.json" if get is not None else None)
 
 
 def parse_denma_horses(soup) -> list[str]:
@@ -353,7 +345,7 @@ def main():
             kidx[hid] = (kidx[hid][0], _today)
     stale_p.write_text("".join(x + "\n" for x in sorted(stale)), encoding="utf-8")
     print("refreshed known horses that ran since the last fetch:", ns, "left:", len(stale), flush=True)
-    todo = [(d, c) for d, c in race_codes(a.years.split(",")) if c not in done]
+    todo = [(d, c) for d, c in race_codes(a.years.split(","), get) if c not in done]
     print("races todo:", len(todo), "horses known:", len(seen))
     for d, code in todo:
         if (time.time() - t0) / 60 > a.max_minutes or (a.max_races and nr >= a.max_races):

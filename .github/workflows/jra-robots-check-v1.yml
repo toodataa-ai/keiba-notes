@@ -1,0 +1,25 @@
+name: JRA robots.txt check v1 (manual only, one request, saves nothing)
+# 2026-12-16（ユーザー指示）：JRA の一部ページが 2026-12-09 から GitHub Actions に 403 を返すため、
+# robots.txt が変わっていないか（以前の記録は「全面許可」）を GitHub Actions から1回だけ読んで確かめる。
+# 名乗り（User-Agent）は既存の取得プログラムと同じ。結果は実行記録（ログと Summary）に出すだけで、何もコミットしない。
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read https://www.jra.go.jp/robots.txt once
+        run: |
+          set -u
+          UA='keiba-notes track-condition research/1.0 (low rate, research only)'
+          code=$(curl -sS -o robots.txt -D headers.txt -w '%{http_code}' -A "$UA" --max-time 30 https://www.jra.go.jp/robots.txt || echo "curl-failed")
+          {
+            echo "## JRA robots.txt（$(TZ=Asia/Tokyo date '+%F %T') JST、1回だけ）"
+            echo "- HTTP: $code / 大きさ: $(wc -c < robots.txt 2>/dev/null || echo 0) バイト / sha256: $(sha256sum robots.txt 2>/dev/null | cut -c1-64)"
+            echo "- Disallow の行（空でないもの）: $(grep -i '^[[:space:]]*disallow:[[:space:]]*[^[:space:]]' robots.txt 2>/dev/null | wc -l)"
+            echo '### 応答ヘッダ（抜粋）'; echo '```'; grep -i -E '^(HTTP/|date|last-modified|content-type|server|x-|akamai|cache)' headers.txt 2>/dev/null; echo '```'
+            echo '### 本文'; echo '```'; head -c 20000 robots.txt 2>/dev/null; echo; echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"

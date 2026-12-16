@@ -87,11 +87,10 @@ def fetch_and_merge(today: date, tmp: Path):
             raise RuntimeError(f"気象庁の取得に失敗 {t}: {len(sj['failed'])}件")
         merge_by_date(HERE / f"weather/jma_hourly_{t}.csv", out, "observed_date", since,
                       lambda h, r: (r[h.index("station")], r[h.index("observed_date")], int(r[h.index("hour")] or 0)))
-    # ② 含水率・クッション値・使用コース
-    for t in TRACKS:
-        out = tmp / f"o_{t}.csv"
-        run([sys.executable, "jra_observations.py", "--track", t, "--from-year", min(years), "--to-year", max(years), "--output", str(out)])
-        merge_by_year(HERE / f"observations/{t}_observations.csv", out, "year", years, lambda h, r: (r[h.index("observed_date")], r[h.index("meeting")]))
+    # ② 含水率・クッション値・使用コース：JRA の過去の馬場データのページ（/keiba/baba/archive/）が
+    #    2026-12-09 から GitHub Actions からのアクセスを 403 で拒否するため、自動では取りに行かない（ユーザー決定 2026-12-16）。
+    #    保存済みの observations/*.csv はそのまま使う。再開するときはこの段を戻す（jra_observations.py は残してある）。
+    info["observations"] = "skipped: JRA archive 403 since 2026-12-09"
     # ③ 芝のA〜D
     out = tmp / "course.csv"
     run([sys.executable, "jra_course_overview.py", "--labels-dir", "going_labels", "--out", str(out), "--years", ",".join(sorted(years))])
