@@ -91,10 +91,9 @@ def fetch_and_merge(today: date, tmp: Path):
     #    2026-12-09 から GitHub Actions からのアクセスを 403 で拒否するため、自動では取りに行かない（ユーザー決定 2026-12-16）。
     #    保存済みの observations/*.csv はそのまま使う。再開するときはこの段を戻す（jra_observations.py は残してある）。
     info["observations"] = "skipped: JRA archive 403 since 2026-12-09"
-    # ③ 芝のA〜D
-    out = tmp / "course.csv"
-    run([sys.executable, "jra_course_overview.py", "--labels-dir", "going_labels", "--out", str(out), "--years", ",".join(sorted(years))])
-    merge_by_year(HERE / "going_labels/turf_course_by_day.csv", out, "year", years, lambda h, r: (r[h.index("year")], r[h.index("track")], int(r[h.index("kai")] or 0), int(r[h.index("nichime")] or 0)))
+    # ③ 芝のA〜D：JRA の馬場概要ページ（/keiba/baba/overview/）。JRA への自動アクセスをやめた（ユーザー決定 2026-12-16）ため取りに行かない。
+    #    保存済みの going_labels/turf_course_by_day.csv はそのまま使う。再開するときはこの段を戻す（jra_course_overview.py は残してある）。
+    info["course_overview"] = "skipped: no automatic JRA access since 2026-12-16"
     return info
 
 
