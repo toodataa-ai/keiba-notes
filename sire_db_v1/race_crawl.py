@@ -28,6 +28,46 @@ PAGES = {"result": "https://sports.yahoo.co.jp/keiba/race/result/{code}",
          "denma": "https://sports.yahoo.co.jp/keiba/race/denma/{code}"}
 GAP = 2.0
 PARSE_V = 1
+GIVE_UP_DAYS = 14   # レースの日からこの日数を過ぎても未完成なら、印（incomplete）を付けて保存し、取り直しをやめる
+
+
+def is_complete(pages) -> bool:
+    """結果ページが完成しているか。レースの翌日ごろは、着順・タイム・オッズは載っていても
+    人気が「-」・通過順位が空のまま（2026-11-28〜12-06 に実際に保存されてしまった）。
+    完成の条件：着順の表があり、完走した馬が1頭以上いて、その人気がどれも「-」でないこと。
+    （過去の完成済みの約3万レースでは、完走馬の人気が「-」の例は0件）"""
+    res = (pages or {}).get("result") or {}
+    t = next((t for t in res.get("tables") or [] if t and t[0] and t[0][0] == "着順"), None)
+    if t is None:
+        return False
+    head = t[0]
+    ip = next((i for i, h in enumerate(head) if h.startswith("人気")), None)
+    if ip is None:
+        return False
+    fin = [r for r in t[1:] if len(r) > ip and r[0].strip().isdigit()]
+    return bool(fin) and not any(r[ip].strip().startswith("-") for r in fin)
+
+
+def drop_incomplete(data: Path) -> list[str]:
+    """保存済みのうち未完成のページ（incomplete の印が付いたものを除く）を消し、取れた一覧からも外す。
+    -> 外したレースコード。次の取得で取り直される。"""
+    gone = set()
+    for p in sorted((data / "race_pages").glob("*.jsonl")):
+        keep = []; changed = False
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            if not rec.get("incomplete") and not is_complete(rec.get("pages")):
+                gone.add(rec["code"]); changed = True; continue
+            keep.append(line)
+        if changed:
+            tmp = p.with_suffix(".tmp"); tmp.write_text("\n".join(keep) + "\n", encoding="utf-8"); tmp.replace(p)
+    done_p = data / "race_pages_done.txt"
+    if gone and done_p.exists():
+        codes = [c for c in done_p.read_text().split() if c not in gone]
+        done_p.write_text("".join(c + "\n" for c in codes))
+    return sorted(gone)
 
 
 def _t(x) -> str:
@@ -118,19 +158,26 @@ def main():
 
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "race_pages").mkdir(exist_ok=True)
+    gone = drop_incomplete(DATA)
+    print("incomplete pages removed (will refetch):", len(gone), flush=True)
     done_p = DATA / "race_pages_done.txt"
     done = set(done_p.read_text().split()) if done_p.exists() else set()
     todo = [(d, c) for d, c in race_codes(a.years.split(",")) if c not in done]
     print("race pages todo:", len(todo))
-    t0 = time.time(); n = 0
+    t0 = time.time(); n = 0; n_wait = 0
     for d, code in todo:
         if (time.time() - t0) / 60 > a.max_minutes or (a.max_races and n >= a.max_races):
             break
         pages = fetch(code)
         if pages is None:
             continue                           # 取れなかったレースは done にしない（次回また試す）
-        rec = {"code": code, "date": d, "fetched": datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d"),
-               "parse_v": PARSE_V, "pages": pages}
+        now = datetime.now(timezone(timedelta(hours=9)))
+        rec = {"code": code, "date": d, "fetched": now.strftime("%Y-%m-%d"), "parse_v": PARSE_V, "pages": pages}
+        if not is_complete(pages):
+            if (now.date() - datetime.strptime(d, "%Y-%m-%d").date()).days <= GIVE_UP_DAYS:
+                n_wait += 1
+                continue                       # まだ未完成（人気・通過順位が空）。保存せず、次回また試す
+            rec["incomplete"] = True           # 長く完成しないページは印を付けて保存（取り直しを続けない）
         with (DATA / "race_pages" / f"{d[:4]}.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         with done_p.open("a") as f:
@@ -138,7 +185,7 @@ def main():
         n += 1
         if n % 50 == 0:
             print(f"race pages {n} elapsed {(time.time()-t0)/60:.0f} min", flush=True)
-    print(f"done: race pages +{n}, remaining races {len(todo) - n}")
+    print(f"done: race pages +{n}, not yet complete (retry later) {n_wait}, remaining races {len(todo) - n}")
 
 
 if __name__ == "__main__":
