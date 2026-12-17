@@ -132,11 +132,13 @@ def main():
             print("FAIL", jid, str(e)[:300], file=sys.stderr, flush=True)
         finally:
             shutil.rmtree(work, ignore_errors=True)
+    mine_ids = {jid for jid, _, _ in JOBS}
+    jobs += [j for j in prev.get("jobs", []) if j.get("id") not in mine_ids]  # 他の処理（baba_data など）の記録は残す
     out = {"version": 1, "generated_at": now, "data_through": through, "jobs": jobs}
     LOG.parent.mkdir(parents=True, exist_ok=True)
     LOG.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    bad = [j["id"] for j in jobs if j["status"] != "ok"]
-    print("done:", len(jobs) - len(bad), "ok /", len(bad), "failed", bad)
+    bad = [j["id"] for j in jobs if j["id"] in mine_ids and j["status"] != "ok"]
+    print("done:", len(mine_ids) - len(bad), "ok /", len(bad), "failed", bad)
     return 0 if not bad else 1
 
 

@@ -43,10 +43,9 @@ jobs:
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/derived_refresh_v1.json docs/data/trainer_strength_v1.json docs/data/track_trends_v1.json docs/data/people_trends_v1.json docs/data/sire_firstwin_v1.json docs/data/step1_factor_strength_v1.json sim_v2/step1_factor_coef.json
-          git diff --cached --quiet && { echo 'no change'; exit 0; }
-          git commit -q -m "各ページ・予想で使う数字を最新のデータで作り直し（自動）"
-          ok=0; for i in 1 2 3 4 5; do if git pull --rebase --autostash -q origin main && git push -q origin HEAD:main; then ok=1; break; fi; sleep $((i*3)); done; [ "$ok" = 1 ] || { echo 'push failed'; exit 1; }
+          # 記録 derived_refresh_v1.json は馬場データ更新（baba-data-refresh-v1）と共有。rebase で衝突させず、main の最新版へ自分の job の分だけ書き戻す
+          ids=$(python3 -c "from sim_v2.refresh_derived import JOBS; print(','.join(j[0] for j in JOBS))")
+          tools/push_refresh_v1.sh "各ページ・予想で使う数字を最新のデータで作り直し（自動）" "$ids" --top -- docs/data/trainer_strength_v1.json docs/data/track_trends_v1.json docs/data/people_trends_v1.json docs/data/sire_firstwin_v1.json docs/data/step1_factor_strength_v1.json sim_v2/step1_factor_coef.json
       - name: Fail if any job failed (after committing what succeeded)
         if: ${{ steps.rb.outputs.code != '0' }}
         run: echo 'some jobs failed; see docs/data/derived_refresh_v1.json' && exit 1
