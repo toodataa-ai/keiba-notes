@@ -32,7 +32,7 @@ from scipy.optimize import minimize
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from market_residual_v1.features import LABELS, NAMES, State, build_rows, clean_rows, load_pedigree  # noqa: E402
+from market_residual_v1.features import ALL_NAMES, LABELS, NAMES, NAMES_V2, State, build_rows, clean_rows, load_pedigree  # noqa: E402
 from trends_v1.parse import iter_races  # noqa: E402
 
 SINCE = "2019-01-01"
@@ -116,10 +116,71 @@ def prerace_odds(root: Path):
     return out
 
 
+def ef_2018(races):
+    """B に使う「人気から期待される着順」の表を、2018年（係数・評価に使わない年）のレースだけで作る。"""
+    from baba_bias_v1.core import expected_finish_table
+    rs = []
+    for race, rows in races:
+        if race["date"] >= "2019-01-01" or race["surface"] not in ("芝", "ダート"):
+            continue
+        hs = [{"fin": r["finish"], "pop": r.get("pop"), "pos": r.get("pass"), "no": r.get("no")}
+              for r in rows if isinstance(r.get("finish"), int) and r.get("no")]
+        rs.append({"n": len(hs), "horses": hs})
+    return expected_finish_table(rs)
+
+
+V1_TEST_END = "2026-11-23"     # v1 の評価の最終日（確定オッズ）
+V1_PRERACE_END = "2026-12-06"  # v1 の発走前オッズでの比較の最終日
+
+
+def run_v2(rows, pre_rows, pre, out):
+    """追加検証 v2（README の事前登録）：A・B をそれぞれオッズ＋その1つで評価。合否＝後半の95%幅の下限が0より上。
+    期間は v1 と同じ（評価は V1_TEST_END まで、発走前オッズは V1_PRERACE_END まで）。"""
+    rows = [r for r in rows if r[0] <= V1_TEST_END]
+    pre_rows = [r for r in pre_rows if r[0] <= V1_PRERACE_END]
+    tr = [r for r in rows if r[0] < SPLIT]
+    te11 = [r for r in rows if r[0] >= SPLIT and r[5]["no"] == TARGET_R]
+    P_tr, P_te = Pack(tr), Pack(te11)
+    base = fit(P_tr, [])
+    bnl, _ = P_te.per_race_nll(base, [])
+    mkt, _ = P_te.per_race_nll(np.array([1.0]), [])
+    v1c = NAMES.index("sire_ae")
+    v1_th = fit(P_tr, [v1c]); v1_nl, _ = P_te.per_race_nll(v1_th, [v1c])
+    res = {"note": "研究のみ。追加検証 v2（README の事前登録どおり）。C（前走の不利）は結果ページに文章が無いため見送り。オッズは確定オッズ。",
+           "periods": {"train": f"{SINCE}〜{SPLIT}の前日", "test": f"{SPLIT}〜{te11[-1][0] if te11 else ''}"},
+           "races": {"train_all": len(tr), "test_11R": len(te11)},
+           "odds_only_ll": float(bnl.mean()), "market_raw_ll": float(mkt.mean()),
+           "C_prev_trouble": "見送り：保存済みの結果ページにレースごとの不利・コメントの文章が無い（全レースを検索して0件。出遅れ・接触などの語は取得日のニュース欄＝別レースで、取得日がレースより後なので使うと漏れ）",
+           "feature_labels": {k: LABELS[k] for k in NAMES_V2}, "candidates": {}}
+    pr_rows = [r[:5] for r in pre_rows]
+    Pp = Pack(pr_rows) if pr_rows else None
+    pb = Pp.per_race_nll(base, [])[0] if Pp else None
+    for k, name in enumerate(NAMES_V2):
+        c = len(NAMES) + k
+        col = P_tr.X[:, c]
+        th = fit(P_tr, [c])
+        g, _ = gain(P_te, bnl, th, [c], seed=200 + k)
+        g.update({"coef": float(th[1]), "a": float(th[0]), "pass": g["ci95"][0] > 0,
+                  "train_stats": {"mean": float(col.mean()), "sd": float(col.std()), "nonzero": float((col != 0).mean())},
+                  "test_nonzero": float((P_te.X[:, c] != 0).mean())})
+        th2 = fit(P_tr, [v1c, c])
+        g2, _ = gain(P_te, v1_nl, th2, [v1c, c], seed=300 + k)
+        g["ref_on_top_of_v1_final(sire_ae)"] = {**g2, "coef": float(th2[2])}
+        if Pp:
+            g["prerace"] = {"races": len(pr_rows), **gain(Pp, pb, th, [c], seed=400 + k)[0]}
+        res["candidates"][name] = g
+        print("%-13s b=%+.3f 改善 %+.4f 95%%[%+.4f,%+.4f] 合否 %s" % (name, th[1], g["gain"], *g["ci95"], g["pass"]), file=sys.stderr)
+    txt = json.dumps(res, ensure_ascii=False, indent=1)
+    print(txt)
+    if out:
+        Path(out).write_text(txt + "\n", encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--v2", action="store_true", help="追加検証 v2（A・B）だけを出す")
     a = ap.parse_args()
     data = Path(a.data)
     sire_of, line_of = load_pedigree(data)
@@ -127,7 +188,9 @@ def main():
     print("レース", len(races), "血統のある馬", len(sire_of), file=sys.stderr)
     pre = prerace_odds(ROOT)
     pre_rows = []
-    rows = build_rows(races, State(sire_of, line_of), since=SINCE, alt_odds={k: v[1] for k, v in pre.items()}, alt_out=pre_rows)
+    rows = build_rows(races, State(sire_of, line_of, ef=ef_2018(races)), since=SINCE, alt_odds={k: v[1] for k, v in pre.items()}, alt_out=pre_rows)
+    if a.v2:
+        return run_v2(rows, pre_rows, pre, a.out)
     tr = [r for r in rows if r[0] < SPLIT]
     te11 = [r for r in rows if r[0] >= SPLIT and r[5]["no"] == TARGET_R]
     tr11 = [r for r in tr if r[5]["no"] == TARGET_R]

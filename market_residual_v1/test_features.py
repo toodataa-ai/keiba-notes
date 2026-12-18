@@ -11,10 +11,13 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from market_residual_v1.features import NAMES, State, build_rows  # noqa: E402
+from market_residual_v1.features import ALL_NAMES, NAMES, State, build_rows  # noqa: E402
 
 VENUES = ["東京", "京都"]
 DATES = ["2019-01-%02d" % d for d in range(5, 29, 3)] + ["2019-02-%02d" % d for d in range(1, 28, 3)]
+
+
+EF = [0.05 + 0.1 * i for i in range(10)]
 
 
 def make_races(seed=0):
@@ -41,7 +44,8 @@ def make_races(seed=0):
 
 
 def feats(races, sire_of, line_of):
-    rows = build_rows(copy.deepcopy(races), State(sire_of, line_of), since="2019-01-01")
+    # v2 の B を動かすため、期待着順の表を渡し、1日1レースでも傾向を測る（本番は2018年で固定・4レース以上）
+    rows = build_rows(copy.deepcopy(races), State(sire_of, line_of, ef=EF, min_day_races=1), since="2019-01-01")
     return {r[1]: r[2] for r in rows}
 
 
@@ -118,4 +122,25 @@ def test_features_change_with_past_data():
     a = feats(alt, s, l)
     last_day = [r["code"] for r, _ in races if r["date"] == DATES[-1]]
     assert any(a[c] != base[c] for c in last_day)
-    assert len(base[last_day[0]][0]) == len(NAMES)
+    assert len(base[last_day[0]][0]) == len(ALL_NAMES)
+
+
+def test_v2_features_are_used():
+    """A・B が実際に0以外の値を取る（テストが空回りしていないことの確認）"""
+    races, s, l = make_races()
+    base = feats(races, s, l)
+    ia, ib = ALL_NAMES.index("race_level"), ALL_NAMES.index("bias_against")
+    xs = [x for X in base.values() for x in X]
+    assert any(x[ia] != 0 for x in xs) and any(x[ib] != 0 for x in xs)
+
+
+def test_v2_future_wins_do_not_change_race_level():
+    """前走の相手が、今回のレースの日以降に勝っても A は変わらない（勝ちの記録は前日まで）"""
+    races, s, l = make_races()
+    base = feats(races, s, l)
+    ia = ALL_NAMES.index("race_level")
+    for cut in DATES[4:]:
+        alt = feats(scramble(races, cut, seed=7), s, l)
+        for race, _ in races:
+            if race["date"] < cut:
+                assert [x[ia] for x in alt[race["code"]]] == [x[ia] for x in base[race["code"]]]

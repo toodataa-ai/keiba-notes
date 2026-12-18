@@ -43,6 +43,13 @@ LABELS = {
     "dist_short": "距離短縮", "prev_below_pop": "前走が人気より凡走", "heavy_prev": "前走の馬体重521kg以上",
     "light_prev": "前走の馬体重440kg以下", "starts_4_9": "出走数4〜9戦", "seattle_line": "父の系統シアトルスルー系",
 }
+# 追加検証 v2（README の事前登録どおり。X の末尾に足す。v1 の列の番号は変えない）
+NAMES_V2 = [
+    "race_level",      # A：前走で一緒に走った他の馬のうち、その後（今回の前日まで）に勝った馬の割合
+    "bias_against",    # B：前走の日の馬場傾向（前残り・外有利）に逆らう位置にいたか
+]
+LABELS.update({"race_level": "A：前走のレースレベル（相手のその後の勝ち上がり率）", "bias_against": "B：前走の馬場傾向への逆らい"})
+ALL_NAMES = NAMES + NAMES_V2
 K_AE = 10.0     # A/E の縮小（期待の勝ち数の目安）
 
 
@@ -117,13 +124,21 @@ def clean_rows(rows: list):
 class State:
     """前日までの記録。feature() は読むだけ、update() はその日の全レースの後に呼ぶ。"""
 
-    def __init__(self, sire_of: dict | None = None, line_of: dict | None = None, prof: AciProfile | None = None):
+    def __init__(self, sire_of: dict | None = None, line_of: dict | None = None, prof: AciProfile | None = None,
+                 ef: list | None = None, min_day_races: int | None = None):
         self.sire_of = sire_of or {}
         self.line_of = line_of or {}
         self.prof = prof or AciProfile()
         self.hist = collections.defaultdict(list)   # 馬 -> [{date,dist,finish,heads,pop,weight,aci,wet,pct}]
         self.ae = collections.defaultdict(lambda: [0.0, 0.0])  # (種類, キー) -> [勝ち, 期待]
         self.last_date = None
+        # v2
+        self.runners = {}                  # レースコード -> 着順のある馬
+        self.last_win = {}                 # 馬 -> 最後に勝った日（前日まで）
+        self.day_bias = {}                 # (日付, 競馬場, 芝ダ) -> (前残り, 外有利)
+        self.ef = ef                       # 人気から期待される着順の表（2018年だけで固定）。None なら B は0
+        from baba_bias_v1.core import MIN_DAY_RACES
+        self.min_day_races = MIN_DAY_RACES if min_day_races is None else min_day_races
 
     # ---- 読むだけ ----
     def feature(self, race: dict, rows: list, morning_wet: bool) -> list[list[float]]:
@@ -159,9 +174,50 @@ class State:
                 1.0 if prev and prev["weight"] and prev["weight"] <= 440 else 0.0,
                 1.0 if 4 <= len(h) <= 9 else 0.0,
                 1.0 if sire and self.line_of.get(sire) == "シアトルスルー系" else 0.0,
+                self._race_level(r["horse"], prev),
+                self._bias_against(prev),
             ]
             X.append(x)
         return X
+
+    def _race_level(self, hid, prev) -> float:
+        if not prev or not prev.get("code"):
+            return 0.0
+        others = [h for h in self.runners.get(prev["code"], []) if h != hid]
+        if not others:
+            return 0.0
+        return sum(1 for h in others if self.last_win.get(h, "") > prev["date"]) / len(others)
+
+    def _bias_against(self, prev) -> float:
+        if not prev:
+            return 0.0
+        b = self.day_bias.get((prev["date"], prev.get("venue"), prev.get("surface")))
+        if not b:
+            return 0.0
+        v = 0.0
+        if prev.get("pos_pct") is not None:
+            v += b[0] * (prev["pos_pct"] - 0.5)
+        if prev.get("no_pct") is not None:
+            v += b[1] * (0.5 - prev["no_pct"])
+        return v
+
+    def _day_bias(self, date, day_races):
+        """その日の競馬場・芝ダごとの前残り・外有利（baba_bias_v1 と同じ計算。結果が出た後にだけ呼ぶ）"""
+        if self.ef is None:
+            return
+        from baba_bias_v1.core import race_front_outer
+        acc = collections.defaultdict(list)
+        for race, rows in day_races:
+            if race["surface"] not in ("芝", "ダート"):
+                continue
+            hs = [{"fin": r["finish"], "pop": r.get("pop"), "pos": r.get("pass"), "no": r.get("no")}
+                  for r in rows if isinstance(r.get("finish"), int) and r.get("no")]
+            fo = race_front_outer({"n": len(hs), "horses": hs}, self.ef)
+            if fo:
+                acc[(race["venue"], race["surface"])].append(fo)
+        for (v, sf), xs in acc.items():
+            if len(xs) >= self.min_day_races:
+                self.day_bias[(date, v, sf)] = (sum(x["front"] for x in xs) / len(xs), sum(x["outer"] for x in xs) / len(xs))
 
     # ---- その日が終わってから ----
     def update(self, date: str, day_races: list):
@@ -172,6 +228,7 @@ class State:
             ps = dict(zip([r["horse"] for r in rs], market_probs(rs))) if rs else {}
             wet = race.get("going") not in (None, "良")
             n = len(rows)
+            self.runners[race["code"]] = [r["horse"] for r in rows if r.get("horse") and isinstance(r.get("finish"), int)]
             for r in rows:
                 hid = r.get("horse")
                 if not hid:
@@ -179,13 +236,19 @@ class State:
                 f = r.get("finish")
                 self.hist[hid].append({"date": date, "dist": race["dist"], "finish": f, "heads": n, "pop": r.get("pop"),
                                        "weight": r.get("weight"), "aci": aci.get(hid), "wet": wet,
-                                       "pct": (f - 1) / max(1, n - 1) if isinstance(f, int) else None})
+                                       "pct": (f - 1) / max(1, n - 1) if isinstance(f, int) else None,
+                                       "code": race["code"], "venue": race.get("venue"), "surface": race["surface"],
+                                       "pos_pct": (r["pass"][-1] - 1) / max(1, n - 1) if r.get("pass") else None,
+                                       "no_pct": (r["no"] - 1) / max(1, n - 1) if r.get("no") else None})
+                if f == 1:
+                    self.last_win[hid] = date
                 if hid in ps:
                     w = 1.0 if f == 1 else 0.0; p = ps[hid]
                     sire = self.sire_of.get(hid)
                     for key in (("j", r.get("jockey")), ("t", r.get("trainer")), ("s", sire, race["surface"]) if sire else None):
                         if key and key[1]:
                             self.ae[key][0] += w; self.ae[key][1] += p
+        self._day_bias(date, day_races)
         self.last_date = date
 
 
