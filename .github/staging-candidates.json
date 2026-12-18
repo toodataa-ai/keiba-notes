@@ -1,16 +1,5 @@
 {
   "schema_version": 1,
   "how_it_works": "STAGING shows production pages, except pages listed here, which show the candidate source instead. Candidate sources are kept in production form under .github/staging-candidates/<same path as docs/>. After explicit user approval, .github/workflows/jra-ui-promote-v1.yml copies them byte-for-byte into docs/ and removes the entry.",
-  "candidates": [
-    {
-      "id": "ui-improvement-cycle-v2",
-      "title": "改善状況：2歳の初距離を見送りにする＋オッズ土台の補正の比較を表示する",
-      "pages": [
-        "improvement-cycle.html"
-      ],
-      "assets": [],
-      "summary": "2つの変更をまとめた案（同じページのため1つの案にした。2026-12-18）。①（元の ui-drop-first-distance-v1）2歳の初距離（100頭）は、対象が年に数レースしかなく届かないため、進捗バーとカードを外し、説明を「見送り」にする。記録の集計は裏で続ける。②Claude単独の比較に「オッズ土台の補正」（Issue #510 で登録）を追加：進捗まとめの1行、カード（Claude自身・朝のオッズだけ・補正モデルの外れ具合）、各研究の説明。claude_experiments_v1.json の market_residual を表示するだけ。",
-      "status": "awaiting_user_approval"
-    }
-  ]
+  "candidates": []
 }
