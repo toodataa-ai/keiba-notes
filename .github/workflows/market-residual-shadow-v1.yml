@@ -28,6 +28,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          [ -d claude_track/shadow/market_residual_gbm_v1 ] || { echo 'no shadow files yet'; exit 0; }
           git add claude_track/shadow/market_residual_gbm_v1
           git diff --cached --quiet && { echo 'no change'; exit 0; }
           git commit -q -m 'オッズ土台の補正モデル：Claude の予想レースの比較用の勝率を追加（研究・自動）'
