@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_public_release": "release/jra-site-v1.71-20261212",
-  "current_public_version": "1.71",
+  "current_public_release": "release/jra-site-v1.72-20261218",
+  "current_public_version": "1.72",
   "policy": {
     "snapshot_scope": "successful_production_UI_deploys_only",
     "rollback_scope": "only_verified_release_branches",
@@ -1516,6 +1516,27 @@
       "new_entry_pages": [],
       "scope_files": [
         "docs/operations.html"
+      ],
+      "public_http_files_verified": null
+    },
+    {
+      "release_id": "release/jra-site-v1.72-20261218",
+      "branch": "release/jra-site-v1.72-20261218",
+      "commit_sha": "c4ad59f5552aaf7e5c14671e5eda728b206973ac",
+      "deployed_at": "2026-12-18T20:40:51+09:00",
+      "workflow_run_id": 50287745704,
+      "validation_workflow_run_id": 50287745704,
+      "public_version": "1.72",
+      "note": "2026-12-18ユーザー明示承認済み。改善状況：2歳の初距離を見送りにする＋オッズ土台の補正の比較を表示する：2つの変更をまとめた案（同じページのため1つの案にした。2026-12-18）。①（元の ui-drop-first-distance-v1）2歳の初距離（100頭）は、対象が年に数レースしかなく届かないため、進捗バーとカードを外し、説明を「見送り」にする。記録の集計は裏で続ける。②Claude単独の比較に「オッズ土台の補正」（Issue #510 で登録）を追加：進捗まとめの1行、カード（Claude自身・朝のオッズだけ・補正モデルの外れ具合）、各研究の説明。claude_experiments_v1.json の market_residual を表示するだけ。",
+      "user_approval_quote": "本番リリースOK",
+      "staging_candidate_id": "ui-improvement-cycle-v2",
+      "user_approved": true,
+      "immutable_prediction_source_preserved": true,
+      "presentation_only": true,
+      "staging_identity_not_in_production": true,
+      "new_entry_pages": [],
+      "scope_files": [
+        "docs/improvement-cycle.html"
       ],
       "public_http_files_verified": null
     }
