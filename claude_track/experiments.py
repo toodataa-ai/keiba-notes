@@ -28,6 +28,10 @@ NEED_HORSES = 30
 # 規則は今週の結果を見たあとで決めたので、登録より後に作った予想（STEP1）のレースだけを数える。それ以前は参考の再現。
 MARKS_WIDE_REGISTERED_AT = "2026-11-24T06:30:00+09:00"
 MARKS_WIDE_STAKE = 100
+# オッズ土台の補正モデル（大規模探索 v3 の勾配ブースティング）：Issue #510 でユーザーが A（2026-12-18、チャット）。
+# 勝率は market_residual_v1/shadow.py が claude_track/shadow/market_residual_gbm_v1/ に書き出す（朝のオッズ＋前日までの記録だけ）。
+MARKET_RESIDUAL_REGISTERED_AT = "2026-12-18T12:00:00+09:00"
+MARKET_RESIDUAL_DIR = ROOT / "claude_track/shadow/market_residual_gbm_v1"
 NEED_FIRST_DIST = 100   # 初めての距離（2歳戦の距離延長）の馬が、この頭数たまったら判定（過去データでは差が小さいため、偶然と区別できる数を要求）
 
 
@@ -201,6 +205,46 @@ def _port_summary(rows):
     return {"claude_own": side("claude"), "mechanical_rule": side("mechanical")}
 
 
+def market_residual(pred_dir: Path, results_dir: Path, shadow_dir: Path = None) -> dict:
+    """Claude 自身の STEP1／朝のオッズだけ／補正モデルの3つを、同じ公式結果で比べる（勝ち馬に付けた確率の対数の外れ具合）。
+    出走した馬のうち3つ全部に確率がある馬だけで、それぞれ合計1に直して比べる。"""
+    from datetime import datetime
+    shadow_dir = shadow_dir or MARKET_RESIDUAL_DIR
+    rows = []
+    for rid, slot in sc.load_race_files(pred_dir).items():
+        f = shadow_dir / f"{rid}.json"
+        rf = sc.resolve_result(rid, results_dir)
+        if not f.exists() or rf is None or slot["step1"] is None:
+            continue
+        step1, result, sh = slot["step1"], json.loads(rf.read_text(encoding="utf-8")), json.loads(f.read_text(encoding="utf-8"))
+        if not sc.is_prospective(step1, result):
+            continue
+        if datetime.fromisoformat(step1["generated_at"]) < datetime.fromisoformat(MARKET_RESIDUAL_REGISTERED_AT):
+            continue
+        cl = {h["no"]: h["win_prob"] for h in step1.get("horses", []) if h.get("win_prob") is not None}
+        ch = {int(k): v for k, v in sh["win_prob"].items()}
+        oo = {int(k): v for k, v in sh["odds_only_prob"].items()}
+        common = set(cl) & set(ch) & set(oo)
+        winner = result["finish_order"][0]
+        if winner not in common or len(common) < 2:
+            continue
+        lls = {}
+        for name, pr in (("claude", cl), ("odds_only", oo), ("challenger", ch)):
+            q = _norm({k: pr[k] for k in common})
+            lls[name] = -math.log(q[winner])
+        rows.append({"race_id": rid, **{k + "_ll": v for k, v in lls.items()}})
+    n = len(rows)
+
+    def m(k):
+        return round(mean(r[k] for r in rows), 4) if n else None
+    return {"id": "claude+market_residual_gbm_v1", "registered_at": MARKET_RESIDUAL_REGISTERED_AT, "issue": 510,
+            "pairs": n, "dates": [r["race_id"][:10] for r in rows], "need_pairs": NEED_PAIRS,
+            "mean_log_loss_claude": m("claude_ll"), "mean_log_loss_odds_only": m("odds_only_ll"), "mean_log_loss_challenger": m("challenger_ll"),
+            "races_better_than_claude": sum(1 for r in rows if r["challenger_ll"] < r["claude_ll"]),
+            "races_better_than_odds_only": sum(1 for r in rows if r["challenger_ll"] < r["odds_only_ll"]),
+            "rows": rows, "state": "collecting" if n < NEED_PAIRS else "ready_for_decision"}
+
+
 def run(pred_dir: Path, results_dir: Path, root: Path = ROOT) -> dict:
     pairs, going_pairs, port_rows, mw_rows = [], [], [], []
     exp = {k: {"horses": 0, "pred_wins": 0.0, "actual_wins": 0, "races": set()} for k in ("E0", "E1", "E2")}
@@ -289,6 +333,7 @@ def run(pred_dir: Path, results_dir: Path, root: Path = ROOT) -> dict:
                                           "predicted_wins": round(v["pred_wins"], 3), "actual_wins": v["actual_wins"],
                                           "state": "collecting" if v["horses"] < NEED_HORSES else "ready_for_review"}
                                       for k, v in exp.items()}}}
+    out["market_residual"] = market_residual(pred_dir, results_dir)
     return out
 
 
