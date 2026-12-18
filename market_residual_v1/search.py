@@ -219,6 +219,9 @@ def final(a):
                          "ci95": [float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))],
                          "vs_market_raw": float((mkt - nl).mean())}
             out[name]["pass"] = out[name]["ci97_5"][0] > 0
+            h = len(dd) // 2   # 参考（合否には使わない）：判定期間の前半・後半
+            out[name]["first_half"] = float(dd[:h].mean()); out[name]["second_half"] = float(dd[h:].mean())
+            out[name]["share_races_better"] = float((dd > 0).mean())
         return out
     res = {"note": "大規模探索 v3 の判定（1回だけ）。合否は判定期間の各場11Rで、97.5%幅の下限が0より上。確定オッズ。",
            "frozen": fz, "test_11R": judge(Pte, 1), "test_all_races_ref": judge(Pall, 2)}

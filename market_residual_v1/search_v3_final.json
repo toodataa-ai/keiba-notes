@@ -1,0 +1,197 @@
+{
+ "note": "大規模探索 v3 の判定（1回だけ）。合否は判定期間の各場11Rで、97.5%幅の下限が0より上。確定オッズ。",
+ "frozen": {
+  "note": "大規模探索 v3 の最終モデル（選ぶ期間だけで決定。判定期間はまだ開けていない）",
+  "stepwise_features": [
+   "sire_ae",
+   "breeder_ae",
+   "age_months",
+   "trainer_ae",
+   "female",
+   "frame_pct"
+  ],
+  "gbm_params": {
+   "num_leaves": 7,
+   "learning_rate": 0.03,
+   "min_data_in_leaf": 400,
+   "feature_fraction": 0.7,
+   "lambda_l2": 10.0
+  },
+  "gbm_rounds": 250,
+  "features": [
+   "aci_last",
+   "aci_mean3",
+   "going_fit",
+   "jockey_ae",
+   "sire_ae",
+   "trainer_ae",
+   "prev_6_9",
+   "dist_short",
+   "prev_below_pop",
+   "heavy_prev",
+   "light_prev",
+   "starts_4_9",
+   "seattle_line",
+   "race_level",
+   "bias_against",
+   "starts_all",
+   "days_since",
+   "first_start",
+   "long_rest",
+   "prev_margin",
+   "margin_best5",
+   "margin_mean3",
+   "prev_fin_pct",
+   "prev_vs_pop",
+   "vs_pop_mean3",
+   "prev_logodds",
+   "prev_early_pos",
+   "early_pos_mean3",
+   "pos_gain_prev",
+   "prev_last3f",
+   "class_up",
+   "class_down",
+   "dist_change",
+   "surface_change",
+   "venue_same",
+   "carried_change",
+   "carried",
+   "jockey_change",
+   "course_win_rate",
+   "dist_fit",
+   "surface_fit",
+   "win_rate",
+   "top3_rate",
+   "bw_trend",
+   "nar_runs",
+   "age_months",
+   "female",
+   "jt_ae",
+   "jv_ae",
+   "sd_ae",
+   "dms_ae",
+   "owner_ae",
+   "breeder_ae",
+   "dam_ae",
+   "field_size",
+   "frame_pct",
+   "class_level",
+   "dist_k",
+   "is_turf",
+   "month_sin",
+   "month_cos",
+   "morning_wet_f"
+  ]
+ },
+ "test_11R": {
+  "races": 545,
+  "odds_only_ll": 2.172247902842456,
+  "market_raw_ll": 2.1715538770472005,
+  "stepwise": {
+   "gain": 0.005191885686419856,
+   "ci97_5": [
+    -0.001084688063494399,
+    0.01127659069601257
+   ],
+   "ci95": [
+    -0.00023373668036213538,
+    0.010716419289831672
+   ],
+   "vs_market_raw": 0.0044978598911644355,
+   "pass": false,
+   "first_half": 0.002488531971801177,
+   "second_half": 0.007885337006479491,
+   "share_races_better": 0.5412844036697247
+  },
+  "gbm": {
+   "gain": 0.011079824683724463,
+   "ci97_5": [
+    0.00207073675328365,
+    0.0203684616549496
+   ],
+   "ci95": [
+    0.003228407272271335,
+    0.019112185418611483
+   ],
+   "vs_market_raw": 0.010385798888469043,
+   "pass": true,
+   "first_half": 0.006605667154031324,
+   "second_half": 0.015537593357997478,
+   "share_races_better": 0.5266055045871559
+  }
+ },
+ "test_all_races_ref": {
+  "races": 6356,
+  "odds_only_ll": 1.9261089688408581,
+  "market_raw_ll": 1.926363838197081,
+  "stepwise": {
+   "gain": 0.002683530084435334,
+   "ci97_5": [
+    0.0011009601286701676,
+    0.004276385116776553
+   ],
+   "ci95": [
+    0.0013114929501648687,
+    0.00412176737094961
+   ],
+   "vs_market_raw": 0.0029383994406582815,
+   "pass": true,
+   "first_half": 0.0020003499212657263,
+   "second_half": 0.0033667102476049424,
+   "share_races_better": 0.5357142857142857
+  },
+  "gbm": {
+   "gain": 0.006412444395601303,
+   "ci97_5": [
+    0.003776201220890699,
+    0.00897573663086534
+   ],
+   "ci95": [
+    0.004083298447033317,
+    0.008748181979709637
+   ],
+   "vs_market_raw": 0.00666731375182425,
+   "pass": true,
+   "first_half": 0.005295930258215133,
+   "second_half": 0.007528958532987472,
+   "share_races_better": 0.4919760855884204
+  }
+ },
+ "prerace_ref": {
+  "races": 51,
+  "odds_only_ll": 2.144608441369465,
+  "market_raw_ll": 2.1493118418277057,
+  "stepwise": {
+   "gain": 0.01681848148217429,
+   "ci97_5": [
+    -0.005715392608230873,
+    0.04072702790341039
+   ],
+   "ci95": [
+    -0.0027874324909464335,
+    0.03778322777094369
+   ],
+   "vs_market_raw": 0.021521881940415523,
+   "pass": false,
+   "first_half": 0.01501867749552376,
+   "second_half": 0.018549062238569027,
+   "share_races_better": 0.5490196078431373
+  },
+  "gbm": {
+   "gain": 0.0053558190901740405,
+   "ci97_5": [
+    -0.021842871307715252,
+    0.03403159387857923
+   ],
+   "ci95": [
+    -0.018624444627364994,
+    0.03131145347737348
+   ],
+   "vs_market_raw": 0.010059219548415274,
+   "pass": false,
+   "first_half": 0.024969658947652466,
+   "second_half": -0.013503642311247522,
+   "share_races_better": 0.5294117647058824
+  }
+ }
+}
