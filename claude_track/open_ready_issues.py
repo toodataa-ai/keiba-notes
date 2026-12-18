@@ -41,6 +41,14 @@ def needed(exp: dict) -> list[dict]:
                              f"- 回収率：Claude自身 {c['roi']} ／ 上位3頭のワイド {m['roi']}\n- 的中レース：Claude自身 {c['hit_races']} ／ 上位3頭のワイド {m['hit_races']}\n"
                              f"- 使った金額：Claude自身 {c['stake_yen']}円 ／ 上位3頭のワイド {m['stake_yen']}円\n\n"
                              "チャットで A（買い方に取り入れる案を作る）／B（もう少し続ける）／C（採用しない）のどれかを伝えてください。")})
+    mr = exp.get("market_residual", {})
+    if mr.get("state") == "ready_for_decision":
+        out.append({"title": "[Claude単独] オッズ土台の補正モデル：判定できます",
+                    "body": (f"Claudeの予想 {mr['pairs']} レースで、朝のオッズを土台にした補正モデル（Issue #510 で登録）と比べました。\n\n"
+                             f"- 勝ち馬に付けた確率の平均的な外れ具合（小さいほど良い）：Claude自身 {mr['mean_log_loss_claude']:.3f} ／ 朝のオッズだけ {mr['mean_log_loss_odds_only']:.3f} ／ 補正モデル {mr['mean_log_loss_challenger']:.3f}\n"
+                             f"- 補正モデルが良かったレース：Claude自身より {mr['races_better_than_claude']}、オッズだけより {mr['races_better_than_odds_only']}\n\n"
+                             "過去データでの差は1レースあたり0.01ほどで、20レースでは偶然と区別しにくい点に注意してください。\n"
+                             "チャットで A（STEP1 に取り入れる案を作る）／B（もう少し続ける）／C（採用しない）のどれかを伝えてください。研究用で、購入はしません。")})
     fd = exp.get("first_distance", {})
     if fd.get("state") == "ready_for_review":
         e, kn = fd["groups"]["extension"], fd["groups"]["known"]
