@@ -75,3 +75,17 @@ class Anchored(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_longshot_win_mult(monkeypatch):
+    """単勝100倍以上は p を 0.822 倍（本命・大穴バイアス）。期待値が少しプラスの大穴単勝は候補から外れる"""
+    import claude_track.stake_opt as so
+    rows = [("単勝", (9,), 150.0, 0.006, 0.0075), ("単勝", (1,), 3.0, 0.30, 0.36)]
+    monkeypatch.setattr(so, "_anchored_rows", lambda *a, **k: (rows, []))
+    monkeypatch.setattr(so, "market_win_probs", lambda e: {1: 0.3, 2: 0.3, 9: 0.006, 4: 0.394})
+    monkeypatch.setattr(so, "sharpen", lambda m, k: (m, 1.0))
+    model = {1: 0.36, 2: 0.25, 9: 0.0075, 4: 0.3825}
+    out = so.optimize_anchored(model, [])
+    assert [c["selection"] for c in out["candidates"]] == [[1]]      # 0.0075×0.822×150−1 ＜ 0
+    out0 = so.optimize_anchored(model, [], {"longshot_win_mult": 1.0})
+    assert [9] in [c["selection"] for c in out0["candidates"]]

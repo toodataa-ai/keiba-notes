@@ -65,3 +65,27 @@ def test_own_result_does_not_change_own_features():
                 if x["code"] == race["code"]:
                     x.update(finish=r["finish"], ninki=r["pop"], margin="+3.0", passing="-".join(str(v) for v in r["pass"]), time="2:00.0")
         assert feats(alt, H2)[race["code"]] == base[race["code"]], race["code"]
+
+
+def test_live_card_theory_uses_only_past_and_card():
+    """開催日の当てはめ：今回の斤量（出馬表）と過去の記録だけで印を作る。ハンデ戦の斤量減に印がつき、倍率は打ち切りの範囲内"""
+    from theory_eval_v1.features import TheoryState
+    from theory_eval_v1.live import ADOPTED, card_theory
+    races, _, _ = make_races()
+    H = make_horses(races)
+    st = TheoryState(H, EF)
+    import itertools
+    its = items(races)
+    for d, g in itertools.groupby(sorted(its, key=lambda t: t[1]["date"]), key=lambda t: t[1]["date"]):
+        st.update(d, list(g))
+    last = max(r["date"] for r, _ in races)
+    hids = list(H)[:6]
+    hists = {i + 1: (h, [dict(x, carried=57.0) for x in H[h]["runs"]]) for i, h in enumerate(hids)}
+    card = {"date": "2099-01-01", "venue": "東京", "surface": "芝", "distance_m": 1600, "weight_rule": "ハンデ", "race_no": 11,
+            "going_cells": ["芝 良"], "horses": [{"number": i + 1, "weight_kg": 54.0 if i == 0 else 57.0, "sire": None} for i in range(6)]}
+    out = card_theory(st, card, hists)
+    assert last < card["date"]
+    assert any(m["flag"] == "t0_handicap_drop" for m in out[1]["marks"])
+    assert not any(m["flag"] == "t0_handicap_drop" for m in out[2]["marks"])
+    lo, hi = ADOPTED["cap"]
+    assert all(lo <= v["mult_theory"] <= hi for v in out.values())
