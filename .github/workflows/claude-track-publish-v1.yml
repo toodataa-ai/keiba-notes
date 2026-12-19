@@ -42,13 +42,12 @@ jobs:
             git reset -q --hard origin/main
             python3 -m claude_track.score_claude
             python3 -m claude_track.build_public
-            python3 -m claude_track.build_report
-            # LAB 試作：全馬の採点一覧・理論ごとの評価・馬券妙味（本番への切り替えはユーザー承認後）
-            python3 -m claude_track.build_report --layout v2 --lab --since 2026-12-19 --out-dir docs/lab/claude-reports-v2
+            # 予想結果ページ v2（全馬の採点一覧・理論ごとの評価・馬券妙味）：2026-12-20 ユーザー「本番リリースOK」
+            python3 -m claude_track.build_report --layout v2
             python3 -m claude_track.experiments
             python3 -m claude_track.head_to_head
             mkdir -p docs/claude-reports
-            git add claude_track/status_v1.json docs/data/predictors/claude_status_v1.json docs/data/predictors/claude_experiments_v1.json docs/data/predictors/head_to_head_v1.json docs/claude-reports docs/lab/claude-reports-v2
+            git add claude_track/status_v1.json docs/data/predictors/claude_status_v1.json docs/data/predictors/claude_experiments_v1.json docs/data/predictors/head_to_head_v1.json docs/claude-reports
             if git diff --cached --quiet; then echo 'no change'; exit 0; fi
             git commit -q -m 'Update Claude track scores and public data (derived only)'
             if git push origin HEAD:main; then exit 0; fi
