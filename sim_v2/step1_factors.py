@@ -255,7 +255,7 @@ def main():
                 th = card_theory(st, c, hists_for_theory)
                 for x in out:
                     t = th.get(x["no"]) or {"marks": [], "mult_theory": 1.0, "theory_reference": "理論の印：計算できない"}
-                    x["theory_factor"] = t["marks"]; x["mult_theory"] = t["mult_theory"]; x["theory_reference"] = t["theory_reference"]
+                    x["theory_factor"] = t["marks"]; x["theory_all_flags"] = t.get("all_flags", []); x["mult_theory"] = t["mult_theory"]; x["theory_reference"] = t["theory_reference"]
                     x["mult_total"] = round(x["mult_trainer"] * x["mult_kick"] * x["mult_dist"] * x["mult_theory"], 3)
             except Exception as e:   # 理論の印が作れなくても、ほかの補正は保存する（倍率1.0）
                 theory_note = f"理論の印を計算できない（倍率1.0）: {e!r}"

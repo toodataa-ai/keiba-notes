@@ -83,6 +83,8 @@ def card_theory(st, card, hists):
                 m *= a["mult"]
         lo, hi = ADOPTED["cap"]
         m = max(lo, min(hi, m))
+        allf = [{"flag": FLAG_NAMES[i], "on": bool(v), "adopted": FLAG_NAMES[i] in ADOPTED["flags"],
+                 "mult": ADOPTED["flags"][FLAG_NAMES[i]]["mult"] if FLAG_NAMES[i] in ADOPTED["flags"] else 1.0} for i, v in enumerate(f)]
         txt = "・".join("%s（%s ×%.3f）" % (x["label"], x["side"], x["mult"]) for x in marks) or "該当なし"
-        out[r["no"]] = {"marks": marks, "mult_theory": round(m, 3), "theory_reference": "理論の印：" + txt + "／理論の総合 ×%.3f" % m}
+        out[r["no"]] = {"marks": marks, "all_flags": allf, "mult_theory": round(m, 3), "theory_reference": "理論の印：" + txt + "／理論の総合 ×%.3f" % m}
     return out
