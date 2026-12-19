@@ -122,7 +122,10 @@ def optimize(model_win, entries, params=None):
 #  条件を満たす組が無ければ見送り。
 A_PARAMS = {"w": 0.5, "budget": 6000, "unit": 100, "ticket_cap": 1000, "horse_cap": 0.60, "kelly": 0.25,
             "bankroll": 60000, "types": ["単勝", "馬連", "馬単", "ワイド", "三連複", "三連単"],
-            "min_prob": 0.005, "max_odds": None, "require_complete": True}
+            "min_prob": 0.005, "max_odds": None, "require_complete": True,
+            # 本命・大穴バイアス（theory_eval_v1、2026-12-20 ユーザー決定で採用）：単勝100倍以上は、過去の実際の勝ち数が
+            # オッズの見込みの0.68倍（2019〜2026-11、両期間とも1未満）。効き目を半分に割り引いた0.822倍を単勝の p に掛ける
+            "longshot_odds": 100.0, "longshot_win_mult": 0.822}
 
 
 def _entropy(p):
@@ -202,6 +205,10 @@ def optimize_anchored(model_win, entries, params=None):
               "expected_value": round(p * o - 1, 4)} for t, sel, o, q, p in rows if p * o - 1 > 0]
     B, unit = P["budget"], P["unit"]
     pick = []
+    lm, lo_ = P.get("longshot_win_mult", 1.0), P.get("longshot_odds")
+    rows = [(t, sel, o, q, p * lm if (t == "単勝" and lo_ is not None and o >= lo_) else p) for t, sel, o, q, p in rows]
+    cands = [{"type": t, "selection": list(sel), "market_odds": o, "q": round(q, 6), "p": round(p, 6),
+              "expected_value": round(p * o - 1, 4)} for t, sel, o, q, p in rows if p * o - 1 > 0]
     for t, sel, o, q, p in rows:
         ev = p * o - 1
         if p >= P["min_prob"] and ev > 0 and (P["max_odds"] is None or o <= P["max_odds"]):
