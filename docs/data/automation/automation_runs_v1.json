@@ -1,12 +1,23 @@
 {
  "schema_version": 2,
- "generated_at": "2026-12-20T01:53:51+00:00",
+ "generated_at": "2026-12-20T02:20:41+00:00",
  "keep_days": 14,
  "note": "GitHub Actionsの実行記録（開始・終了時刻は実際の値、UTC）。ClaudeのT2/T3・ChatGPTの手動実行は含まない。by＝G:GitHub定時／H:Haiku起動役／O:Opusタスク／手:手動・復旧・push。",
  "workflows": {
   "baba-forecast-archive-v1.yml": {
    "label": "予報・馬場ページの保存",
    "runs": [
+    {
+     "id": 50569676487,
+     "event": "schedule",
+     "created_at": "2026-12-20T02:19:11Z",
+     "started_at": "2026-12-20T02:19:11Z",
+     "ended_at": "2026-12-20T02:20:12Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "G"
+    },
     {
      "id": 50557821883,
      "event": "workflow_dispatch",
@@ -657,17 +668,6 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "G"
-    },
-    {
-     "id": 47919874677,
-     "event": "workflow_dispatch",
-     "created_at": "2026-12-07T21:10:43Z",
-     "started_at": "2026-12-07T21:10:43Z",
-     "ended_at": "2026-12-07T21:11:14Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "H"
     }
    ]
   },
@@ -1352,6 +1352,17 @@
   "claude-race-data-v1.yml": {
    "label": "出馬表の取得",
    "runs": [
+    {
+     "id": 50569676746,
+     "event": "schedule",
+     "created_at": "2026-12-20T02:19:11Z",
+     "started_at": "2026-12-20T02:19:11Z",
+     "ended_at": null,
+     "status": "in_progress",
+     "conclusion": null,
+     "attempt": 1,
+     "by": "G"
+    },
     {
      "id": 50557829289,
      "event": "workflow_dispatch",
@@ -3365,6 +3376,17 @@
   "claude-track-publish-v1.yml": {
    "label": "Claudeの予想の採点・公開",
    "runs": [
+    {
+     "id": 50567391928,
+     "event": "push",
+     "created_at": "2026-12-20T01:54:17Z",
+     "started_at": "2026-12-20T01:54:17Z",
+     "ended_at": "2026-12-20T01:54:50Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "手"
+    },
     {
      "id": 50567006756,
      "event": "push",
