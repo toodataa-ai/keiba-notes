@@ -99,3 +99,51 @@ def test_theory_era_fallback_day():
     p = {"step1_factors": {"file": "docs/data/step1_factors/2026-12-20_阪神.json"}}
     assert theory_era("2026-12-20", p) == "pre_theory_fallback"
     assert theory_era("2026-12-20", {}) == "pre_theory_fallback"
+
+
+def _revision_tree(tmp: Path, s1_times, s2_specs):
+    """tmp/<root>: inputs + predictions。s2_specs = [(generated_at, step1 のファイル名)]"""
+    rid = "2026-12-20-06-11"
+    inp = tmp / "claude_track/inputs" / rid; inp.mkdir(parents=True)
+    (inp / "card.json").write_text(json.dumps({"start_at": "2026-12-20T15:11:00+09:00"}), encoding="utf-8")
+    pd = tmp / "claude_track/predictions"; (pd / rid).mkdir(parents=True)
+    names = []
+    for i, t in enumerate(s1_times):
+        n = f"step1-{i}.json"; names.append(n)
+        (pd / rid / n).write_text(json.dumps({"race_id": rid, "stage": "step1", "generated_at": t, "input_file": f"claude_track/inputs/{rid}/card.json",
+                                              "horses": [{"no": 1, "win_prob": 1.0}], "ver": i}), encoding="utf-8")
+    for j, (t, s1n) in enumerate(s2_specs):
+        (pd / rid / f"step2-{j}.json").write_text(json.dumps({"race_id": rid, "stage": "step2", "generated_at": t, "bets": [], "ver": j,
+                                                             "step1_file": f"claude_track/predictions/{rid}/{s1n}"}), encoding="utf-8")
+    return pd, rid
+
+
+def test_prerace_revision_becomes_official():
+    with tempfile.TemporaryDirectory() as d:
+        pd, rid = _revision_tree(Path(d), ["2026-12-20T09:23:40+09:00", "2026-12-20T11:00:00+09:00"],
+                                 [("2026-12-20T09:28:51+09:00", "step1-0.json"), ("2026-12-20T11:10:00+09:00", "step1-1.json")])
+        s = sc.load_race_files(pd)[rid]
+        assert s["step1"]["ver"] == 1 and s["step2"]["ver"] == 1 and s["revised"]
+        assert len(s["files"]) == 4                     # 古い版も消えずに残る
+
+
+def test_revision_after_start_is_ignored():
+    with tempfile.TemporaryDirectory() as d:
+        pd, rid = _revision_tree(Path(d), ["2026-12-20T09:23:40+09:00", "2026-12-20T15:30:00+09:00"],
+                                 [("2026-12-20T09:28:51+09:00", "step1-0.json"), ("2026-12-20T15:31:00+09:00", "step1-1.json")])
+        s = sc.load_race_files(pd)[rid]
+        assert s["step1"]["ver"] == 0 and s["step2"]["ver"] == 0
+
+
+def test_step2_pairs_with_official_step1():
+    """新しい STEP1 だけ発走前に保存でき、STEP2 が古い STEP1 を指すときは、古い STEP2 を新しい STEP1 と組ませない"""
+    with tempfile.TemporaryDirectory() as d:
+        pd, rid = _revision_tree(Path(d), ["2026-12-20T09:23:40+09:00", "2026-12-20T11:00:00+09:00"],
+                                 [("2026-12-20T09:28:51+09:00", "step1-0.json")])
+        s = sc.load_race_files(pd)[rid]
+        assert s["step1"]["ver"] == 1 and s["step2"] is None
+
+
+def test_theory_applied_prefers_prediction_record():
+    assert not sc.theory_applied({"step1_factors": {"file": "x", "theory_note": "計算できない"}})
+    assert sc.theory_applied({"step1_factors": {"file": "nope.json", "theory_version": "theory_eval_v1/adopted_v1.json", "theory_note": None}})
