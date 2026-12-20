@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "generated_at": "2026-12-20T09:21:38+00:00",
+ "generated_at": "2026-12-20T09:23:44+00:00",
  "keep_days": 14,
  "note": "GitHub Actionsの実行記録（開始・終了時刻は実際の値、UTC）。ClaudeのT2/T3・ChatGPTの手動実行は含まない。by＝G:GitHub定時／H:Haiku起動役／O:Opusタスク／手:手動・復旧・push。",
  "workflows": {
@@ -2905,6 +2905,17 @@
    "label": "改善案と今の予想の採点",
    "runs": [
     {
+     "id": 50607121352,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-20T09:22:56Z",
+     "started_at": "2026-12-20T09:22:56Z",
+     "ended_at": "2026-12-20T09:23:25Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "O"
+    },
+    {
      "id": 50503169154,
      "event": "schedule",
      "created_at": "2026-12-19T15:10:32Z",
@@ -3162,6 +3173,17 @@
   "jra-improvement-pipeline-v1.yml": {
    "label": "基準に届いたかの確認・通知",
    "runs": [
+    {
+     "id": 50607098918,
+     "event": "push",
+     "created_at": "2026-12-20T09:22:41Z",
+     "started_at": "2026-12-20T09:22:41Z",
+     "ended_at": "2026-12-20T09:23:03Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "手"
+    },
     {
      "id": 50504945812,
      "event": "schedule",
@@ -3432,13 +3454,35 @@
    "label": "Claudeの予想の採点・公開",
    "runs": [
     {
+     "id": 50607098908,
+     "event": "push",
+     "created_at": "2026-12-20T09:22:41Z",
+     "started_at": "2026-12-20T09:22:41Z",
+     "ended_at": "2026-12-20T09:23:15Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "手"
+    },
+    {
+     "id": 50607038145,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-20T09:22:04Z",
+     "started_at": "2026-12-20T09:22:04Z",
+     "ended_at": "2026-12-20T09:22:50Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "O"
+    },
+    {
      "id": 50606949532,
      "event": "workflow_dispatch",
      "created_at": "2026-12-20T09:21:10Z",
      "started_at": "2026-12-20T09:21:10Z",
-     "ended_at": null,
-     "status": "in_progress",
-     "conclusion": null,
+     "ended_at": "2026-12-20T09:21:44Z",
+     "status": "completed",
+     "conclusion": "success",
      "attempt": 1,
      "by": "O"
     },
