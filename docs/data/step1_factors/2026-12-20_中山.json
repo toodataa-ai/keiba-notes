@@ -6,10 +6,10 @@
  "race_no": 11,
  "distance_m": 1800,
  "coef_version": "step1_factor_coef.json",
- "generated_at": "2026-12-20T09:20:27+09:00",
+ "generated_at": "2026-12-20T10:47:39+09:00",
  "usage": "勝率に mult_total を掛けて全頭の合計を1に直す。kick_reference と theory_reference は各馬の reason に必ず書く",
  "theory_version": "theory_eval_v1/adopted_v1.json",
- "theory_note": "理論の印を計算できない（倍率1.0）: ModuleNotFoundError(\"No module named 'scipy'\")",
+ "theory_note": null,
  "theory_unavailable": {
   "T5": "マジマジ（映像）：データなし",
   "T8": "井内（調教）：データなし"
@@ -85,12 +85,131 @@
    "mult_trainer": 1.248,
    "mult_kick": 1.008,
    "mult_dist": 0.9,
-   "mult_total": 1.132,
+   "mult_total": 1.15,
    "kick_reference": "上がり3F順位（新しい順）：5位/16頭(32.2)・13位/15頭(34.8)・5位/9頭(33.5)",
    "notes": [],
-   "theory_factor": [],
-   "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_factor": [
+    {
+     "flag": "t2_outside_loss",
+     "theory": "T2",
+     "label": "前走の外回しロス",
+     "side": "評価",
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "theory": "T3",
+     "label": "差し有利の展開（理論と逆向き）",
+     "side": "消し",
+     "mult": 0.981
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": true,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": true,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.016,
+   "theory_reference": "理論の印：前走の外回しロス（評価 ×1.036）・差し有利の展開（理論と逆向き）（消し ×0.981）／理論の総合 ×1.016"
   },
   {
    "no": 2,
@@ -162,12 +281,138 @@
    "mult_trainer": 0.978,
    "mult_kick": 1.18,
    "mult_dist": 0.923,
-   "mult_total": 1.065,
+   "mult_total": 1.097,
    "kick_reference": "上がり3F順位（新しい順）：6位/13頭(33.4)・7位/16頭(33.9)・5位/14頭(34.0)",
    "notes": [],
-   "theory_factor": [],
-   "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_factor": [
+    {
+     "flag": "t2_outside_loss",
+     "theory": "T2",
+     "label": "前走の外回しロス",
+     "side": "評価",
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "theory": "T3",
+     "label": "差し有利の展開（理論と逆向き）",
+     "side": "消し",
+     "mult": 0.981
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "theory": "T7",
+     "label": "血統×条件○",
+     "side": "評価",
+     "mult": 1.013
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": true,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": true,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": true,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.03,
+   "theory_reference": "理論の印：前走の外回しロス（評価 ×1.036）・差し有利の展開（理論と逆向き）（消し ×0.981）・血統×条件○（評価 ×1.013）／理論の総合 ×1.030"
   },
   {
    "no": 3,
@@ -239,12 +484,124 @@
    "mult_trainer": 0.998,
    "mult_kick": 0.667,
    "mult_dist": 1.085,
-   "mult_total": 0.722,
+   "mult_total": 0.732,
    "kick_reference": "上がり3F順位（新しい順）：18位/18頭(35.3)・15位/16頭(39.5)・12位/13頭(36.2)",
    "notes": [],
-   "theory_factor": [],
-   "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_factor": [
+    {
+     "flag": "t7_sire_cond_good",
+     "theory": "T7",
+     "label": "血統×条件○",
+     "side": "評価",
+     "mult": 1.013
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": true,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.013,
+   "theory_reference": "理論の印：血統×条件○（評価 ×1.013）／理論の総合 ×1.013"
   },
   {
    "no": 4,
@@ -316,12 +673,124 @@
    "mult_trainer": 0.918,
    "mult_kick": 0.75,
    "mult_dist": 1.097,
-   "mult_total": 0.755,
+   "mult_total": 0.765,
    "kick_reference": "上がり3F順位（新しい順）：9位/13頭(33.5)・15位/18頭(36.4)・16位/16頭(39.7)",
    "notes": [],
-   "theory_factor": [],
-   "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_factor": [
+    {
+     "flag": "t7_sire_cond_good",
+     "theory": "T7",
+     "label": "血統×条件○",
+     "side": "評価",
+     "mult": 1.013
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": true,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.013,
+   "theory_reference": "理論の印：血統×条件○（評価 ×1.013）／理論の総合 ×1.013"
   },
   {
    "no": 5,
@@ -397,8 +866,112 @@
    "kick_reference": "上がり3F順位（新しい順）：2位/16頭(33.5)・9位/11頭(33.1)・1位/13頭(32.4)",
    "notes": [],
    "theory_factor": [],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
    "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_reference": "理論の印：該当なし／理論の総合 ×1.000"
   },
   {
    "no": 6,
@@ -470,12 +1043,124 @@
    "mult_trainer": 0.911,
    "mult_kick": 0.899,
    "mult_dist": 1.022,
-   "mult_total": 0.837,
+   "mult_total": 0.856,
    "kick_reference": "上がり3F順位（新しい順）：10位/14頭(34.3)・5位/11頭(35.9)・14位/16頭(36.8)",
    "notes": [],
-   "theory_factor": [],
-   "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_factor": [
+    {
+     "flag": "t4_shorten",
+     "theory": "T4",
+     "label": "距離短縮",
+     "side": "評価",
+     "mult": 1.023
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": true,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.023,
+   "theory_reference": "理論の印：距離短縮（評価 ×1.023）／理論の総合 ×1.023"
   },
   {
    "no": 7,
@@ -551,8 +1236,112 @@
    "kick_reference": "上がり3F順位（新しい順）：7位/16頭(33.9)・5位/10頭(33.8)・8位/16頭(34.2)",
    "notes": [],
    "theory_factor": [],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
    "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_reference": "理論の印：該当なし／理論の総合 ×1.000"
   },
   {
    "no": 8,
@@ -624,12 +1413,138 @@
    "mult_trainer": 1.054,
    "mult_kick": 1.228,
    "mult_dist": 1.06,
-   "mult_total": 1.372,
+   "mult_total": 1.427,
    "kick_reference": "上がり3F順位（新しい順）：8位/14頭(33.8)・3位/12頭(33.8)・5位/15頭(35.8)",
    "notes": [],
-   "theory_factor": [],
-   "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_factor": [
+    {
+     "flag": "t2_outside_loss",
+     "theory": "T2",
+     "label": "前走の外回しロス",
+     "side": "評価",
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "theory": "T3",
+     "label": "差し有利の展開（理論と逆向き）",
+     "side": "消し",
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_shorten",
+     "theory": "T4",
+     "label": "距離短縮",
+     "side": "評価",
+     "mult": 1.023
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": true,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": true,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": true,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.04,
+   "theory_reference": "理論の印：前走の外回しロス（評価 ×1.036）・差し有利の展開（理論と逆向き）（消し ×0.981）・距離短縮（評価 ×1.023）／理論の総合 ×1.040"
   },
   {
    "no": 9,
@@ -701,12 +1616,131 @@
    "mult_trainer": 0.834,
    "mult_kick": 1.157,
    "mult_dist": 1.032,
-   "mult_total": 0.996,
+   "mult_total": 0.99,
    "kick_reference": "上がり3F順位（新しい順）：6位/17頭(33.5)・6位/18頭(34.1)・10位/17頭(33.1)",
    "notes": [],
-   "theory_factor": [],
-   "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_factor": [
+    {
+     "flag": "t3_closer_fast_pace",
+     "theory": "T3",
+     "label": "差し有利の展開（理論と逆向き）",
+     "side": "消し",
+     "mult": 0.981
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "theory": "T7",
+     "label": "血統×条件○",
+     "side": "評価",
+     "mult": 1.013
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": true,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": true,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 0.994,
+   "theory_reference": "理論の印：差し有利の展開（理論と逆向き）（消し ×0.981）・血統×条件○（評価 ×1.013）／理論の総合 ×0.994"
   },
   {
    "no": 10,
@@ -778,12 +1812,124 @@
    "mult_trainer": 1.025,
    "mult_kick": 1.274,
    "mult_dist": 0.973,
-   "mult_total": 1.271,
+   "mult_total": 1.316,
    "kick_reference": "上がり3F順位（新しい順）：9位/16頭(34.1)・2位/16頭(34.9)・5位/15頭(33.0)",
    "notes": [],
-   "theory_factor": [],
-   "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_factor": [
+    {
+     "flag": "t2_outside_loss",
+     "theory": "T2",
+     "label": "前走の外回しロス",
+     "side": "評価",
+     "mult": 1.036
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": true,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.036,
+   "theory_reference": "理論の印：前走の外回しロス（評価 ×1.036）／理論の総合 ×1.036"
   },
   {
    "no": 11,
@@ -859,8 +2005,112 @@
    "kick_reference": "上がり3F順位（新しい順）：14位/16頭(35.0)・14位/16頭(36.6)・6位/16頭(33.8)",
    "notes": [],
    "theory_factor": [],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
    "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_reference": "理論の印：該当なし／理論の総合 ×1.000"
   },
   {
    "no": 12,
@@ -932,12 +2182,131 @@
    "mult_trainer": 0.94,
    "mult_kick": 0.881,
    "mult_dist": 0.958,
-   "mult_total": 0.793,
+   "mult_total": 0.826,
    "kick_reference": "上がり3F順位（新しい順）：16位/16頭(39.3)・16位/16頭(37.2)・1位/16頭(35.4)",
    "notes": [],
-   "theory_factor": [],
-   "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_factor": [
+    {
+     "flag": "t4_shorten",
+     "theory": "T4",
+     "label": "距離短縮",
+     "side": "評価",
+     "mult": 1.023
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "theory": "T9",
+     "label": "スピード指数1位の人気薄",
+     "side": "評価",
+     "mult": 1.018
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": true,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": true,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.041,
+   "theory_reference": "理論の印：距離短縮（評価 ×1.023）・スピード指数1位の人気薄（評価 ×1.018）／理論の総合 ×1.041"
   },
   {
    "no": 13,
@@ -1009,12 +2378,131 @@
    "mult_trainer": 1.185,
    "mult_kick": 1.299,
    "mult_dist": 0.948,
-   "mult_total": 1.459,
+   "mult_total": 1.455,
    "kick_reference": "上がり3F順位（新しい順）：6位/14頭(34.3)・5位/16頭(34.1)・3位/12頭(33.4)",
    "notes": [],
-   "theory_factor": [],
-   "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_factor": [
+    {
+     "flag": "t4_shorten",
+     "theory": "T4",
+     "label": "距離短縮",
+     "side": "評価",
+     "mult": 1.023
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "theory": "T7",
+     "label": "血統×条件×",
+     "side": "消し",
+     "mult": 0.975
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": true,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": true,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 0.997,
+   "theory_reference": "理論の印：距離短縮（評価 ×1.023）・血統×条件×（消し ×0.975）／理論の総合 ×0.997"
   },
   {
    "no": 14,
@@ -1086,12 +2574,131 @@
    "mult_trainer": 1.248,
    "mult_kick": 0.739,
    "mult_dist": 1.038,
-   "mult_total": 0.957,
+   "mult_total": 0.954,
    "kick_reference": "上がり3F順位（新しい順）：10位/10頭(36.1)・12位/14頭(35.8)・12位/16頭(36.2)",
    "notes": [],
-   "theory_factor": [],
-   "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_factor": [
+    {
+     "flag": "t4_shorten",
+     "theory": "T4",
+     "label": "距離短縮",
+     "side": "評価",
+     "mult": 1.023
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "theory": "T7",
+     "label": "血統×条件×",
+     "side": "消し",
+     "mult": 0.975
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": true,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": true,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 0.997,
+   "theory_reference": "理論の印：距離短縮（評価 ×1.023）・血統×条件×（消し ×0.975）／理論の総合 ×0.997"
   },
   {
    "no": 15,
@@ -1163,12 +2770,138 @@
    "mult_trainer": 0.837,
    "mult_kick": 1.511,
    "mult_dist": 0.933,
-   "mult_total": 1.18,
+   "mult_total": 1.219,
    "kick_reference": "上がり3F順位（新しい順）：5位/15頭(36.5)・1位/13頭(36.5)・2位/13頭(36.1)",
    "notes": [],
-   "theory_factor": [],
-   "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_factor": [
+    {
+     "flag": "t2_outside_loss",
+     "theory": "T2",
+     "label": "前走の外回しロス",
+     "side": "評価",
+     "mult": 1.036
+    },
+    {
+     "flag": "t4_shorten",
+     "theory": "T4",
+     "label": "距離短縮",
+     "side": "評価",
+     "mult": 1.023
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "theory": "T7",
+     "label": "血統×条件×",
+     "side": "消し",
+     "mult": 0.975
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": true,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": true,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": true,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.033,
+   "theory_reference": "理論の印：前走の外回しロス（評価 ×1.036）・距離短縮（評価 ×1.023）・血統×条件×（消し ×0.975）／理論の総合 ×1.033"
   },
   {
    "no": 16,
@@ -1240,12 +2973,124 @@
    "mult_trainer": 0.918,
    "mult_kick": 0.924,
    "mult_dist": 1.012,
-   "mult_total": 0.858,
+   "mult_total": 0.878,
    "kick_reference": "上がり3F順位（新しい順）：14位/14頭(35.6)・13位/18頭(35.4)・3位/14頭(35.4)",
    "notes": [],
-   "theory_factor": [],
-   "mult_theory": 1.0,
-   "theory_reference": "理論の印：計算できない"
+   "theory_factor": [
+    {
+     "flag": "t4_shorten",
+     "theory": "T4",
+     "label": "距離短縮",
+     "side": "評価",
+     "mult": 1.023
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": true,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.023,
+   "theory_reference": "理論の印：距離短縮（評価 ×1.023）／理論の総合 ×1.023"
   }
  ]
 }
