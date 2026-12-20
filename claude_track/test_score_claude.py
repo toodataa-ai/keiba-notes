@@ -84,3 +84,10 @@ class TwoStageTest(unittest.TestCase):
             r = sc.run(d / "p", d / "res")
             self.assertEqual(r["summary"]["payout_yen"], 0)
             self.assertEqual(r["summary"]["races"], 1)
+
+
+def test_theory_era_boundary():
+    """理論の印の境目（2026-12-20〜）で区切る"""
+    from claude_track.score_claude import theory_era
+    assert theory_era("2026-12-19") == "pre_theory"
+    assert theory_era("2026-12-20") == "theory_v1"

@@ -128,7 +128,7 @@
 - T3 JRA回顧 土日月 18:44 JST（trig_01ATLDvH94om4CoqoGeaEu5E）
 - 3件とも毎回 Claude の使用量を消費する（見積もり：週140〜150万トークン、Opus）。2026-11-02 18:44 の T3 初回の前後で使用量を実測し、「残す／軽いモデルにする／削除して ChatGPT 側に一本化」を決める予定。ChatGPT 側の同じ通知も有効なまま。
 
-- **予想家の理論の採用と予想結果ページv2（2026-12-20、ユーザー決定）**：`theory_eval_v1/`（理論ごとの必要データ・取得可否・評価/消しの印の検証）。「少しでもオッズより効く案はいきなり採用」で、2期間で同じ向きの9つの印を `theory_eval_v1/adopted_v1.json`（倍率は効き目の半分）として STEP1 補助データの `mult_theory`→`mult_total` に入れた（共通手順書 shared-v1.4、claude-v1.6、PR #513/#514）。STEP2 の単勝100倍以上は p×0.822。予想結果ページ（`docs/claude-reports/`）は `build_report.py --layout v2`（全馬の採点一覧・各材料の重み・理論ごとの印・各馬の馬券妙味の解説。妙味は `stake_opt.horse_value` が買い目と同じ計算をやり直す。LLMは使わない）を「本番リリースOK」で本番化。固定ページではないため staging 候補・リリース台帳の番号は使っていない（feature-registry に記録）。
+- **予想家の理論の採用と予想結果ページv2（2026-12-20、ユーザー決定）**：`theory_eval_v1/`（理論ごとの必要データ・取得可否・評価/消しの印の検証）。「少しでもオッズより効く案はいきなり採用」で、2期間で同じ向きの9つの印を `theory_eval_v1/adopted_v1.json`（倍率は効き目の半分）として STEP1 補助データの `mult_theory`→`mult_total` に入れた（共通手順書 shared-v1.4、claude-v1.6、PR #513/#514）。STEP2 の単勝100倍以上は p×0.822。**境目：12/20 の予想から理論の印入り（PR #513）。ChatGPT の予想も同じ共通手順書を読むので同時に変わった**。Claude の対数損失（`claude_track/status_v1.json` の `summary.by_theory_era`）と ChatGPT との100レース比較（`head_to_head_v1.json` の `by_theory_era`、各行の `theory_era`）は境目の前後を分けて出す。w の見直し（40レース）も前後を分けた対数損失を並べる。uplift v1 の主な結論は 12/19 以前から出す。理論の印をやめる基準は `theory_eval_v1/stop_rule_v1.md`（結果を見る前に登録）。予想結果ページ（`docs/claude-reports/`）は `build_report.py --layout v2`（全馬の採点一覧・各材料の重み・理論ごとの印・各馬の馬券妙味の解説。妙味は `stake_opt.horse_value` が買い目と同じ計算をやり直す。LLMは使わない）を「本番リリースOK」で本番化。固定ページではないため staging 候補・リリース台帳の番号は使っていない（feature-registry に記録）。
 
 ## 未解決・次の候補
 1. トップページ・「今週のAI予想」も同じ方針でわかりやすく書き直す提案（ユーザー未回答）。
