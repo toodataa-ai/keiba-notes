@@ -265,7 +265,7 @@ def main():
         res = {"schema": "step1_factors_v1", "date": d, "venue": venue, "race_name": c.get("race_name"), "race_no": c.get("race_no"),
                "distance_m": dist, "coef_version": "step1_factor_coef.json", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S+09:00", time.gmtime(time.time() + 9 * 3600)),
                "usage": "勝率に mult_total を掛けて全頭の合計を1に直す。kick_reference と theory_reference は各馬の reason に必ず書く",
-               "theory_version": None if a.no_theory else "theory_eval_v1/adopted_v1.json", "theory_note": theory_note,
+               "theory_version": None if (a.no_theory or theory_note) else "theory_eval_v1/adopted_v1.json", "theory_note": theory_note,
                "theory_unavailable": {"T5": "マジマジ（映像）：データなし", "T8": "井内（調教）：データなし"}, "horses": out}
         p = Path(a.out_dir) / (f"{d}_{venue}.json" if c.get("race_no", 11) == 11 else f"{d}_{venue}_{c['race_no']}R.json")
         p.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")

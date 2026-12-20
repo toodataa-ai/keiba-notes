@@ -33,7 +33,7 @@ jobs:
           path: private
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install numpy requests beautifulsoup4
+      - run: pip install numpy scipy requests beautifulsoup4   # scipy：理論の印（theory_eval_v1）が market_residual_v1.model を読むため
       - name: Build step1 factors
         run: |
           set -euo pipefail
