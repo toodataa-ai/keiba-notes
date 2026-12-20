@@ -77,12 +77,21 @@ def main():
     ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args()
     rows = horses(a.predictions, a.results)
+    applied = set()
+    for rid, slot in sc.load_race_files(a.predictions).items():
+        f = ((slot["step1"] or {}).get("step1_factors") or {}).get("file")
+        if f and (ROOT / f).is_file():
+            d = json.loads((ROOT / f).read_text(encoding="utf-8"))
+            if d.get("theory_version") and not d.get("theory_note"):
+                applied.add(rid)
     out = {"note": "研究のみ。定義は claude_track/research/uplift_v1.md（2026-12-19 事前登録）。オッズは STEP2 が使った朝のオッズ、回収率は公式の単勝払戻。",
            "registered_at": REGISTERED_AT, "all": summarize(rows), "after_registration_only": summarize([r for r in rows if r[1]], seed=1),
            # 12/20 の予想から STEP1 に理論の印が入った（PR #513）。主な結論は (a) から出し、(b) は印入りの参考（2026-12-20 追記、結果を見る前）
            "theory_split_note": "主な結論は (a) 12/19 以前。(b) 12/20 以降は理論の印入りの STEP1 なので参考",
            "a_before_theory": summarize([r for r in rows if r[0][:10] < THEORY_START], seed=2),
-           "b_theory_v1": summarize([r for r in rows if r[0][:10] >= THEORY_START], seed=3)}
+           "b_theory_v1": summarize([r for r in rows if r[0][:10] >= THEORY_START and r[0] in applied], seed=3),
+           # 12/20 は補助データで理論の印が計算できず倍率1.0（PR #520）。(b) から外し、別に並べる
+           "b_fallback_no_theory": summarize([r for r in rows if r[0][:10] >= THEORY_START and r[0] not in applied], seed=4)}
     txt = json.dumps(out, ensure_ascii=False, indent=1)
     print(txt)
     if a.out:
