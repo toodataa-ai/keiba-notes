@@ -271,6 +271,22 @@
       ],
       "data_note": "races-public.json は2026年9月以降の重賞・各開催日11Rだけ。馬名・能力値（0〜100）・着順・オッズ（ユーザーが2026-11-06に公開を許可）。生の出走履歴は置かない。作成は sim_v2/（非公開データから）。",
       "next_action": "シミュの勝率は現状、能力値だけの確率より当たらない（検証は meta.json）。展開の再現として使い、予想には能力の勝率を参照。改善：コーナー形状の実寸化、脚質の推定精度、最後の直線の進路取り。正式予想には接続しない。"
+    },
+    {
+      "id": "claude_report_v2_scores",
+      "name": "予想結果ページv2（全馬の採点一覧・理論ごとの評価・馬券妙味の解説）",
+      "phase": "production",
+      "approval": "approved",
+      "preview_path": null,
+      "staging_paths": [],
+      "production_paths": [
+        "docs/claude-reports/"
+      ],
+      "lab_paths": [],
+      "data_note": "2026-12-20 ユーザー依頼。claude_track/build_report.py --layout v2 --lab が claude-track-publish-v1.yml で毎回作り直す（2026-12-19 以降のレース）。数字は保存済みの STEP1・補助データ（docs/data/step1_factors）・STEP2 のオッズから決まった計算で作る（LLMは使わない）。保存済みの予想は書き換えない。",
+      "next_action": "本番化済み（claude-track-publish-v1.yml の build_report --layout v2）。LAB の試作は削除。",
+      "user_approval_quote": "本番リリースOK",
+      "approved_at": "2026-12-20"
     }
   ]
 }

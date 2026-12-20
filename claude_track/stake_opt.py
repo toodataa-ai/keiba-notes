@@ -122,7 +122,10 @@ def optimize(model_win, entries, params=None):
 #  条件を満たす組が無ければ見送り。
 A_PARAMS = {"w": 0.5, "budget": 6000, "unit": 100, "ticket_cap": 1000, "horse_cap": 0.60, "kelly": 0.25,
             "bankroll": 60000, "types": ["単勝", "馬連", "馬単", "ワイド", "三連複", "三連単"],
-            "min_prob": 0.005, "max_odds": None, "require_complete": True}
+            "min_prob": 0.005, "max_odds": None, "require_complete": True,
+            # 本命・大穴バイアス（theory_eval_v1、2026-12-20 ユーザー決定で採用）：単勝100倍以上は、過去の実際の勝ち数が
+            # オッズの見込みの0.68倍（2019〜2026-11、両期間とも1未満）。効き目を半分に割り引いた0.822倍を単勝の p に掛ける
+            "longshot_odds": 100.0, "longshot_win_mult": 0.822}
 
 
 def _entropy(p):
@@ -202,6 +205,10 @@ def optimize_anchored(model_win, entries, params=None):
               "expected_value": round(p * o - 1, 4)} for t, sel, o, q, p in rows if p * o - 1 > 0]
     B, unit = P["budget"], P["unit"]
     pick = []
+    lm, lo_ = P.get("longshot_win_mult", 1.0), P.get("longshot_odds")
+    rows = [(t, sel, o, q, p * lm if (t == "単勝" and lo_ is not None and o >= lo_) else p) for t, sel, o, q, p in rows]
+    cands = [{"type": t, "selection": list(sel), "market_odds": o, "q": round(q, 6), "p": round(p, 6),
+              "expected_value": round(p * o - 1, 4)} for t, sel, o, q, p in rows if p * o - 1 > 0]
     for t, sel, o, q, p in rows:
         ev = p * o - 1
         if p >= P["min_prob"] and ev > 0 and (P["max_odds"] is None or o <= P["max_odds"]):
@@ -227,6 +234,41 @@ def optimize_anchored(model_win, entries, params=None):
             "expected_profit_yen": round(sum(b["stake_yen"] * b["expected_value"] for b in bets), 1),
             "max_horse_exposure_yen": max(expo.values()) if total else None,
             "incomplete_odds_types": incomplete, "candidates": cands, "params": P}
+
+
+def horse_value(model_win, entries, params=None):
+    """馬ごとの妙味（表示用）。optimize_anchored と同じ計算をやり直し、馬ごとに 単勝の q・p・期待値と、その馬を含む最も期待値の高い組番を返す。
+    params は保存済み STEP2 の params（古い保存に longshot_win_mult が無いときは、当時の計算どおり 1.0）。"""
+    params = dict(params or {})
+    params.setdefault("longshot_win_mult", 1.0)
+    P = {**A_PARAMS, **params}
+    market = market_win_probs(entries)
+    keys = [h for h in model_win if h in market and model_win[h] > 0]
+    if len(keys) < 3:
+        return {}
+    mod, tau = sharpen({h: model_win[h] for h in keys}, {h: market[h] for h in keys})
+    rows, _ = _anchored_rows(entries, set(P["types"]), mod, {h: market[h] for h in keys}, P["w"], P["require_complete"])
+    lm, lo_ = P.get("longshot_win_mult", 1.0), P.get("longshot_odds")
+    out = {}
+    for h in keys:
+        out[h] = {"market_win": round(market[h], 5), "own_win_sharpened": round(mod[h], 5), "ratio": round(mod[h] / market[h], 3),
+                  "win_odds": None, "win_q": None, "win_p": None, "win_ev": None, "longshot_discount": False, "best": None, "positive_combos": 0}
+    for t, sel, o, q, p in rows:
+        if t == "単勝" and lo_ is not None and o >= lo_:
+            p *= lm
+            if sel[0] in out:
+                out[sel[0]]["longshot_discount"] = lm != 1.0
+        ev = p * o - 1
+        if t == "単勝" and sel[0] in out:
+            out[sel[0]].update(win_odds=o, win_q=round(q, 5), win_p=round(p, 5), win_ev=round(ev, 4))
+        if p >= P["min_prob"] and ev > 0 and (P["max_odds"] is None or o <= P["max_odds"]):
+            for h in set(sel):
+                if h in out:
+                    out[h]["positive_combos"] += 1
+                    b = out[h]["best"]
+                    if b is None or ev > b["expected_value"]:
+                        out[h]["best"] = {"type": t, "selection": list(sel), "market_odds": o, "p": round(p, 5), "expected_value": round(ev, 4)}
+    return {"tau": round(tau, 4), "w": P["w"], "horses": out}
 
 
 def main(argv=None):

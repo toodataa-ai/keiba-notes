@@ -134,6 +134,7 @@ def main():
     ap.add_argument("--race-no", type=int, default=11, help="11以外のレース（例：12R）の出馬表を使う。出力は <日付>_<競馬場>_<R>R.json")
     ap.add_argument("--no-fetch", action="store_true", help="ネットから取らず、非公開データだけで作る（試験用）")
     ap.add_argument("--out-dir", default=str(ROOT / "docs/data/step1_factors"))
+    ap.add_argument("--no-theory", action="store_true", help="理論の印（theory_eval_v1、2026-12-20 採用）を計算しない（試験用）")
     a = ap.parse_args()
     import requests
     from bs4 import BeautifulSoup
@@ -177,13 +178,17 @@ def main():
         if h_.get("name"): byname[h_["name"]].append(hid_)
     Path(a.out_dir).mkdir(parents=True, exist_ok=True)
     fetched_races = {}
+    fetched_pages = {}   # 非公開データに無い直近の結果ページ（理論の印に使う）
+    theory_states = {}
 
     def l3_for(code):
         if code in l3map: return
         if a.no_fetch or code in fetched_races: return
         soup = get(PAGES["result"].format(code=code)); fetched_races[code] = 1
         if soup is None: return
-        v = last3f_list(dump_page(soup, "")["tables"])
+        pg = dump_page(soup, "")
+        fetched_pages[code] = (pg.get("tables") or [], pg.get("text") or "")
+        v = last3f_list(pg["tables"])
         if len(v) >= 5: l3map[code] = v
 
     for c in cards:
@@ -205,6 +210,7 @@ def main():
                             trm = re.search(r"trainer/(\d+)/", row[4]); trn = re.sub(r"[⟨].*", "", row[4]).strip()
                             by_no[no] = {"hid": hid, "trainer_id": trm.group(1) if trm else None, "trainer": re.sub(r"\s*\(.*\)$", "", trn)}
         out = []
+        hists_for_theory = {}
         for h in c["horses"]:
             info = by_no.get(h["number"], {}); hid = info.get("hid")
             if not hid:    # 出馬表が取れないとき：馬名で非公開データと照合（同名は年齢が近い馬）
@@ -227,15 +233,40 @@ def main():
             tf = trainer_factor(cnt, allc, info.get("trainer_id")) if info.get("trainer_id") else {"t1": None, "mult": 1.0}
             kf = kick_factor(hist, d, l3map) if hist else {"k2": None, "runs_used": 0, "recent": [], "mult": 1.0}
             df = dist_factor(hist, d, dist) if hist else {"apt": None, "mult": 1.0}
+            hists_for_theory[h["number"]] = (hid, hist)
             tot = tf["mult"] * kf["mult"] * df["mult"]
             ref = "・".join(f'{u["rank"]}位/{u["field"]}頭({u["last3f"]})' for u in kf["recent"]) or "直近の上がり順位が不明"
             out.append({"no": h["number"], "name": h["name"], "horse_id": hid, "trainer": info.get("trainer"), "trainer_id": info.get("trainer_id"),
                         "trainer_factor": tf, "kick_factor": {k: v for k, v in kf.items()}, "dist_factor": df,
                         "mult_trainer": tf["mult"], "mult_kick": kf["mult"], "mult_dist": df["mult"], "mult_total": round(tot, 3),
                         "kick_reference": "上がり3F順位（新しい順）：" + ref, "notes": note})
+        theory_note = None
+        if not a.no_theory:
+            try:
+                from theory_eval_v1.live import add_page, build_state, card_theory
+                if d not in theory_states:
+                    print("理論の統計を作成中…", file=sys.stderr)
+                    theory_states[d] = build_state(a.data, d)
+                st = theory_states[d]
+                for _, hist in hists_for_theory.values():
+                    for r in hist or []:
+                        if r.get("code") in fetched_pages:
+                            add_page(st, r, *fetched_pages[r["code"]])
+                th = card_theory(st, c, hists_for_theory)
+                for x in out:
+                    t = th.get(x["no"]) or {"marks": [], "mult_theory": 1.0, "theory_reference": "理論の印：計算できない"}
+                    x["theory_factor"] = t["marks"]; x["theory_all_flags"] = t.get("all_flags", []); x["mult_theory"] = t["mult_theory"]; x["theory_reference"] = t["theory_reference"]
+                    x["mult_total"] = round(x["mult_trainer"] * x["mult_kick"] * x["mult_dist"] * x["mult_theory"], 3)
+            except Exception as e:   # 理論の印が作れなくても、ほかの補正は保存する（倍率1.0）
+                theory_note = f"理論の印を計算できない（倍率1.0）: {e!r}"
+                print(theory_note, file=sys.stderr)
+                for x in out:
+                    x["theory_factor"] = []; x["mult_theory"] = 1.0; x["theory_reference"] = "理論の印：計算できない"
         res = {"schema": "step1_factors_v1", "date": d, "venue": venue, "race_name": c.get("race_name"), "race_no": c.get("race_no"),
                "distance_m": dist, "coef_version": "step1_factor_coef.json", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S+09:00", time.gmtime(time.time() + 9 * 3600)),
-               "usage": "勝率に mult_total を掛けて全頭の合計を1に直す。kick_reference は各馬の reason に必ず書く", "horses": out}
+               "usage": "勝率に mult_total を掛けて全頭の合計を1に直す。kick_reference と theory_reference は各馬の reason に必ず書く",
+               "theory_version": None if (a.no_theory or theory_note) else "theory_eval_v1/adopted_v1.json", "theory_note": theory_note,
+               "theory_unavailable": {"T5": "マジマジ（映像）：データなし", "T8": "井内（調教）：データなし"}, "horses": out}
         p = Path(a.out_dir) / (f"{d}_{venue}.json" if c.get("race_no", 11) == 11 else f"{d}_{venue}_{c['race_no']}R.json")
         p.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print("saved", p, "馬", len(out), "調教師あり", sum(1 for x in out if x["trainer_id"]), "上がり順位あり", sum(1 for x in out if x["kick_factor"]["runs_used"]), file=sys.stderr)

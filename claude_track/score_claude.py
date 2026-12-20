@@ -67,6 +67,36 @@ def score_prediction(pred: dict, result: dict) -> dict:
     return out
 
 
+THEORY_START = "2026-12-20"   # この日の予想から理論の印入り（PR #513、共通手順書 shared-v1.4。ChatGPT の予想も同時に変わった）
+
+
+def theory_applied(pred: dict | None) -> bool:
+    """その予想の補助データで理論の印が実際に計算されたか（2026-12-20 は scipy 不足で計算できず倍率1.0だった）"""
+    sf = (pred or {}).get("step1_factors") or {}
+    if sf.get("theory_note"):          # 予想の保存時に「計算できない」と記録されていれば、その後に補助データを作り直しても印なし
+        return False
+    if "theory_version" in sf:         # 予想自身に理論の版が記録されていれば、それで決める（2026-12-20 の作り直し〜）
+        return bool(sf.get("theory_version"))
+    f = sf.get("file")
+    if not f:
+        return False
+    path = Path(__file__).resolve().parents[1] / f
+    if not path.is_file():
+        return False
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    return bool(d.get("theory_version")) and not d.get("theory_note")
+
+
+def theory_era(date: str, pred: dict | None = None) -> str:
+    """境目：THEORY_START 以降で、かつ理論の印が実際に入った予想だけ theory_v1（pred を渡さないときは日付だけ）"""
+    if (date or "") < THEORY_START:
+        return "pre_theory"
+    return "theory_v1" if pred is None or theory_applied(pred) else "pre_theory_fallback"
+
+
 def aggregate(entries: list[dict]) -> dict:
     ent = [e for e in entries if e["prospective"]]
     def mean(xs):
@@ -104,18 +134,70 @@ def resolve_result(race_id: str, results_dir: Path):
     return None
 
 
+def _when(s):
+    try:
+        return datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except Exception:
+        return None
+
+
+def _start_at(step1s: list[tuple[Path, dict]], pred_dir: Path):
+    """発走時刻：STEP1 が読んだ出馬表（input_file）の start_at。予想より前に保存された事実なので、結果を見ずに決まる"""
+    root = pred_dir.resolve().parents[1]
+    for _, p in step1s:
+        f = p.get("input_file")
+        for base in (root, ROOT):
+            if f and (base / f).is_file():
+                try:
+                    return _when(json.loads((base / f).read_text(encoding="utf-8")).get("start_at"))
+                except Exception:
+                    pass
+    return None
+
+
+def _official(items: list[tuple[Path, dict]], start):
+    """正式の版（2026-12-20〜 ユーザー決定）：発走前に保存した版のうち一番新しいもの。発走前の版が無ければ最初の版"""
+    if not items:
+        return None
+    if start is not None:
+        before = [x for x in items if (_when(x[1].get("generated_at")) or start) < start]
+        if before:
+            return before[-1]
+    return items[0]
+
+
 def load_race_files(pred_dir: Path) -> dict:
-    """{race_id: {'step1': dict, 'step2': dict|None, 'files': [...]}} using the FIRST saved file of each stage."""
-    out: dict = {}
+    """{race_id: {'step1','step2','files','official_files','revised'}}。
+    正式の版＝各段階で「発走前に保存した一番新しい版」（2026-12-20〜。それまでは全レース1版だけなので結果は同じ）。
+    保存済みの版は消さず・書き換えず、すべて files に残す。STEP2 は正式の STEP1 を指す版を優先する。"""
+    raw: dict = {}
     for f in sorted(pred_dir.glob("*/*.json")):
         p = json.loads(f.read_text(encoding="utf-8"))
         stage = p.get("stage") or ("step1" if p.get("horses") else "step2")
-        slot = out.setdefault(p["race_id"], {"step1": None, "step2": None, "files": []})
+        slot = raw.setdefault(p["race_id"], {"step1": [], "step2": [], "files": []})
         slot["files"].append(str(f.relative_to(pred_dir)))
-        if slot.get(stage) is None:
-            slot[stage] = p
-        if stage == "step1" and p.get("bets") and slot["step2"] is None:   # legacy combined file
-            slot["step2"] = {"bets": p["bets"], "generated_at": p["generated_at"]}
+        slot[stage].append((f, p))
+        if stage == "step1" and p.get("bets"):   # legacy combined file
+            slot["step2"].append((f, {"bets": p["bets"], "generated_at": p["generated_at"], "step1_file": None, "_legacy_of": str(f)}))
+    out: dict = {}
+    for rid, r in raw.items():
+        r["step1"].sort(key=lambda x: (x[1].get("generated_at") or "", x[0].name))
+        r["step2"].sort(key=lambda x: (x[1].get("generated_at") or "", x[0].name))
+        start = _start_at(r["step1"], pred_dir)
+        s1 = _official(r["step1"], start)
+        s2 = None
+        if s1 is not None:
+            mine = [x for x in r["step2"] if x[1].get("_legacy_of") == str(s1[0])
+                    or (x[1].get("step1_file") or "").endswith(f"{rid}/{s1[0].name}")]
+            s2 = _official(mine, start)
+        if s2 is None:
+            # step1_file を持たない古い形式の STEP2 だけ、従来どおり組ませる（別の STEP1 を指す STEP2 は組ませない）
+            s2 = _official([x for x in r["step2"] if not x[1].get("_legacy_of") and not x[1].get("step1_file")], start)
+        if s2 is not None and s2[1].get("_legacy_of"):
+            s2 = (s2[0], {k: v for k, v in s2[1].items() if k not in ("_legacy_of", "step1_file")})
+        out[rid] = {"step1": s1[1] if s1 else None, "step2": s2[1] if s2 else None, "files": r["files"],
+                    "official_files": [str(x[0].relative_to(pred_dir)) for x in (s1, s2) if x is not None],
+                    "revised": len(r["step1"]) > 1 or len([x for x in r["step2"] if not x[1].get("_legacy_of")]) > 1}
     return out
 
 
@@ -131,9 +213,14 @@ def run(pred_dir: Path, results_dir: Path) -> dict:
             pred["bets"] = slot["step2"].get("bets", [])
             pred["bets_generated_at"] = slot["step2"].get("generated_at")
         e = score_prediction(pred, json.loads(rf.read_text(encoding="utf-8")))
-        e["prediction_files"] = slot["files"]; e["result_file"] = rf.name
+        e["prediction_files"] = slot["files"]; e["official_files"] = slot["official_files"]; e["revised"] = slot["revised"]; e["result_file"] = rf.name
+        e["theory_era"] = theory_era(pred.get("date") or rid[:10], pred)
         entries.append(e)
-    return {"schema_version": 1, "predictor": "claude", "summary": aggregate(entries), "races": entries}
+    summary = aggregate(entries)
+    # 理論の印の境目（12/20〜）で分けた集計。w の見直し・ChatGPT との比較はこの区切りで並べる
+    summary["by_theory_era"] = {era: aggregate([e for e in entries if e["theory_era"] == era]) for era in ("pre_theory", "pre_theory_fallback", "theory_v1")}
+    summary["theory_start"] = THEORY_START
+    return {"schema_version": 1, "predictor": "claude", "summary": summary, "races": entries}
 
 
 def main(argv=None):
