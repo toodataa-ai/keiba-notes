@@ -91,3 +91,11 @@ def test_theory_era_boundary():
     from claude_track.score_claude import theory_era
     assert theory_era("2026-12-19") == "pre_theory"
     assert theory_era("2026-12-20") == "theory_v1"
+
+
+def test_theory_era_fallback_day():
+    """12/20 は理論の印が計算できなかった（theory_note あり）→ 印入りに数えない"""
+    from claude_track.score_claude import theory_era
+    p = {"step1_factors": {"file": "docs/data/step1_factors/2026-12-20_阪神.json"}}
+    assert theory_era("2026-12-20", p) == "pre_theory_fallback"
+    assert theory_era("2026-12-20", {}) == "pre_theory_fallback"

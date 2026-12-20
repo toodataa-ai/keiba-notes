@@ -70,8 +70,26 @@ def score_prediction(pred: dict, result: dict) -> dict:
 THEORY_START = "2026-12-20"   # この日の予想から理論の印入り（PR #513、共通手順書 shared-v1.4。ChatGPT の予想も同時に変わった）
 
 
-def theory_era(date: str) -> str:
-    return "theory_v1" if (date or "") >= THEORY_START else "pre_theory"
+def theory_applied(pred: dict | None) -> bool:
+    """その予想の補助データで理論の印が実際に計算されたか（2026-12-20 は scipy 不足で計算できず倍率1.0だった）"""
+    f = ((pred or {}).get("step1_factors") or {}).get("file")
+    if not f:
+        return False
+    path = Path(__file__).resolve().parents[1] / f
+    if not path.is_file():
+        return False
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    return bool(d.get("theory_version")) and not d.get("theory_note")
+
+
+def theory_era(date: str, pred: dict | None = None) -> str:
+    """境目：THEORY_START 以降で、かつ理論の印が実際に入った予想だけ theory_v1（pred を渡さないときは日付だけ）"""
+    if (date or "") < THEORY_START:
+        return "pre_theory"
+    return "theory_v1" if pred is None or theory_applied(pred) else "pre_theory_fallback"
 
 
 def aggregate(entries: list[dict]) -> dict:
@@ -139,11 +157,11 @@ def run(pred_dir: Path, results_dir: Path) -> dict:
             pred["bets_generated_at"] = slot["step2"].get("generated_at")
         e = score_prediction(pred, json.loads(rf.read_text(encoding="utf-8")))
         e["prediction_files"] = slot["files"]; e["result_file"] = rf.name
-        e["theory_era"] = theory_era(pred.get("date") or rid[:10])
+        e["theory_era"] = theory_era(pred.get("date") or rid[:10], pred)
         entries.append(e)
     summary = aggregate(entries)
     # 理論の印の境目（12/20〜）で分けた集計。w の見直し・ChatGPT との比較はこの区切りで並べる
-    summary["by_theory_era"] = {era: aggregate([e for e in entries if e["theory_era"] == era]) for era in ("pre_theory", "theory_v1")}
+    summary["by_theory_era"] = {era: aggregate([e for e in entries if e["theory_era"] == era]) for era in ("pre_theory", "pre_theory_fallback", "theory_v1")}
     summary["theory_start"] = THEORY_START
     return {"schema_version": 1, "predictor": "claude", "summary": summary, "races": entries}
 

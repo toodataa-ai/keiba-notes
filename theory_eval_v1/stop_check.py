@@ -56,7 +56,7 @@ def race_rows(pred_dir=None, results_dir=None):
         if not sc.is_prospective(p, res):
             continue
         fac = json.loads((ROOT / fpath).read_text(encoding="utf-8"))
-        if not fac.get("theory_version"):
+        if not fac.get("theory_version") or fac.get("theory_note"):   # 理論の印が実際に計算されたレースだけ
             continue
         fh = {int(h["no"]): h for h in fac["horses"]}
         w = int(res["finish_order"][0])

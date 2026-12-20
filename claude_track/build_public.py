@@ -45,6 +45,7 @@ def build(pred_dir: Path, results_dir: Path, now: datetime | None = None) -> dic
                 "marks": marks, "bets": p.get("bets", []), "total_stake_yen": p.get("total_stake_yen"),
                 "result": None, "review": load_review(rid), "report": f"claude-reports/{rid}.html"}
         e = scored.get(p["race_id"])
+        item["theory_era"] = sc.theory_era(item["date"], p)
         if res and e:
             item["result"] = {"finish_top3": res["finish_order"][:3], "prospective": e["prospective"],
                               "honmei_win": e["honmei_win"], "honmei_top3": e["honmei_top3"],

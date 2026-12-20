@@ -49,7 +49,7 @@ def build(claude_status: dict, chatgpt_races: dict) -> dict:
             continue
         seen.add(key)
         gp = g["performance"]
-        rows.append({"date": c["date"], "venue": c["venue"], "race_name": c.get("race_name"), "theory_era": theory_era(c["date"]),
+        rows.append({"date": c["date"], "venue": c["venue"], "race_name": c.get("race_name"), "theory_era": c.get("theory_era") or theory_era(c["date"]),
                      "claude": {"stake_yen": res["stake_yen"], "payout_yen": res["payout_yen"], "skipped": res["stake_yen"] == 0},
                      "chatgpt": {"stake_yen": gp["stake_yen"], "payout_yen": gp["payout_yen"], "skipped": gp["stake_yen"] == 0}})
     chatgpt_only = [{"date": k[0], "venue": k[1], "race_name": v.get("race")} for k, v in sorted(gpt.items()) if k not in seen
@@ -64,12 +64,12 @@ def build(claude_status: dict, chatgpt_races: dict) -> dict:
                 "skipped_races": sum(1 for r in rs if r[k]["skipped"])}
     n = len(rows)
     by_era = {}
-    for era in ("pre_theory", "theory_v1"):
+    for era in ("pre_theory", "pre_theory_fallback", "theory_v1"):
         rs = [r for r in rows if r["theory_era"] == era]
         by_era[era] = {"races": len(rs), "claude": side("claude", rs), "chatgpt": side("chatgpt", rs)}
     return {"schema_version": 1, "races": n, "claude": side("claude"), "chatgpt": side("chatgpt"),
             "theory_start": THEORY_START, "by_theory_era": by_era,
-            "theory_note": "2026-12-20 の予想から、Claude・ChatGPT とも共通手順書 shared-v1.4（理論の印入り）。境目の前後を分けても表示する",
+            "theory_note": "2026-12-20 の予想から、Claude・ChatGPT とも共通手順書 shared-v1.4（理論の印入り）。ただし 12/20 は補助データの作成で理論の印が計算できず倍率1.0（pre_theory_fallback）。境目の前後を分けても表示する",
             "verdict": "参考表示（回収率の優劣は%dレースたまるまで結論を出さない）" % MIN_RACES_FOR_VERDICT if n < MIN_RACES_FOR_VERDICT else "判定可能（区間を見て判断）",
             "rules": ["両方が予想して結果がそろった同じレースだけで比べる（日付＋競馬場＋レース名）",
                       "見送り（購入0円）も1レースとして数える", "回収率の優劣は100レースまで結論を出さない"],
