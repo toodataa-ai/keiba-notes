@@ -11,6 +11,7 @@ from pathlib import Path
 from claude_track import score_claude as sc
 
 ROOT = Path(__file__).resolve().parents[2]
+THEORY_START = "2026-12-20"   # 理論の印入りの境目（PR #513）
 REGISTERED_AT = "2026-12-19T11:26:00+09:00"   # 定義を push した時刻（12/19 の11R の結果より前）
 GROUPS = {"up_1_5": lambda u: u >= 1.5, "up_2_0": lambda u: u >= 2.0, "down_0_67": lambda u: u <= 0.67}
 B = 2000
@@ -77,7 +78,11 @@ def main():
     a = ap.parse_args()
     rows = horses(a.predictions, a.results)
     out = {"note": "研究のみ。定義は claude_track/research/uplift_v1.md（2026-12-19 事前登録）。オッズは STEP2 が使った朝のオッズ、回収率は公式の単勝払戻。",
-           "registered_at": REGISTERED_AT, "all": summarize(rows), "after_registration_only": summarize([r for r in rows if r[1]], seed=1)}
+           "registered_at": REGISTERED_AT, "all": summarize(rows), "after_registration_only": summarize([r for r in rows if r[1]], seed=1),
+           # 12/20 の予想から STEP1 に理論の印が入った（PR #513）。主な結論は (a) から出し、(b) は印入りの参考（2026-12-20 追記、結果を見る前）
+           "theory_split_note": "主な結論は (a) 12/19 以前。(b) 12/20 以降は理論の印入りの STEP1 なので参考",
+           "a_before_theory": summarize([r for r in rows if r[0][:10] < THEORY_START], seed=2),
+           "b_theory_v1": summarize([r for r in rows if r[0][:10] >= THEORY_START], seed=3)}
     txt = json.dumps(out, ensure_ascii=False, indent=1)
     print(txt)
     if a.out:
