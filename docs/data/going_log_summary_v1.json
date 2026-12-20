@@ -1,6 +1,6 @@
 {
- "rows": 70,
- "days": 15,
+ "rows": 76,
+ "days": 16,
  "tracks": [
   "chukyo",
   "fukushima",
@@ -9,31 +9,31 @@
   "nakayama",
   "tokyo"
  ],
- "with_outcome": 38,
- "changed_before_main": 7,
- "wet_days": 7,
+ "with_outcome": 41,
+ "changed_before_main": 8,
+ "wet_days": 10,
  "first_date": "2026-11-07",
- "last_date": "2026-12-19",
- "scored_main": 29,
+ "last_date": "2026-12-20",
+ "scored_main": 32,
  "main_logloss": {
-  "final": 0.6802719889466773,
-  "baseline_morning_persists": 0.7269970856806709,
-  "no_forecast": 0.8928401344301599
+  "final": 0.7439433441501072,
+  "baseline_morning_persists": 0.7653083517245272,
+  "no_forecast": 0.9874463401045075
  },
  "main_hit": {
-  "final": 0.7586206896551724,
-  "baseline_morning_persists": 0.7931034482758621
+  "final": 0.75,
+  "baseline_morning_persists": 0.78125
  },
  "changed_cases": {
-  "n": 6,
-  "logloss_final": 2.7074008118547446,
-  "logloss_baseline": 3.3230507198957824
+  "n": 7,
+  "logloss_final": 2.7999533315574605,
+  "logloss_baseline": 3.264242206356419
  },
  "forecast_check": {
-  "n": 27,
-  "wet_rate": 0.2222222222222222,
-  "brier_forecast": 0.11600586705106766,
-  "brier_climatology": 0.17283950617283952,
+  "n": 30,
+  "wet_rate": 0.3,
+  "brier_forecast": 0.11486258201262757,
+  "brier_climatology": 0.21000000000000002,
   "reliability": [
    {
     "range": "0-10%",
@@ -55,9 +55,15 @@
    },
    {
     "range": "50-70%",
-    "n": 3,
-    "mean_p": 0.6159666666666667,
-    "observed": 0.6666666666666666
+    "n": 4,
+    "mean_p": 0.588125,
+    "observed": 0.75
+   },
+   {
+    "range": "70-100%",
+    "n": 2,
+    "mean_p": 0.86285,
+    "observed": 1.0
    }
   ]
  }
