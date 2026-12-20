@@ -38,3 +38,13 @@ class T2(unittest.TestCase):
         v2 = dict(v, ratio=2.0, win_ev=0.1, best={"type": "単勝", "selection": [3], "market_odds": 11.0, "p": 0.1, "expected_value": 0.1})
         t, tag = br.value_text({"win_prob": 0.2}, [("調教師", 1.2)], v2, [], P_)
         self.assertIn("調教師×1.200", t); self.assertEqual(tag[1], "妙味あり（少額のため見送り）")
+
+
+class T3(unittest.TestCase):
+    def test_sticky_columns_order(self):
+        """左の列の固定（ステージング案）：馬番｜馬名｜単勝 の順で、固定用の class がつく。本番の v2 は変わらない"""
+        h = br.render_v2(P, S2, None, None, None, sticky=True)
+        self.assertIn("tbl sc stk", h); self.assertIn("stkw", h)
+        i = h.index("全馬の採点一覧"); row = h[h.index("<tr><th>馬番</th>", i):]
+        self.assertLess(row.index("単勝"), row.index("<th>印</th>"))
+        self.assertNotIn("stk", br.render_v2(P, S2, None, None, None))
