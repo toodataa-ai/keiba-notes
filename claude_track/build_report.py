@@ -148,7 +148,18 @@ def value_text(x, fx, v, bought, P):
     return "".join(parts), tag
 
 
-def render_v2(p, s2, review, res, scored):
+CSS3 = (  # 左の3列（馬番・馬名・単勝）と見出しの行を固定（スマホで横に動かしても馬名が見える。2026-12-20 ユーザー依頼）
+    ".stkw{max-height:78vh;overflow:auto;-webkit-overflow-scrolling:touch}"
+    ".tbl.stk{border-collapse:separate;border-spacing:0}.tbl.stk th,.tbl.stk td{border-bottom:1px solid #eee}"
+    ".tbl.stk th{position:sticky;top:0;z-index:2;background:#fafafa}"
+    ".tbl.stk td:nth-child(-n+3){position:sticky;z-index:1;background:#fff;box-sizing:border-box}"
+    ".tbl.stk th:nth-child(-n+3){z-index:3;box-sizing:border-box;white-space:normal;overflow:hidden}"
+    ".tbl.stk th:nth-child(1),.tbl.stk td:nth-child(1){left:0;width:30px;min-width:30px;max-width:30px;padding-left:2px;padding-right:4px}.tbl.stk th:nth-child(1){font-size:11px;white-space:nowrap}"
+    ".tbl.stk th:nth-child(2),.tbl.stk td:nth-child(2){left:30px;width:92px;min-width:92px;max-width:92px;white-space:normal;font-size:12px;line-height:1.3;word-break:break-all}"
+    ".tbl.stk th:nth-child(3),.tbl.stk td:nth-child(3){left:122px;width:50px;min-width:50px;max-width:50px;box-shadow:3px 0 4px -2px rgba(0,0,0,.18);border-right:1px solid #e4e4e7}")
+
+
+def render_v2(p, s2, review, res, scored, sticky=False):
     base = render(p, s2, review, res, scored)
     fac = load_factors(p)
     fh = {int(x["no"]): x for x in (fac or {}).get("horses", [])}
@@ -166,13 +177,15 @@ def render_v2(p, s2, review, res, scored):
             for f in x.get("theory_all_flags", []):
                 adopted[f["flag"]] = f
     W = '<span class="wt">{}</span>'
-    head = ("<tr><th>馬番</th><th>馬名</th><th>印</th><th>Claudeの見立て" + W.format("補正前の勝率（逆算）") + "</th>"
+    odds_th = "<th>単勝" + W.format("倍" if sticky else "STEP2で取得") + "</th>"
+    head = ("<tr><th>馬番</th><th>馬名</th>" + (odds_th if sticky else "") + "<th>印</th><th>Claudeの見立て" + W.format("補正前の勝率（逆算）") + "</th>"
             "<th>調教師" + W.format("1標準偏差で×1.16・0.80〜1.25") + "</th><th>上がり順位" + W.format("1標準偏差で×1.33・0.65〜1.53") + "</th>"
             "<th>距離帯" + W.format("exp(0.7×差)・0.90〜1.11") + "</th><th>理論の総合" + W.format("印の倍率の積・0.85〜1.18") + "</th>"
             "<th>補正の合計" + W.format("4つの積") + "</th><th>STEP1勝率" + W.format("補正後・合計100%") + "</th>"
-            "<th>単勝" + W.format("STEP2で取得") + "</th><th>市場の勝率</th><th>自分÷市場" + W.format("散らばりをそろえた後") + "</th>"
+            + ("" if sticky else odds_th) + "<th>市場の勝率</th><th>自分÷市場" + W.format("散らばりをそろえた後") + "</th>"
             "<th>単勝期待値" + W.format(f"自分{int(P['w']*100)}%・市場{100-int(P['w']*100)}%") + "</th><th>妙味</th></tr>")
-    body, notes = [], []
+    body, notes, odds_by_no = [], [], {}
+    tcls, wcls = ("tbl sc stk", "wrapx stkw") if sticky else ("tbl sc", "wrapx")
     for x in hs:
         f = fh.get(x["no"], {}); v = vh.get(x["no"]) or vh.get(str(x["no"]))
         bought = [b for b in (s2 or {}).get("bets", []) if x["no"] in b["selection"]]
@@ -183,32 +196,35 @@ def render_v2(p, s2, review, res, scored):
         rt = f"{v['ratio']:.2f}" if v else "—"
         ev = f"{v['win_ev']:+.2f}" if v and v.get("win_ev") is not None else "—"
         evc = _cls(1 + v["win_ev"]) if v and v.get("win_ev") is not None else ""
-        body.append(f'<tr><td class="n">{e(x["no"])}</td><td>{e(x.get("name",""))}</td><td class="mk">{e(x.get("mark") or "")}</td>'
+        oc = f'<td class="n">{e(v["win_odds"]) if v and v.get("win_odds") else "—"}</td>'
+        odds_by_no[x["no"]] = oc
+        body.append(f'<tr><td class="n">{e(x["no"])}</td><td>{e(x.get("name",""))}</td>' + (oc if sticky else "") + f'<td class="mk">{e(x.get("mark") or "")}</td>'
                     f'<td class="n">{pct(raw[x["no"]]/tr)}</td>'
                     + "".join(f'<td class="n {_cls(m)}">{_x(m)}</td>' for m in (f.get("mult_trainer"), f.get("mult_kick"), f.get("mult_dist"), mt, f.get("mult_total")))
-                    + f'<td class="n"><b>{pct(x.get("win_prob"))}</b></td><td class="n">{e(v["win_odds"]) if v and v.get("win_odds") else "—"}</td>'
-                    f'<td class="n">{pct(v["market_win"]) if v else "—"}</td><td class="n {_cls(v["ratio"]) if v else ""}">{rt}</td>'
+                    + f'<td class="n"><b>{pct(x.get("win_prob"))}</b></td>' + ("" if sticky else oc)
+                    + f'<td class="n">{pct(v["market_win"]) if v else "—"}</td><td class="n {_cls(v["ratio"]) if v else ""}">{rt}</td>'
                     f'<td class="n {evc}">{ev}</td>'
                     f'<td><span class="tag {tag[0]}">{e(tag[1])}</span></td></tr>')
         notes.append(f'<li><b>{e(x["no"])} {e(x.get("name",""))}</b> <span class="tag {tag[0]}">{e(tag[1])}</span><br>{e(txt)}</li>')
-    sec = [f'<style>{CSS2}</style><section class="sheet"><p class="eyebrow dark">SCORE</p><h2>全馬の採点一覧</h2>'
+    sec = [f'<style>{CSS2}{CSS3 if sticky else ""}</style><section class="sheet"><p class="eyebrow dark">SCORE</p><h2>全馬の採点一覧</h2>'
            '<p class="muted">左から順に、Claudeの見立て（補正前）に各材料の倍率を掛け、合計を100%に直したものが STEP1 の勝率です。'
            '緑は上げた材料、赤は下げた材料。見出しの小さな字が、その材料の重み（どのくらい効かせているか）です。</p>'
-           f'<div class="wrapx"><table class="tbl sc">{head}{"".join(body)}</table></div>'
+           f'<div class="{wcls}"><table class="{tcls}">{head}{"".join(body)}</table></div>'
            + ('' if fac else '<p class="muted">このレースは補助データのファイルが無いため、補正の欄は空欄です。</p>')
-           + ('' if has_th or not fac else '<p class="muted">このレースは理論の印の導入（2026-12-20）より前のため、理論の欄は空欄です。</p>')
+           + ('' if has_th or not fac else ('<p class="muted">この日は補助データの作成で理論の印が計算できなかったため（倍率1.0。予想にも入っていません）、理論の欄は空欄です。</p>'
+                                            if fac.get("theory_note") else '<p class="muted">このレースは理論の印の導入（2026-12-20）より前のため、理論の欄は空欄です。</p>'))
            + '</section>']
     if has_th:
         th = "".join(f'<th>{e(lab)}<span class="wt">{e(side)}・{"×%.3f" % adopted[k]["mult"] if adopted.get(k, {}).get("adopted") else "重み0（見送り）"}</span></th>' for k, lab, side in FLAG_LABELS)
         rows = []
         for x in hs:
             fl = {g["flag"]: g for g in fh.get(x["no"], {}).get("theory_all_flags", [])}
-            rows.append(f'<tr><td class="n">{e(x["no"])}</td><td>{e(x.get("name",""))}</td>'
+            rows.append(f'<tr><td class="n">{e(x["no"])}</td><td>{e(x.get("name",""))}</td>' + (odds_by_no.get(x["no"], "<td>—</td>") if sticky else "")
                         + "".join(f'<td class="{("on " + _cls(fl[k]["mult"])) if fl.get(k, {}).get("on") else "muted"}">{(_x(fl[k]["mult"]) if fl[k]["adopted"] else "○") if fl.get(k, {}).get("on") else "・"}</td>' for k, _, _ in FLAG_LABELS)
                         + f'<td class="n {_cls(fh.get(x["no"], {}).get("mult_theory"))}"><b>{_x(fh.get(x["no"], {}).get("mult_theory"))}</b></td><td class="muted">データなし</td><td class="muted">データなし</td></tr>')
         sec.append('<section class="sheet"><p class="eyebrow dark">THEORY</p><h2>予想家の理論ごとの評価</h2>'
                    '<p class="muted">当てはまった印に倍率（重み）を表示。「○」は当てはまったが、過去の検証で効かなかったため重み0（勝率に使っていない）。「・」は当てはまらない。*は理論とは逆向きに使っているもの（データでは逆に効いた）。根拠は theory_eval_v1/README.md。</p>'
-                   f'<div class="wrapx"><table class="tbl sc"><tr><th>馬番</th><th>馬名</th>{th}<th>理論の総合</th><th>マジマジ 映像</th><th>井内 調教</th></tr>{"".join(rows)}</table></div></section>')
+                   f'<div class="{wcls}"><table class="{tcls}"><tr><th>馬番</th><th>馬名</th>{odds_th if sticky else ""}{th}<th>理論の総合</th><th>マジマジ 映像</th><th>井内 調教</th></tr>{"".join(rows)}</table></div></section>')
     sec.append('<section class="sheet"><p class="eyebrow dark">VALUE</p><h2>各馬の馬券妙味</h2>'
                + (f'<p class="muted">オッズ取得 {e((s2 or {}).get("odds_observed_at") or "—")}。妙味＝控除（約20〜25%）を超えて得になる見込みがあるか。数字は保存済みの STEP1 とそのときのオッズから、買い目と同じ計算をやり直したものです。</p>' if val else '<p class="muted">オッズが無いため、妙味は計算できません。</p>')
                + f'<ul class="val" style="padding-left:18px">{"".join(notes)}</ul></section>')
@@ -243,7 +259,10 @@ def main(pred_dir: Path | None = None, out_dir: Path | None = None, results_dir:
         rv = ROOT / "claude_track/reviews" / f"{rid}.json"
         review = json.loads(rv.read_text(encoding="utf-8")) if rv.is_file() else None
         out_dir.mkdir(parents=True, exist_ok=True)
-        html = (render_v2 if layout == "v2" else render)(p, slot["step2"], review, res, scored.get(rid))
+        if layout == "v2s":
+            html = render_v2(p, slot["step2"], review, res, scored.get(rid), sticky=True)
+        else:
+            html = (render_v2 if layout == "v2" else render)(p, slot["step2"], review, res, scored.get(rid))
         if lab:
             html = lab_page(html)
         (out_dir / f"{rid}.html").write_text(html, encoding="utf-8")
@@ -254,7 +273,7 @@ def main(pred_dir: Path | None = None, out_dir: Path | None = None, results_dir:
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--layout", choices=["v1", "v2"], default="v2")
+    ap.add_argument("--layout", choices=["v1", "v2", "v2s"], default="v2")
     ap.add_argument("--out-dir")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--lab", action="store_true", help="LAB の試作として出力（docs/lab/claude-reports-v2/ 用）")
