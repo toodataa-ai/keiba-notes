@@ -94,9 +94,10 @@ def test_theory_era_boundary():
 
 
 def test_theory_era_fallback_day():
-    """12/20 は理論の印が計算できなかった（theory_note あり）→ 印入りに数えない"""
+    """12/20 の 9:23 の版は理論の印が計算できなかった（予想自身に theory_note を記録）→ 印入りに数えない。
+    補助データはその後に印入りで作り直したが、予想自身の記録が優先される"""
     from claude_track.score_claude import theory_era
-    p = {"step1_factors": {"file": "docs/data/step1_factors/2026-12-20_阪神.json"}}
+    p = {"step1_factors": {"file": "docs/data/step1_factors/2026-12-20_阪神.json", "theory_note": "理論の印を計算できない（倍率1.0）"}}
     assert theory_era("2026-12-20", p) == "pre_theory_fallback"
     assert theory_era("2026-12-20", {}) == "pre_theory_fallback"
 
