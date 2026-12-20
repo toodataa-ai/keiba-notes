@@ -32,20 +32,21 @@ def _ts(s):
 
 def targets(root: Path = ROOT):
     """[(race_id, odds_file)]：登録後の STEP1 があり、まだ書き出していないレース"""
+    from claude_track import score_claude as sc
     out = []
+    official = sc.load_race_files(root / "claude_track" / "predictions")   # 正式の版（発走前に保存した一番新しい版）
     for d in sorted((root / "claude_track" / "predictions").glob("*")):
-        s1 = sorted(d.glob("step1-*.json"))
-        if not s1:
+        slot = official.get(d.name)
+        if not slot or slot["step1"] is None:
             continue
-        step1 = json.loads(s1[0].read_text(encoding="utf-8"))
+        step1 = slot["step1"]
         if not step1.get("generated_at") or _ts(step1["generated_at"]) < _ts(REGISTERED_AT):
             continue
         if (root / "claude_track" / "shadow" / "market_residual_gbm_v1" / f"{d.name}.json").exists():
             continue
         of = None
-        s2 = sorted(d.glob("step2-*.json"))
-        if s2:
-            src = json.loads(s2[0].read_text(encoding="utf-8")).get("odds_source")
+        if slot["step2"]:
+            src = slot["step2"].get("odds_source")
             if src and (root / src).exists():
                 of = root / src
         if of is None:

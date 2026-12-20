@@ -4,7 +4,7 @@
     baseline = Claude's probabilities, challenger = overlay; both scored on the same official winner.
  2. field experience (E0/E1/E2) diagnostics: for horses whose JRA career summary was on the card,
     compare Claude's predicted win probability with actual wins per regime.
-Inputs: claude_track/predictions (first STEP1 file per race), the price-blind card JSON named in step1.input_file,
+Inputs: claude_track/predictions (official STEP1 per race = latest version saved before the start), the price-blind card JSON named in step1.input_file,
 and the shared official results.  Output: docs/data/predictors/claude_experiments_v1.json
 """
 from __future__ import annotations
