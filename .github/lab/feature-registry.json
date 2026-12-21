@@ -287,6 +287,23 @@
       "next_action": "本番化済み（claude-track-publish-v1.yml の build_report --layout v2s）。LAB の試作は削除。2026-12-21 左の列（馬番・馬名・単勝）と見出しの行の固定を本番化（ステージング見本で確認後、ユーザー「本番リリースOK」）。",
       "user_approval_quote": "本番リリースOK",
       "approved_at": "2026-12-20"
+    },
+    {
+      "id": "combo_screen_v1",
+      "name": "条件の組み合わせ（2〜4つ）の網羅的な検証（全馬・穴馬モード）",
+      "phase": "lab_development",
+      "approval": "not_approved",
+      "preview_path": "lab/combo-screen.html",
+      "staging_paths": [],
+      "production_paths": [],
+      "lab_paths": [
+        "docs/lab/combo-screen.html",
+        "docs/lab/data/combo_screen_v1.json",
+        "docs/lab/combo-screen-longshot.html",
+        "docs/lab/data/combo_screen_longshot_v1.json"
+      ],
+      "data_note": "2026-12-21 改善検討チームの依頼（ユーザー承認）。研究のみ・予想には使わない。集計だけを公開（馬名・1頭ずつの記録なし）。combo_screen_v1/（定義は README.md で事前登録）、combo-screen-v1.yml（手動起動）。",
+      "next_action": "続いた条件を予想に入れるかは改善パイプラインの Issue（A/B/C）でユーザーが決める。本番への表示は未承認。"
     }
   ]
 }
