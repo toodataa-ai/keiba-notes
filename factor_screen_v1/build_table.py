@@ -42,6 +42,34 @@ def finish_band(f):
     return "1着" if f == 1 else ("2〜3着" if f <= 3 else ("4〜5着" if f <= 5 else ("6〜9着" if f <= 9 else "10着以下")))
 
 
+def horse_part(h, LM, race_date: str, d0: date, surface: str, dist, jockey) -> dict:
+    """馬の履歴（当日より前だけ）から作る項目。h = (日付の並び, 履歴, 馬の記録) か None。
+    combo_screen_v1/live（これからのレースの事前記録）も同じ関数を使う（定義をそろえるため）。"""
+    rec = {}
+    prev = None
+    if h:
+        dates, hrows, hd = h
+        i = bisect.bisect_left(dates, race_date)      # 当日より前の履歴だけ
+        rec["starts"] = i
+        prev = hrows[i - 1] if i > 0 else None
+        rec["sire_line"] = grp(LM.get((hd.get("ped") or {}).get("sire")))
+        rec["age_m"] = mb(hd["birth"], race_date) if hd.get("birth") else None
+    else:
+        rec["starts"] = None
+    if prev:
+        rec["prev_finish"] = finish_band(prev.get("finish"))
+        pf, pn = prev.get("finish"), prev.get("ninki")
+        rec["prev_vs_pop"] = None if not (isinstance(pf, int) and pn) else ("人気より好走" if pf < pn - 1 else ("人気より凡走" if pf > pn + 1 else "人気どおり"))
+        rec["prev_style"] = style_prev(prev.get("passing"), prev.get("heads"))
+        days = (d0 - date.fromisoformat(prev["date"])).days
+        rec["interval"] = "連闘〜1週" if days <= 10 else ("2〜3週" if days <= 24 else ("4〜8週" if days <= 62 else ("9〜25週" if days <= 180 else "半年以上")))
+        pd_, pdist = prev.get("surface"), prev.get("dist")
+        rec["surf_change"] = None if not pd_ else ("同じ芝ダ" if (pd_ == "ダート") == (surface == "ダート") else "芝ダ替わり")
+        rec["dist_change"] = None if not pdist else ("同距離" if abs(pdist - dist) <= 100 else ("延長" if dist > pdist else "短縮"))
+        rec["jockey_change"] = None if not prev.get("jockey_id") or not jockey else ("同じ騎手" if str(prev["jockey_id"]) == str(jockey) else "乗り替わり")
+    return rec
+
+
 def build(data_dir: Path) -> pd.DataFrame:
     hs = load_horses(data_dir)
     LM, _ = lineage_map(hs)
@@ -72,28 +100,7 @@ def build(data_dir: Path) -> pd.DataFrame:
                 "jockey_name": r["jockey_name"], "trainer_name": r["trainer_name"],
                 "fair": 1.0 / n,
             }
-            h = hist.get(r["horse"])
-            prev = None
-            if h:
-                dates, hrows, hd = h
-                i = bisect.bisect_left(dates, race["date"])      # 当日より前の履歴だけ
-                rec["starts"] = i
-                prev = hrows[i - 1] if i > 0 else None
-                rec["sire_line"] = grp(LM.get((hd.get("ped") or {}).get("sire")))
-                rec["age_m"] = mb(hd["birth"], race["date"]) if hd.get("birth") else None
-            else:
-                rec["starts"] = None
-            if prev:
-                rec["prev_finish"] = finish_band(prev.get("finish"))
-                pf, pn = prev.get("finish"), prev.get("ninki")
-                rec["prev_vs_pop"] = None if not (isinstance(pf, int) and pn) else ("人気より好走" if pf < pn - 1 else ("人気より凡走" if pf > pn + 1 else "人気どおり"))
-                rec["prev_style"] = style_prev(prev.get("passing"), prev.get("heads"))
-                days = (d0 - date.fromisoformat(prev["date"])).days
-                rec["interval"] = "連闘〜1週" if days <= 10 else ("2〜3週" if days <= 24 else ("4〜8週" if days <= 62 else ("9〜25週" if days <= 180 else "半年以上")))
-                pd_, pdist = prev.get("surface"), prev.get("dist")
-                rec["surf_change"] = None if not pd_ else ("同じ芝ダ" if (pd_ == "ダート") == (race["surface"] == "ダート") else "芝ダ替わり")
-                rec["dist_change"] = None if not pdist else ("同距離" if abs(pdist - race["dist"]) <= 100 else ("延長" if race["dist"] > pdist else "短縮"))
-                rec["jockey_change"] = None if not prev.get("jockey_id") or not r["jockey"] else ("同じ騎手" if str(prev["jockey_id"]) == str(r["jockey"]) else "乗り替わり")
+            rec.update(horse_part(hist.get(r["horse"]), LM, race["date"], d0, race["surface"], race["dist"], r["jockey"]))
             out.append(rec)
     return pd.DataFrame(out)
 

@@ -1,0 +1,493 @@
+{
+ "schema": "combo_live_conditions_v1",
+ "frozen_from": [
+  "docs/lab/data/combo_screen_v1.json",
+  "docs/lab/data/combo_screen_longshot_v1.json"
+ ],
+ "note": "最終確認まで残った条件だけ。定義は combo_screen_v1 のまま固定（結果を見て足したり変えたりしない）",
+ "conditions": [
+  {
+   "id": "C01",
+   "mode": "all",
+   "mode_name": "全馬・単勝",
+   "odds_band": null,
+   "cond": [
+    {
+     "key": "klass",
+     "name": "クラス",
+     "value": "未勝利"
+    },
+    {
+     "key": "prev_finish",
+     "name": "前走の着順",
+     "value": "6〜9着"
+    },
+    {
+     "key": "interval",
+     "name": "前走からの間隔",
+     "value": "4〜8週"
+    }
+   ],
+   "label": "クラス=未勝利 × 前走の着順=6〜9着 × 前走からの間隔=4〜8週",
+   "chokuzen": false,
+   "final_check": {
+    "n": 3434,
+    "wins": 184,
+    "exp": 157.82,
+    "ae": 1.166,
+    "lo": 1.024,
+    "hi": 1.311,
+    "roi": 0.746
+   },
+   "e_target": 285,
+   "exp_per_week_hist": 1.517,
+   "weeks_to_target_hist": 188
+  },
+  {
+   "id": "C02",
+   "mode": "all",
+   "mode_name": "全馬・単勝",
+   "odds_band": null,
+   "cond": [
+    {
+     "key": "klass",
+     "name": "クラス",
+     "value": "2勝"
+    },
+    {
+     "key": "age_band",
+     "name": "年齢",
+     "value": "3歳"
+    }
+   ],
+   "label": "クラス=2勝 × 年齢=3歳",
+   "chokuzen": false,
+   "final_check": {
+    "n": 1556,
+    "wins": 267,
+    "exp": 246.81,
+    "ae": 1.082,
+    "lo": 1.009,
+    "hi": 1.157,
+    "roi": 0.771
+   },
+   "e_target": 1166,
+   "exp_per_week_hist": 2.373,
+   "weeks_to_target_hist": 491
+  },
+  {
+   "id": "C03",
+   "mode": "all",
+   "mode_name": "全馬・単勝",
+   "odds_band": null,
+   "cond": [
+    {
+     "key": "surface",
+     "name": "芝・ダート",
+     "value": "ダート"
+    },
+    {
+     "key": "sire_line",
+     "name": "父の系統",
+     "value": "シアトルスルー系"
+    }
+   ],
+   "label": "芝・ダート=ダート × 父の系統=シアトルスルー系",
+   "chokuzen": false,
+   "final_check": {
+    "n": 3873,
+    "wins": 341,
+    "exp": 284.36,
+    "ae": 1.199,
+    "lo": 1.094,
+    "hi": 1.3,
+    "roi": 1.053
+   },
+   "e_target": 198,
+   "exp_per_week_hist": 2.734,
+   "weeks_to_target_hist": 72
+  },
+  {
+   "id": "C04",
+   "mode": "all",
+   "mode_name": "全馬・単勝",
+   "odds_band": null,
+   "cond": [
+    {
+     "key": "prev_finish",
+     "name": "前走の着順",
+     "value": "6〜9着"
+    },
+    {
+     "key": "interval",
+     "name": "前走からの間隔",
+     "value": "4〜8週"
+    }
+   ],
+   "label": "前走の着順=6〜9着 × 前走からの間隔=4〜8週",
+   "chokuzen": false,
+   "final_check": {
+    "n": 8291,
+    "wins": 450,
+    "exp": 409.93,
+    "ae": 1.098,
+    "lo": 1.011,
+    "hi": 1.189,
+    "roi": 0.761
+   },
+   "e_target": 817,
+   "exp_per_week_hist": 3.942,
+   "weeks_to_target_hist": 207
+  },
+  {
+   "id": "C05",
+   "mode": "20-50:win",
+   "mode_name": "穴馬 単勝20〜50倍・単勝",
+   "odds_band": [
+    20.0,
+    50.0
+   ],
+   "cond": [
+    {
+     "key": "dist_band",
+     "name": "距離",
+     "value": "1700〜2000m"
+    },
+    {
+     "key": "nichi_band",
+     "name": "開催の進み",
+     "value": "開催中盤(4〜6日目)"
+    },
+    {
+     "key": "starts_band",
+     "name": "経験(出走数)",
+     "value": "4〜9戦"
+    }
+   ],
+   "label": "距離=1700〜2000m × 開催の進み=開催中盤(4〜6日目) × 経験(出走数)=4〜9戦",
+   "chokuzen": false,
+   "final_check": {
+    "n": 777,
+    "wins": 31,
+    "exp": 20.55,
+    "ae": 1.508,
+    "lo": 1.025,
+    "hi": 2.039,
+    "roi": 1.182
+   },
+   "e_target": 31,
+   "exp_per_week_hist": 0.198,
+   "weeks_to_target_hist": 157
+  },
+  {
+   "id": "C06",
+   "mode": "20-50:win",
+   "mode_name": "穴馬 単勝20〜50倍・単勝",
+   "odds_band": [
+    20.0,
+    50.0
+   ],
+   "cond": [
+    {
+     "key": "dist_band",
+     "name": "距離",
+     "value": "1700〜2000m"
+    },
+    {
+     "key": "age_band",
+     "name": "年齢",
+     "value": "3歳"
+    },
+    {
+     "key": "nichi_band",
+     "name": "開催の進み",
+     "value": "開催中盤(4〜6日目)"
+    },
+    {
+     "key": "starts_band",
+     "name": "経験(出走数)",
+     "value": "4〜9戦"
+    }
+   ],
+   "label": "距離=1700〜2000m × 年齢=3歳 × 開催の進み=開催中盤(4〜6日目) × 経験(出走数)=4〜9戦",
+   "chokuzen": false,
+   "final_check": {
+    "n": 574,
+    "wins": 26,
+    "exp": 15.1,
+    "ae": 1.722,
+    "lo": 1.136,
+    "hi": 2.385,
+    "roi": 1.367
+   },
+   "e_target": 30,
+   "exp_per_week_hist": 0.145,
+   "weeks_to_target_hist": 207
+  },
+  {
+   "id": "C07",
+   "mode": "20-50:win",
+   "mode_name": "穴馬 単勝20〜50倍・単勝",
+   "odds_band": [
+    20.0,
+    50.0
+   ],
+   "cond": [
+    {
+     "key": "dist_band",
+     "name": "距離",
+     "value": "1700〜2000m"
+    },
+    {
+     "key": "starts_band",
+     "name": "経験(出走数)",
+     "value": "4〜9戦"
+    }
+   ],
+   "label": "距離=1700〜2000m × 経験(出走数)=4〜9戦",
+   "chokuzen": false,
+   "final_check": {
+    "n": 2060,
+    "wins": 77,
+    "exp": 54.32,
+    "ae": 1.418,
+    "lo": 1.127,
+    "hi": 1.737,
+    "roi": 1.111
+   },
+   "e_target": 45,
+   "exp_per_week_hist": 0.522,
+   "weeks_to_target_hist": 86
+  },
+  {
+   "id": "C08",
+   "mode": "20-50:win",
+   "mode_name": "穴馬 単勝20〜50倍・単勝",
+   "odds_band": [
+    20.0,
+    50.0
+   ],
+   "cond": [
+    {
+     "key": "frame_band",
+     "name": "枠",
+     "value": "外枠(7〜8)"
+    },
+    {
+     "key": "pop_band",
+     "name": "人気",
+     "value": "10番人気〜"
+    },
+    {
+     "key": "prev_finish",
+     "name": "前走の着順",
+     "value": "10着以下"
+    }
+   ],
+   "label": "枠=外枠(7〜8) × 人気=10番人気〜 × 前走の着順=10着以下",
+   "chokuzen": true,
+   "final_check": {
+    "n": 445,
+    "wins": 20,
+    "exp": 9.94,
+    "ae": 2.012,
+    "lo": 1.198,
+    "hi": 2.862,
+    "roi": 1.584
+   },
+   "e_target": 30,
+   "exp_per_week_hist": 0.096,
+   "weeks_to_target_hist": 314
+  },
+  {
+   "id": "C09",
+   "mode": "10+:win",
+   "mode_name": "穴馬 単勝10倍以上・単勝",
+   "odds_band": [
+    10.0,
+    null
+   ],
+   "cond": [
+    {
+     "key": "surface",
+     "name": "芝・ダート",
+     "value": "ダート"
+    },
+    {
+     "key": "nichi_band",
+     "name": "開催の進み",
+     "value": "開催中盤(4〜6日目)"
+    },
+    {
+     "key": "sire_line",
+     "name": "父の系統",
+     "value": "シアトルスルー系"
+    }
+   ],
+   "label": "芝・ダート=ダート × 開催の進み=開催中盤(4〜6日目) × 父の系統=シアトルスルー系",
+   "chokuzen": false,
+   "final_check": {
+    "n": 984,
+    "wins": 42,
+    "exp": 23.85,
+    "ae": 1.761,
+    "lo": 1.302,
+    "hi": 2.281,
+    "roi": 1.081
+   },
+   "e_target": 30,
+   "exp_per_week_hist": 0.229,
+   "weeks_to_target_hist": 131
+  },
+  {
+   "id": "C10",
+   "mode": "10+:win",
+   "mode_name": "穴馬 単勝10倍以上・単勝",
+   "odds_band": [
+    10.0,
+    null
+   ],
+   "cond": [
+    {
+     "key": "interval",
+     "name": "前走からの間隔",
+     "value": "4〜8週"
+    },
+    {
+     "key": "surf_change",
+     "name": "芝ダ替わり",
+     "value": "同じ芝ダ"
+    },
+    {
+     "key": "sire_line",
+     "name": "父の系統",
+     "value": "シアトルスルー系"
+    }
+   ],
+   "label": "前走からの間隔=4〜8週 × 芝ダ替わり=同じ芝ダ × 父の系統=シアトルスルー系",
+   "chokuzen": false,
+   "final_check": {
+    "n": 822,
+    "wins": 32,
+    "exp": 20.83,
+    "ae": 1.536,
+    "lo": 1.032,
+    "hi": 2.083,
+    "roi": 1.168
+   },
+   "e_target": 30,
+   "exp_per_week_hist": 0.2,
+   "weeks_to_target_hist": 150
+  },
+  {
+   "id": "C11",
+   "mode": "10+:win",
+   "mode_name": "穴馬 単勝10倍以上・単勝",
+   "odds_band": [
+    10.0,
+    null
+   ],
+   "cond": [
+    {
+     "key": "surface",
+     "name": "芝・ダート",
+     "value": "ダート"
+    },
+    {
+     "key": "interval",
+     "name": "前走からの間隔",
+     "value": "4〜8週"
+    },
+    {
+     "key": "sire_line",
+     "name": "父の系統",
+     "value": "シアトルスルー系"
+    }
+   ],
+   "label": "芝・ダート=ダート × 前走からの間隔=4〜8週 × 父の系統=シアトルスルー系",
+   "chokuzen": false,
+   "final_check": {
+    "n": 793,
+    "wins": 30,
+    "exp": 19.84,
+    "ae": 1.512,
+    "lo": 1.011,
+    "hi": 2.042,
+    "roi": 1.128
+   },
+   "e_target": 30,
+   "exp_per_week_hist": 0.191,
+   "weeks_to_target_hist": 157
+  },
+  {
+   "id": "C12",
+   "mode": "10+:win",
+   "mode_name": "穴馬 単勝10倍以上・単勝",
+   "odds_band": [
+    10.0,
+    null
+   ],
+   "cond": [
+    {
+     "key": "nichi_band",
+     "name": "開催の進み",
+     "value": "開催中盤(4〜6日目)"
+    },
+    {
+     "key": "sire_line",
+     "name": "父の系統",
+     "value": "シアトルスルー系"
+    }
+   ],
+   "label": "開催の進み=開催中盤(4〜6日目) × 父の系統=シアトルスルー系",
+   "chokuzen": false,
+   "final_check": {
+    "n": 1146,
+    "wins": 45,
+    "exp": 26.56,
+    "ae": 1.694,
+    "lo": 1.229,
+    "hi": 2.185,
+    "roi": 1.006
+   },
+   "e_target": 30,
+   "exp_per_week_hist": 0.255,
+   "weeks_to_target_hist": 117
+  },
+  {
+   "id": "C13",
+   "mode": "10+:win",
+   "mode_name": "穴馬 単勝10倍以上・単勝",
+   "odds_band": [
+    10.0,
+    null
+   ],
+   "cond": [
+    {
+     "key": "interval",
+     "name": "前走からの間隔",
+     "value": "4〜8週"
+    },
+    {
+     "key": "sire_line",
+     "name": "父の系統",
+     "value": "シアトルスルー系"
+    }
+   ],
+   "label": "前走からの間隔=4〜8週 × 父の系統=シアトルスルー系",
+   "chokuzen": false,
+   "final_check": {
+    "n": 905,
+    "wins": 33,
+    "exp": 22.06,
+    "ae": 1.496,
+    "lo": 1.009,
+    "hi": 1.997,
+    "roi": 1.082
+   },
+   "e_target": 32,
+   "exp_per_week_hist": 0.212,
+   "weeks_to_target_hist": 151
+  }
+ ]
+}
