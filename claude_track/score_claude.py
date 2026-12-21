@@ -166,9 +166,60 @@ def _official(items: list[tuple[Path, dict]], start):
     return items[0]
 
 
+REVISION_FIELDS = ("revision_reason", "revision_method", "reviser_saw_odds_elsewhere")
+
+
+def _judgment_text(reason: str) -> str:
+    """根拠の文から、補助データの計算で決まる部分（理論の印・補正の値）を除いた残り＝判断の部分"""
+    import re
+    r = re.sub(r"理論の印：[^。]*", "", reason or "")
+    r = re.sub(r"補正 mult_total=[^。]*?を掛けた", "", r)
+    return r
+
+
+def revision_problem(rev: dict, base: dict | None) -> str | None:
+    """STEP1 の改訂が正式になれる条件（2026-12-21 追加）。満たさなければ理由を返す。
+    ①理由・作り方・改訂者が当日のオッズを見たかの3つを記録している ②改訂元が同じレースの先の版にある
+    ③判断（印・能力・複勝率・根拠の文）が改訂元と同じ＝補助データの作り直しなどに伴う計算での直しだけ"""
+    miss = [k for k in REVISION_FIELDS if k not in rev or rev.get(k) in (None, "")]
+    if miss or not isinstance(rev.get("reviser_saw_odds_elsewhere"), bool):
+        return "記録が欠けている: " + ",".join(miss or ["reviser_saw_odds_elsewhere(真偽値でない)"])
+    if base is None:
+        return "改訂元（revision_of）が先の版に無い"
+    bh = {h["no"]: h for h in base.get("horses", [])}
+    rh = {h["no"]: h for h in rev.get("horses", [])}
+    if set(bh) != set(rh):
+        return "出走馬が改訂元と違う"
+    for no, h in rh.items():
+        b = bh[no]
+        for k in ("mark", "ability", "top3_prob"):
+            if h.get(k) != b.get(k):
+                return f"{no}番の {k} が改訂元と違う（判断の変更）"
+        if _judgment_text(h.get("reason", "")) != _judgment_text(b.get("reason", "")):
+            return f"{no}番の根拠の判断が改訂元と違う"
+    return None
+
+
+def _eligible_step1(items: list[tuple[Path, dict]], pred_dir: Path) -> tuple[list, list]:
+    """最初の版はいつも候補。2つ目以降は revision_problem が無い版だけ候補"""
+    ok, rejected = [], []
+    for i, (f, p) in enumerate(items):
+        if i == 0:
+            ok.append((f, p)); continue
+        ref = str(p.get("revision_of") or "")
+        base = next((q for g, q in ok if ref and ref.endswith(f"{g.parent.name}/{g.name}")), None)
+        why = revision_problem(p, base)
+        if why:
+            rejected.append({"file": str(f.relative_to(pred_dir)), "reason": why})
+        else:
+            ok.append((f, p))
+    return ok, rejected
+
+
 def load_race_files(pred_dir: Path) -> dict:
     """{race_id: {'step1','step2','files','official_files','revised'}}。
     正式の版＝各段階で「発走前に保存した一番新しい版」（2026-12-20〜。それまでは全レース1版だけなので結果は同じ）。
+    ただし STEP1 の改訂は revision_problem の条件（記録3つ・判断を変えない計算での直しだけ）を満たす版だけ（2026-12-21〜）。
     保存済みの版は消さず・書き換えず、すべて files に残す。STEP2 は正式の STEP1 を指す版を優先する。"""
     raw: dict = {}
     for f in sorted(pred_dir.glob("*/*.json")):
@@ -184,7 +235,8 @@ def load_race_files(pred_dir: Path) -> dict:
         r["step1"].sort(key=lambda x: (x[1].get("generated_at") or "", x[0].name))
         r["step2"].sort(key=lambda x: (x[1].get("generated_at") or "", x[0].name))
         start = _start_at(r["step1"], pred_dir)
-        s1 = _official(r["step1"], start)
+        cand, rejected = _eligible_step1(r["step1"], pred_dir)
+        s1 = _official(cand, start)
         s2 = None
         if s1 is not None:
             mine = [x for x in r["step2"] if x[1].get("_legacy_of") == str(s1[0])
@@ -197,6 +249,7 @@ def load_race_files(pred_dir: Path) -> dict:
             s2 = (s2[0], {k: v for k, v in s2[1].items() if k not in ("_legacy_of", "step1_file")})
         out[rid] = {"step1": s1[1] if s1 else None, "step2": s2[1] if s2 else None, "files": r["files"],
                     "official_files": [str(x[0].relative_to(pred_dir)) for x in (s1, s2) if x is not None],
+                    "rejected_revisions": rejected,
                     "revised": len(r["step1"]) > 1 or len([x for x in r["step2"] if not x[1].get("_legacy_of")]) > 1}
     return out
 

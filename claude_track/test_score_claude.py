@@ -102,7 +102,7 @@ def test_theory_era_fallback_day():
     assert theory_era("2026-12-20", {}) == "pre_theory_fallback"
 
 
-def _revision_tree(tmp: Path, s1_times, s2_specs):
+def _revision_tree(tmp: Path, s1_times, s2_specs, edit=None):
     """tmp/<root>: inputs + predictions。s2_specs = [(generated_at, step1 のファイル名)]"""
     rid = "2026-12-20-06-11"
     inp = tmp / "claude_track/inputs" / rid; inp.mkdir(parents=True)
@@ -111,8 +111,18 @@ def _revision_tree(tmp: Path, s1_times, s2_specs):
     names = []
     for i, t in enumerate(s1_times):
         n = f"step1-{i}.json"; names.append(n)
-        (pd / rid / n).write_text(json.dumps({"race_id": rid, "stage": "step1", "generated_at": t, "input_file": f"claude_track/inputs/{rid}/card.json",
-                                              "horses": [{"no": 1, "win_prob": 1.0}], "ver": i}), encoding="utf-8")
+        body = {"race_id": rid, "stage": "step1", "generated_at": t, "input_file": f"claude_track/inputs/{rid}/card.json",
+                "horses": [{"no": 1, "mark": "◎", "ability": "A", "top3_prob": 0.6, "win_prob": 0.6,
+                            "reason": "A馬：重賞2着。理論の印：計算できない。補正 mult_total=1.1（調教師1.1）を掛けた"},
+                           {"no": 2, "mark": None, "ability": "B", "top3_prob": 0.4, "win_prob": 0.4, "reason": "B馬：条件戦1着"}], "ver": i}
+        if i:
+            body.update({"revision_of": f"claude_track/predictions/{rid}/step1-0.json", "revision_reason": "補助データの作り直し",
+                         "revision_method": "勝率に倍率を掛け直しただけ", "reviser_saw_odds_elsewhere": True})
+            body["horses"][0]["reason"] = "A馬：重賞2着。理論の印：外回しロス（評価 ×1.036）／理論の総合 ×1.036。補正 mult_total=1.14（調教師1.1・理論1.036）を掛けた"
+            body["horses"][0]["win_prob"] = 0.61; body["horses"][1]["win_prob"] = 0.39
+            if edit:
+                edit(body)
+        (pd / rid / n).write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
     for j, (t, s1n) in enumerate(s2_specs):
         (pd / rid / f"step2-{j}.json").write_text(json.dumps({"race_id": rid, "stage": "step2", "generated_at": t, "bets": [], "ver": j,
                                                              "step1_file": f"claude_track/predictions/{rid}/{s1n}"}), encoding="utf-8")
@@ -148,3 +158,37 @@ def test_step2_pairs_with_official_step1():
 def test_theory_applied_prefers_prediction_record():
     assert not sc.theory_applied({"step1_factors": {"file": "x", "theory_note": "計算できない"}})
     assert sc.theory_applied({"step1_factors": {"file": "nope.json", "theory_version": "theory_eval_v1/adopted_v1.json", "theory_note": None}})
+
+
+def _official_ver(edit):
+    with tempfile.TemporaryDirectory() as d:
+        pd, rid = _revision_tree(Path(d), ["2026-12-20T09:23:40+09:00", "2026-12-20T11:00:00+09:00"], [], edit=edit)
+        s = sc.load_race_files(pd)[rid]
+        return s["step1"]["ver"], s["rejected_revisions"]
+
+
+def test_revision_conditions_ok():
+    assert _official_ver(None) == (1, [])          # 理論の印と補正の値だけ違う＝計算での直し → 正式
+
+
+def test_revision_missing_record_is_not_official():
+    for k in ("revision_reason", "revision_method", "reviser_saw_odds_elsewhere"):
+        ver, rej = _official_ver(lambda b, k=k: b.pop(k))
+        assert ver == 0 and k in rej[0]["reason"]
+    ver, rej = _official_ver(lambda b: b.update(reviser_saw_odds_elsewhere="はい"))
+    assert ver == 0
+
+
+def test_revision_changing_judgment_is_not_official():
+    assert _official_ver(lambda b: b["horses"][1].update(mark="▲"))[0] == 0
+    assert _official_ver(lambda b: b["horses"][0].update(ability="A+"))[0] == 0
+    assert _official_ver(lambda b: b["horses"][0].update(top3_prob=0.7))[0] == 0
+    assert _official_ver(lambda b: b["horses"][1].update(reason="B馬：条件戦1着。今回は上積みが大きい"))[0] == 0
+    assert _official_ver(lambda b: b.update(revision_of="claude_track/predictions/x/step1-9.json"))[0] == 0
+
+
+def test_2026_12_20_revisions_meet_conditions():
+    """実際の 12/20 の改訂3レースが条件を満たす"""
+    d = sc.load_race_files(sc.ROOT / "claude_track/predictions")
+    for rid in ("2026-12-20-06-11", "2026-12-20-07-11", "2026-12-20-09-11"):
+        assert d[rid]["rejected_revisions"] == [] and d[rid]["official_files"][0].endswith("step1-20261220T014941Z.json")

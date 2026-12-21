@@ -38,3 +38,13 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_excluded_date_drops_both_sides():
+    """2026-12-20 は Claude・ChatGPT とも比較から外す（理由つき）"""
+    d = h.build({"races": [c("2026-12-20", "中山", "ディセンバーS", 100, 0), c("2026-12-19", "中山", "ターコイズS", 100, 500)]},
+                {"races": [g("2026-12-20", "中山", "ディセンバーステークス", 1000, 0), g("2026-12-19", "中山", "ターコイズステークス", 1000, 0)]})
+    assert d["races"] == 1 and d["rows"][0]["date"] == "2026-12-19"
+    assert [x["date"] for x in d["excluded"]["excluded_dates"]] == ["2026-12-20"]
+    assert d["excluded"]["chatgpt_only"] == []
+    assert "ChatGPT は作り直していない" in d["excluded"]["excluded_dates"][0]["reason"]
