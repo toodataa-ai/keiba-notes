@@ -13,6 +13,7 @@ on:
     - cron: '55 23 * * 5,6,0'
 permissions:
   contents: write
+  issues: write   # 理論の印の計算失敗を Issue で知らせる（sim_v2/theory_fail_issue.py）
 concurrency:
   group: step1-factors
   cancel-in-progress: false
@@ -34,11 +35,19 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install numpy scipy requests beautifulsoup4   # scipy：理論の印（theory_eval_v1）が market_residual_v1.model を読むため
+      - name: Target dates
+        run: |
+          D="${{ github.event.inputs.dates }}"
+          [ -n "$D" ] || D=$(TZ=Asia/Tokyo date +%F)
+          echo "D=$D" >> "$GITHUB_ENV"
+      - name: Check theory parts first (missing module -> Issue, never stops)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m sim_v2.theory_fail_issue --preflight --dates "$D"
       - name: Build step1 factors
         run: |
           set -euo pipefail
-          D="${{ github.event.inputs.dates }}"
-          [ -n "$D" ] || D=$(TZ=Asia/Tokyo date +%F)
           python3 -m sim_v2.step1_factors --data private/data_v2 --dates "$D" --race-no "${{ github.event.inputs.race_no || 11 }}"
       - name: Commit
         run: |
@@ -48,3 +57,9 @@ jobs:
           git diff --cached --quiet && { echo 'no change'; exit 0; }
           git commit -m "STEP1の補助データ（調教師の強さ・上がり順位・距離帯）を更新"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Open an Issue if theory marks failed (same day only once, never stops)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m sim_v2.theory_fail_issue --dates "$D"
