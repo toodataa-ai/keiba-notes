@@ -42,6 +42,9 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 <div class="card"><h2>ランキング（確認用の単勝 A/E の95%の幅の下の端の順・上位100）</h2>
 <p class="sub">A/E＝実際の勝ち÷オッズ由来の期待の勝ち（1より上ほどオッズより勝っている）。回収率は確定オッズ・公式払戻です。回収率では並べていません。</p>
 <div class="stkw"><table id="rank"></table></div></div>
+<div class="card"><h2>前走度外視（前走・前2走の凡走に理由がある馬）</h2>
+<p class="sub">凡走＝4着以下かつ勝ち馬と0.5秒以上差。好走＝3着以内か0.3秒以内。①a＝前走が凡走、①b＝前走・前2走とも凡走、②＝3〜5走前に好走、③＝凡走の理由（外回し・出遅れ・馬場・条件）。組み合わせは計算の前に9個に固定（定義：combo_screen_v1/DOGAISHI.md）。<b>最終確認用（2025〜26年）は組み合わせ検証ですでに1回使っていて、ここで2回目</b>。どれも前の走りだけで決まるので、朝の予想で使えます。</p>
+<div id="dgSum"></div><div class="stkw"><table id="dg"></table></div></div>
 <div class="card"><h2>消し候補（3着以内が人気の基準より明らかに少ない条件）</h2>
 <p class="sub">基準＝同じ期間・同じ人気の順位・同じ頭数帯の全馬の3着以内率。確認用の3着以内 A/E の95%の幅の<b>上の端</b>の小さい順。上位20は最終確認用で1回だけ評価。</p>
 <div id="elimSum"></div><div class="stkw"><table id="elim"></table></div></div>
@@ -90,6 +93,13 @@ fetch('data/combo_live_v1.json',{cache:'no-store'}).then(r=>r.json()).then(L=>{
   $('live').innerHTML='<tr><th class="c1">id</th><th class="c2">条件</th><th>対象</th><th>出走数</th><th>勝ち</th><th>3着内</th><th>期待勝ち数（朝のオッズ）</th><th>A/E（朝のオッズ）</th><th>95%の幅</th><th>単勝回収率</th><th>複勝回収率</th><th>A/E（確定オッズ・参考）</th><th>目標までの進み</th><th>判定</th><th class="grp">研究の最終確認 A/E</th></tr>'+
     L.conditions.map(c=>{const t=c.stats;return `<tr><td class="c1">${c.id}</td><td class="c2">${c.label.split(' × ').map(x=>{const [a,b]=x.split('=');return `<span class="k">${a}</span>${b}`}).join('<br>')}${c.chokuzen?'<br><span class="tag">直前</span>':''}</td><td>${c.mode_name}</td><td>${t.n}</td><td>${t.wins}</td><td>${t.top3}</td><td>${f(t.exp,1)} / ${c.e_target}</td><td>${f(t.ae)}</td><td>${t.lo==null?'—':f(t.lo)+'〜'+f(t.hi)}</td><td>${pct(t.roi)}</td><td>${pct(t.place_roi)}</td><td>${f(t.ae_final_odds)}</td><td>${Math.round(c.progress*100)}%</td><td>${c.judgment?c.judgment.verdict:'未（途中）'}</td><td class="grp">${f(c.final_check.ae)}</td></tr>`}).join('');
 }).catch(()=>{$('liveSum').textContent='事前記録のデータを読み込めませんでした。'});
+fetch('data/combo_dogaishi_v1.json',{cache:'no-store'}).then(r=>r.json()).then(G=>{
+  const rows=G.rows.filter(x=>!x.ref),sv=rows.filter(x=>x.survived).length,ct=rows.filter(x=>x.continued);
+  $('dgSum').innerHTML=`<p>9個のうち、確認用で残ったのは <b>${sv}</b> 個（偶然の見込み ${G.design.chance_expected_conf} 個）、最終確認用まで続いたのは <b>${ct.length}</b> 個（${ct.map(x=>x.id).join('・')||'なし'}）。単勝回収率はどれも100%未満。</p><p style="background:#fff8e6;border:1px solid #e3c77f;border-radius:6px;padding:8px 10px"><b>読み方：</b>効いているのは「前2走とも凡走 × 3〜5走前に好走」（K2）の部分で、凡走の理由（③）を足しても上乗せはほぼありません（③は凡走の約3分の2に当てはまり、絞り込みになっていない。理由なしの対照 K9 とも差が小さい）。組み合わせ検証で残った「前走6〜9着 × 4〜8週」（R1）より上でもありません。</p>`;
+  const P={disc:'発見用',conf:'確認用',final:'最終確認用'};
+  $('dg').innerHTML='<tr><th class="c1">id</th><th class="c2">条件</th><th>期間</th><th>出走数</th><th>勝ち</th><th>単勝A/E</th><th>95%の幅</th><th>単勝回収率</th><th>複勝回収率</th><th>人気の基準 勝ちA/E</th><th>人気の基準 3着内A/E</th><th>着別度数</th><th>R1 との差</th><th>判定</th></tr>'+
+    G.rows.map(x=>['disc','conf','final'].map((p,i)=>{const v=x[p];return `<tr><td class="c1">${x.id}</td><td class="c2">${x.name}${x.ref?'<br><span class="tag">比べる相手</span>':''}</td><td>${P[p]}</td><td>${v.n}</td><td>${v.wins}</td><td>${f(v.ae)}</td><td>${v.enough?f(v.lo)+'〜'+f(v.hi):'—'}</td><td>${pct(v.roi)}</td><td>${pct(v.place_roi)}</td><td>${f(v.pop_win_ae)}</td><td>${f(v.pop_top3_ae)}</td><td>${dist(v)}</td><td>${x.ref?'—':(x.lift.R1[p]==null?'—':(x.lift.R1[p]>=0?'+':'')+f(x.lift.R1[p]))}</td><td>${i<2?'':(x.continued?'<span class="ok">続いた</span>':x.survived?'残ったが続かず':'残らず')}</td></tr>`}).join('')).join('');
+}).catch(()=>{$('dgSum').textContent='前走度外視のデータを読み込めませんでした。'});
 </script>
   <script src="../assets/visitor-counter.js?v=20261031-analytics-v1" defer></script>
 </body></html>
