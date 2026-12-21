@@ -36,6 +36,9 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 <div class="card"><h2>最終確認用（2025年〜）で1回だけ評価した上位20</h2>
 <p class="sub">確認用（2022〜2024年）のランキング上位20を、最後に1回だけ評価しました。95%の幅はレース単位のブートストラップです。「続いた」＝幅の下の端が1より上。</p>
 <div class="stkw"><table id="fin"></table></div></div>
+<div class="card"><h2>事前記録（これからのレースで確かめる）</h2>
+<p class="sub">最終確認まで残った13条件を固定し、毎開催日の朝、全平地レースの出馬表（オッズなし）から該当馬を選んで発走前に保存し、そのあと朝の単勝オッズも保存しています。基準は<b>朝のオッズ</b>。判定は各条件の期待勝ち数が目標に届いたときに1回だけ（定義：combo_screen_v1/live/README.md）。<b>途中経過は判断に使いません。</b></p>
+<div id="liveSum"></div><div class="stkw"><table id="live"></table></div></div>
 <div class="card"><h2>ランキング（確認用の単勝 A/E の95%の幅の下の端の順・上位100）</h2>
 <p class="sub">A/E＝実際の勝ち÷オッズ由来の期待の勝ち（1より上ほどオッズより勝っている）。回収率は確定オッズ・公式払戻です。回収率では並べていません。</p>
 <div class="stkw"><table id="rank"></table></div></div>
@@ -81,6 +84,12 @@ fetch('data/combo_screen_v1.json',{cache:'no-store'}).then(r=>r.json()).then(d=>
     $('gpt').innerHTML='<tr><th class="c2" style="left:0">条件</th><th>期間</th><th>出走数</th><th>着別度数</th><th>単勝A/E（オッズ）</th><th>人気の基準 勝ちA/E</th><th>人気の基準 3着内A/E</th><th>単勝回収率</th><th>複勝回収率</th></tr>'+
       d.chatgpt_ref.map(r=>['disc','conf','final'].map(p=>{const v=r[p];return v?`<tr><td class="c2" style="left:0">${r.cond}<br><span class="tag">${r.mark}</span></td><td>${P[p]}</td><td>${v.n}</td><td>${dist(v)}</td><td>${f(v.win_ae)}</td><td>${f(v.pop_win_ae)}</td><td>${f(v.pop_top3_ae)}</td><td>${pct(v.roi)}</td><td>${pct(v.place_roi)}</td></tr>`:''}).join('')).join('');}
 }).catch(()=>{$('concl').textContent='データを読み込めませんでした。'});
+fetch('data/combo_live_v1.json',{cache:'no-store'}).then(r=>r.json()).then(L=>{
+  const m=L.missing;
+  $('liveSum').innerHTML=m.races_recorded?`<p>記録したレース <b>${m.races_recorded}</b>（集計に使えた ${m.races_used}、朝のオッズなし ${m.no_morning_odds}、結果待ち ${m.no_result_yet}、出走馬の朝のオッズ欠け ${m.starter_without_odds}）。期間 ${L.first_date||'—'}〜${L.last_date||'—'}。集計 ${L.today}。</p>`:'<p>まだ記録がありません（最初の記録は次の開催日の朝）。</p>';
+  $('live').innerHTML='<tr><th class="c1">id</th><th class="c2">条件</th><th>対象</th><th>出走数</th><th>勝ち</th><th>3着内</th><th>期待勝ち数（朝のオッズ）</th><th>A/E（朝のオッズ）</th><th>95%の幅</th><th>単勝回収率</th><th>複勝回収率</th><th>A/E（確定オッズ・参考）</th><th>目標までの進み</th><th>判定</th><th class="grp">研究の最終確認 A/E</th></tr>'+
+    L.conditions.map(c=>{const t=c.stats;return `<tr><td class="c1">${c.id}</td><td class="c2">${c.label.split(' × ').map(x=>{const [a,b]=x.split('=');return `<span class="k">${a}</span>${b}`}).join('<br>')}${c.chokuzen?'<br><span class="tag">直前</span>':''}</td><td>${c.mode_name}</td><td>${t.n}</td><td>${t.wins}</td><td>${t.top3}</td><td>${f(t.exp,1)} / ${c.e_target}</td><td>${f(t.ae)}</td><td>${t.lo==null?'—':f(t.lo)+'〜'+f(t.hi)}</td><td>${pct(t.roi)}</td><td>${pct(t.place_roi)}</td><td>${f(t.ae_final_odds)}</td><td>${Math.round(c.progress*100)}%</td><td>${c.judgment?c.judgment.verdict:'未（途中）'}</td><td class="grp">${f(c.final_check.ae)}</td></tr>`}).join('');
+}).catch(()=>{$('liveSum').textContent='事前記録のデータを読み込めませんでした。'});
 </script>
   <script src="../assets/visitor-counter.js?v=20261031-analytics-v1" defer></script>
 </body></html>

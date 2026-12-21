@@ -1,0 +1,118 @@
+name: Combo live v1 (research only, pre-race records)
+# combo_screen_v1 で最終確認まで残った13条件の事前記録。研究のみ（正式の印・買い目・STEP1・STEP2・理論の印には触れない）。
+# 定義・判定の基準：combo_screen_v1/live/README.md。Claude は使わない（GitHub Actions だけ）。
+#   card   ：開催日 7:10 JST  出馬表（オッズなし）＋非公開 data_v2 の履歴 → 該当馬を保存・commit
+#   odds   ：開催日 9:20 JST  発走前のレースの単勝オッズ → 保存・commit
+#   summary：火曜 6:40 JST    結果（data_v2）と合わせて集計 → docs/lab/data/combo_live_v1.json と HANDOFF.md の Claude の区切り
+# 失敗したら「<日付> 事前記録（combo_live）の失敗」の Issue を立てる。
+on:
+  schedule:
+    - cron: '10 22 * * 5,6,0'
+    - cron: '20 0 * * 6,0,1'
+    - cron: '40 21 * * 1'
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'card / odds / summary'
+        required: true
+        default: summary
+      date:
+        description: '日付 YYYY-MM-DD（空なら今日・日本時間）'
+        required: false
+        default: ''
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: combo-live-v1
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Decide stage and date
+        id: s
+        run: |
+          set -euo pipefail
+          case "${{ github.event.schedule }}" in
+            '10 22 * * 5,6,0') ST=card ;;
+            '20 0 * * 6,0,1') ST=odds ;;
+            '40 21 * * 1') ST=summary ;;
+            *) ST="${{ github.event.inputs.stage }}" ;;
+          esac
+          D="${{ github.event.inputs.date }}"; [ -n "$D" ] || D=$(TZ=Asia/Tokyo date +%F)
+          echo "stage=$ST" >> "$GITHUB_OUTPUT"; echo "date=$D" >> "$GITHUB_OUTPUT"
+          echo "段階 $ST / 日付 $D"
+      - uses: actions/checkout@v4
+      - name: Check private data token
+        if: steps.s.outputs.stage != 'odds'
+        env:
+          T: ${{ secrets.PRIVATE_DATA_TOKEN }}
+        run: test -n "$T" || { echo 'PRIVATE_DATA_TOKEN is not set'; exit 1; }
+      - uses: actions/checkout@v4
+        if: steps.s.outputs.stage != 'odds'
+        with:
+          repository: toodataa-ai/keiba-notes-private-data
+          token: ${{ secrets.PRIVATE_DATA_TOKEN }}
+          path: private
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy pandas pytest requests beautifulsoup4
+      - name: Tests
+        run: python3 -m pytest -q combo_screen_v1/live
+      - name: Record or summarize
+        id: work
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          D="${{ steps.s.outputs.date }}"
+          case "${{ steps.s.outputs.stage }}" in
+            card) python3 -m combo_screen_v1.live.record card --data private/data_v2 --date "$D" --report "$RUNNER_TEMP/report.json" ;;
+            odds) python3 -m combo_screen_v1.live.record odds --date "$D" --report "$RUNNER_TEMP/report.json" ;;
+            summary)
+              python3 -m combo_screen_v1.live.summarize --data private/data_v2 --today "$D" --md "$RUNNER_TEMP/live.md"
+              echo '{"errors": []}' > "$RUNNER_TEMP/report.json" ;;
+          esac
+      - name: Commit (records and aggregates only)
+        id: commit
+        if: steps.work.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add combo_screen_v1/live/records docs/lab/data/combo_live_v1.json combo_screen_v1/live/judgments_v1.json 2>/dev/null || true
+          git diff --cached --quiet && { echo 'no change'; exit 0; }
+          git commit -q -m "事前記録（combo_live）：${{ steps.s.outputs.stage }} ${{ steps.s.outputs.date }}"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
+          exit 1
+      - name: HANDOFF.md (Claude の区切りだけ)
+        id: handoff
+        if: steps.s.outputs.stage == 'summary' && steps.work.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd private
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin HEAD
+            python3 -m combo_screen_v1.live.handoff --handoff research/jra-win-roi/HANDOFF.md --md "$RUNNER_TEMP/live.md" || exit 1
+            git add research/jra-win-roi/HANDOFF.md
+            git diff --cached --quiet && exit 0
+            git commit -q -m "HANDOFF.md：Claude の事前記録の途中経過（${{ steps.s.outputs.date }}）"
+            git push -q origin HEAD && exit 0
+            git reset -q --hard origin/HEAD 2>/dev/null || git reset -q --hard HEAD~1; sleep $((i * 5))
+          done
+          exit 1
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+      - name: Open an Issue on failure
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          O="${{ steps.work.outcome }}"
+          [ "${{ steps.commit.outcome }}" = failure ] && O=failure
+          [ "${{ steps.handoff.outcome }}" = failure ] && O=failure
+          python3 -m combo_screen_v1.live.fail_issue --stage "${{ steps.s.outputs.stage }}" --date "${{ steps.s.outputs.date }}" \
+            --report "$RUNNER_TEMP/report.json" --outcome "${O:-failure}"
