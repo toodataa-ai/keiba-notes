@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>条件の組み合わせの検証（LAB）</title>
+<style>
+body{font-family:Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;font-size:13px;color:#24272e;background:#f6f7f8;margin:0}
+.bar{background:#e9f0ff;border-bottom:1px solid #9db8f5;padding:8px 12px;font-size:12px;font-weight:700}
+.bar a{color:#285784;margin-left:10px;font-weight:400}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 12px 40px}
+h1{font-size:20px;margin:8px 0}h2{font-size:16px;margin:0 0 8px}p,li{line-height:1.7}
+.card{background:#fff;border:1px solid #dadfe5;border-radius:9px;padding:13px;margin:14px 0}
+.kpis{display:flex;flex-wrap:wrap;gap:8px}.kpi{background:#f3f5f8;border-radius:8px;padding:8px 10px;min-width:110px}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:11px;color:#5c6876}
+.sub{color:#5c6876;font-size:12px}
+.stkw{max-height:78vh;overflow:auto;border:1px solid #dadfe5;border-radius:6px;background:#fff}
+table{border-collapse:separate;border-spacing:0;font-size:12px;white-space:nowrap}
+th,td{padding:6px 7px;border-bottom:1px solid #e6e9ee;text-align:right;background:#fff}
+th{position:sticky;top:0;z-index:2;background:#f1f3f6;font-size:11px;white-space:normal;vertical-align:bottom;min-width:52px}
+th.c1,td.c1{position:sticky;left:0;z-index:1;width:28px;min-width:28px;max-width:28px;text-align:center}
+th.c2,td.c2{position:sticky;left:42px;z-index:1;width:150px;min-width:150px;max-width:150px;text-align:left;white-space:normal;
+  box-shadow:3px 0 4px -2px rgba(0,0,0,.18);border-right:1px solid #cfd5dc;font-size:11.5px;line-height:1.45}
+th.c1,th.c2{z-index:3;background:#f1f3f6}
+td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
+.grp{border-left:2px solid #cfd5dc}
+.ok{color:#0f7a35;font-weight:700}.ng{color:#9a5b20}.mut{color:#8a939e}
+@media(max-width:550px){.wrap{padding:8px 6px}th.c2,td.c2{width:128px;min-width:128px;max-width:128px}}
+</style></head><body>
+<div class="bar">LAB（研究のみ・予想には使っていません）<a href="index.html">LAB の一覧</a><a href="../index.html">本番サイトへ</a></div>
+<div class="wrap">
+<h1>オッズに入っていない条件の組み合わせ（2〜4つ）の検証</h1>
+<p class="sub" id="gen"></p>
+<div class="card"><h2>結論</h2><div id="concl"></div><div class="kpis" id="kpis" style="margin-top:8px"></div></div>
+<div class="card"><h2>最終確認用（2025年〜）で1回だけ評価した上位20</h2>
+<p class="sub">確認用（2022〜2024年）のランキング上位20を、最後に1回だけ評価しました。95%の幅はレース単位のブートストラップです。「続いた」＝幅の下の端が1より上。</p>
+<div class="stkw"><table id="fin"></table></div></div>
+<div class="card"><h2>ランキング（確認用の単勝 A/E の95%の幅の下の端の順・上位100）</h2>
+<p class="sub">A/E＝実際の勝ち÷オッズ由来の期待の勝ち（1より上ほどオッズより勝っている）。回収率は確定オッズ・公式払戻です。回収率では並べていません。</p>
+<div class="stkw"><table id="rank"></table></div></div>
+<div class="card"><h2>やり方（計算の前に固定）</h2><ul id="design"></ul></div>
+<div class="card"><h2>限界</h2><ul id="limits"></ul></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const f=(x,n=2)=>x==null?'—':Number(x).toFixed(n);
+const pct=x=>x==null?'—':Math.round(x*100)+'%';
+const cond=x=>x.cond.map(c=>`<span class="k">${c.f}</span>${c.v}`).join('<br>');
+fetch('data/combo_screen_v1.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  const s=d.summary;
+  $('gen').textContent=`作成 ${d.generated}／計算 ${d.seconds_total||d.seconds}秒／発見用 ${d.meta.disc.races}レース・確認用 ${d.meta.conf.races}レース・最終確認用 ${d.meta.final.races}レース（${d.meta.final.last_date}まで）`;
+  $('concl').innerHTML=`<p>確認用で「残った」条件は <b>${s.conf_passed}</b> 件（偶然でも残る見込み <b>${s.chance_expected}</b> 件、BH法で q&lt;0.10 は <b>${s.bh_q10}</b> 件）。最終確認用で上位20を評価し、<b>${s.final_continued}</b> 件が続きました（偶然の見込み ${s.final_chance_expected} 件）。<br>単勝で回収率100%を超える目安は A/E 1.25 ですが、最終確認用で A/E が1.25以上になった条件はありません。続いた条件も予想には入れていません（入れるかどうかは改善パイプラインの Issue で決めます）。</p>`;
+  const k=[['見つかった条件',s.found],['確認用で評価',s.conf_evaluated],['確認用で残った',s.conf_passed],['偶然の見込み',s.chance_expected],['最終で続いた',s.final_continued+' / '+d.design.top_final]];
+  $('kpis').innerHTML=k.map(([a,b])=>`<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join('');
+  const fin=d.ranking.slice(0,d.design.top_final);
+  $('fin').innerHTML='<tr><th class="c1">順位</th><th class="c2">条件</th><th>出走数</th><th>勝ち</th><th>単勝A/E</th><th>95%の幅</th><th>複勝A/E</th><th>単勝回収率</th><th>複勝回収率</th><th>続いた</th><th class="grp">確認用A/E</th><th>確認用の下の端</th></tr>'+
+    fin.map(x=>{const F=x.final||{},C=x.conf;return `<tr><td class="c1">${x.rank}</td><td class="c2">${cond(x)}</td><td>${F.n??'—'}</td><td>${F.wins??'—'}</td><td>${f(F.ae)}</td><td>${f(F.lo)}〜${f(F.hi)}</td><td>${f(F.place_ae)}</td><td>${pct(F.roi)}</td><td>${pct(F.place_roi)}</td><td class="${F.continued?'ok':'ng'}">${F.continued==null?'数が足りない':(F.continued?'続いた':'続かない')}</td><td class="grp">${f(C.ae)}</td><td>${f(C.lo)}</td></tr>`}).join('');
+  $('rank').innerHTML='<tr><th class="c1">順位</th><th class="c2">条件</th><th>確認用 出走数</th><th>勝ち</th><th>単勝A/E</th><th>95%の幅</th><th>複勝A/E</th><th>単勝回収率</th><th>複勝回収率</th><th>q値</th><th>残った</th><th class="grp">発見用 出走数</th><th>発見用 A/E</th><th class="grp">最終 A/E</th><th>最終 95%の幅</th></tr>'+
+    d.ranking.map(x=>{const C=x.conf,D=x.disc,F=x.final;return `<tr><td class="c1">${x.rank}</td><td class="c2">${cond(x)}</td><td>${C.n}</td><td>${C.wins}</td><td>${f(C.ae)}</td><td>${f(C.lo)}〜${f(C.hi)}</td><td>${f(C.place_ae)}</td><td>${pct(C.roi)}</td><td>${pct(C.place_roi)}</td><td>${f(C.q,3)}</td><td class="${x.passed_conf?'ok':'mut'}">${x.passed_conf?'残った':'—'}</td><td class="grp">${D.n}</td><td>${f(D.ae)}</td><td class="grp">${F?f(F.ae):'<span class="mut">評価しない</span>'}</td><td>${F&&F.lo!=null?f(F.lo)+'〜'+f(F.hi):'—'}</td></tr>`}).join('');
+  const g=d.design;
+  $('design').innerHTML=[`期間：発見用 ${g.periods.disc.join('〜')}年／確認用 ${g.periods.conf.join('〜')}年／最終確認用 ${g.periods.final_from}年〜（最後に1回だけ）`,
+    `要素：発走前に分かるもの ${g.features.length}個（${g.features.join('・')}）。前走などはレースの日より前の履歴だけ`,
+    `広げ方：2つの組み合わせで基準（出走数${g.min_n.disc}以上・A/E&gt;1・z≥${g.z_find}）を満たしたものにだけ3つ目、3つで満たした（しかも A/E が上がった）ものにだけ4つ目。各段階の上限 ${g.beam['2']}件`,
+    `探した数：2つ ${d.beam_log['2'].tested}・3つ ${d.beam_log['3'].tested}・4つ ${d.beam_log['4'].tested} 通り`,
+    `確認用の下限 ${g.min_n.conf}出走、最終確認用の下限 ${g.min_n.final}出走。偶然の見込み＝評価した数×2.5%（片側）`,
+    `定義の全文：combo_screen_v1/README.md`].map(x=>`<li>${x}</li>`).join('');
+  $('limits').innerHTML=d.limits.map(x=>`<li>${x}</li>`).join('');
+}).catch(()=>{$('concl').textContent='データを読み込めませんでした。'});
+</script>
+  <script src="../assets/visitor-counter.js?v=20261031-analytics-v1" defer></script>
+</body></html>

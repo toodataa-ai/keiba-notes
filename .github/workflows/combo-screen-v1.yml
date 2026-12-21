@@ -1,0 +1,44 @@
+name: Combo screen v1 (research only, manual)
+# 条件の組み合わせ（2〜4つ）の網羅的な検証。研究のみ・予想には使わない。定義は combo_screen_v1/README.md
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: combo-screen-v1
+  cancel-in-progress: false
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check private data token
+        env:
+          T: ${{ secrets.PRIVATE_DATA_TOKEN }}
+        run: test -n "$T" || { echo 'PRIVATE_DATA_TOKEN is not set'; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          repository: toodataa-ai/keiba-notes-private-data
+          token: ${{ secrets.PRIVATE_DATA_TOKEN }}
+          path: private
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy pandas pytest
+      - name: Tests (leak prevention)
+        run: python3 -m pytest -q combo_screen_v1
+      - name: Build table and screen
+        run: |
+          set -euo pipefail
+          START=$(date +%s)
+          python3 -m combo_screen_v1.table --data private/data_v2 --out "$RUNNER_TEMP/table.pkl"
+          python3 -m combo_screen_v1.screen --table "$RUNNER_TEMP/table.pkl" --out docs/lab/data/combo_screen_v1.json
+          echo "合計 $(( $(date +%s) - START )) 秒"
+      - name: Commit (aggregates only)
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/lab/data/combo_screen_v1.json
+          git diff --cached --quiet && { echo 'no change'; exit 0; }
+          git commit -m "LAB：条件の組み合わせの検証（集計のみ）を更新"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
