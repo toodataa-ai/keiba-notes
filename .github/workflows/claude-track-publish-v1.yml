@@ -43,7 +43,7 @@ jobs:
             python3 -m claude_track.score_claude
             python3 -m claude_track.build_public
             # 予想結果ページ v2（全馬の採点一覧・理論ごとの評価・馬券妙味）：2026-12-20 ユーザー「本番リリースOK」
-            python3 -m claude_track.build_report --layout v2
+            python3 -m claude_track.build_report --layout v2s   # 2026-12-21 左の列（馬番・馬名・単勝）と見出しの固定：ユーザー「本番リリースOK」
             python3 -m claude_track.experiments
             python3 -m claude_track.head_to_head
             mkdir -p docs/claude-reports
