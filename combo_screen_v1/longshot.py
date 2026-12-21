@@ -66,6 +66,8 @@ def run_all(d: pd.DataFrame) -> dict:
             for row in res["ranking"]:
                 row["conf_vs_band"] = {k: r(v) for k, v in (extras(row["conf"], bs["conf"]) or {}).items()}
                 row["final_vs_band"] = {k: r(v) for k, v in (extras(row.get("final"), bs["final"]) or {}).items()} if row.get("final") else None
+            for row in res["ranking"]:
+                row["chokuzen"] = row.get("chokuzen", False)
             out[f"{band}:{tg}"] = {"band": band, "band_name": BAND_NAMES[band], "target": tg, "target_name": TARGETS[tg],
                                    "band_base": {p: {k: r(v) for k, v in x.items()} for p, x in bs.items()},
                                    "beam_log": res["beam_log"], "summary": res["summary"], "ranking": res["ranking"], "seconds": res["seconds"]}

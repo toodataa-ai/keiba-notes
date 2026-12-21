@@ -22,6 +22,7 @@ th.c2,td.c2{position:sticky;left:42px;z-index:1;width:150px;min-width:150px;max-
 th.c1,th.c2{z-index:3;background:#f1f3f6}
 td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 .grp{border-left:2px solid #cfd5dc}
+.tag{display:inline-block;font-size:10px;background:#fff2d2;color:#7a5a12;border:1px solid #e3c77f;border-radius:8px;padding:0 5px;margin-top:2px}
 .tabs{display:flex;gap:6px;margin:4px 0 6px}.tabs b,.tabs a{padding:6px 12px;border-radius:16px;font-size:12px;border:1px solid #9db8f5}.tabs b{background:#285784;color:#fff}.tabs a{color:#285784;background:#fff;text-decoration:none}
 .ok{color:#0f7a35;font-weight:700}.ng{color:#9a5b20}.mut{color:#8a939e}
 @media(max-width:550px){.wrap{padding:8px 6px}th.c2,td.c2{width:128px;min-width:128px;max-width:128px}}
@@ -38,6 +39,12 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 <div class="card"><h2>ランキング（確認用の単勝 A/E の95%の幅の下の端の順・上位100）</h2>
 <p class="sub">A/E＝実際の勝ち÷オッズ由来の期待の勝ち（1より上ほどオッズより勝っている）。回収率は確定オッズ・公式払戻です。回収率では並べていません。</p>
 <div class="stkw"><table id="rank"></table></div></div>
+<div class="card"><h2>消し候補（3着以内が人気の基準より明らかに少ない条件）</h2>
+<p class="sub">基準＝同じ期間・同じ人気の順位・同じ頭数帯の全馬の3着以内率。確認用の3着以内 A/E の95%の幅の<b>上の端</b>の小さい順。上位20は最終確認用で1回だけ評価。</p>
+<div id="elimSum"></div><div class="stkw"><table id="elim"></table></div></div>
+<div class="card"><h2>ChatGPT の研究の候補（参考）</h2>
+<p class="sub">ChatGPT の研究資料にある候補を、同じ表の作り方で数えたもの。<b>2025〜26年を見て選ばれているため、こちらの最終確認には数えません</b>（参考の列）。着別度数は 1着-2着-3着-着外。</p>
+<div class="stkw"><table id="gpt"></table></div></div>
 <div class="card"><h2>やり方（計算の前に固定）</h2><ul id="design"></ul></div>
 <div class="card"><h2>限界</h2><ul id="limits"></ul></div>
 </div>
@@ -45,7 +52,8 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 const $=id=>document.getElementById(id);
 const f=(x,n=2)=>x==null?'—':Number(x).toFixed(n);
 const pct=x=>x==null?'—':Math.round(x*100)+'%';
-const cond=x=>x.cond.map(c=>`<span class="k">${c.f}</span>${c.v}`).join('<br>');
+const cond=x=>x.cond.map(c=>`<span class="k">${c.f}</span>${c.v}`).join('<br>')+(x.chokuzen?'<br><span class="tag">直前</span>':'');
+const dist=v=>v&&v.dist?v.dist.join('-'):'—';
 fetch('data/combo_screen_v1.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   const s=d.summary;
   $('gen').textContent=`作成 ${d.generated}／計算 ${d.seconds_total||d.seconds}秒／発見用 ${d.meta.disc.races}レース・確認用 ${d.meta.conf.races}レース・最終確認用 ${d.meta.final.races}レース（${d.meta.final.last_date}まで）`;
@@ -53,10 +61,10 @@ fetch('data/combo_screen_v1.json',{cache:'no-store'}).then(r=>r.json()).then(d=>
   const k=[['見つかった条件',s.found],['確認用で評価',s.conf_evaluated],['確認用で残った',s.conf_passed],['偶然の見込み',s.chance_expected],['最終で続いた',s.final_continued+' / '+d.design.top_final]];
   $('kpis').innerHTML=k.map(([a,b])=>`<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join('');
   const fin=d.ranking.slice(0,d.design.top_final);
-  $('fin').innerHTML='<tr><th class="c1">順位</th><th class="c2">条件</th><th>出走数</th><th>勝ち</th><th>単勝A/E</th><th>95%の幅</th><th>複勝A/E</th><th>単勝回収率</th><th>複勝回収率</th><th>続いた</th><th class="grp">確認用A/E</th><th>確認用の下の端</th></tr>'+
-    fin.map(x=>{const F=x.final||{},C=x.conf;return `<tr><td class="c1">${x.rank}</td><td class="c2">${cond(x)}</td><td>${F.n??'—'}</td><td>${F.wins??'—'}</td><td>${f(F.ae)}</td><td>${f(F.lo)}〜${f(F.hi)}</td><td>${f(F.place_ae)}</td><td>${pct(F.roi)}</td><td>${pct(F.place_roi)}</td><td class="${F.continued?'ok':'ng'}">${F.continued==null?'数が足りない':(F.continued?'続いた':'続かない')}</td><td class="grp">${f(C.ae)}</td><td>${f(C.lo)}</td></tr>`}).join('');
-  $('rank').innerHTML='<tr><th class="c1">順位</th><th class="c2">条件</th><th>確認用 出走数</th><th>勝ち</th><th>単勝A/E</th><th>95%の幅</th><th>複勝A/E</th><th>単勝回収率</th><th>複勝回収率</th><th>q値</th><th>残った</th><th class="grp">発見用 出走数</th><th>発見用 A/E</th><th class="grp">最終 A/E</th><th>最終 95%の幅</th></tr>'+
-    d.ranking.map(x=>{const C=x.conf,D=x.disc,F=x.final;return `<tr><td class="c1">${x.rank}</td><td class="c2">${cond(x)}</td><td>${C.n}</td><td>${C.wins}</td><td>${f(C.ae)}</td><td>${f(C.lo)}〜${f(C.hi)}</td><td>${f(C.place_ae)}</td><td>${pct(C.roi)}</td><td>${pct(C.place_roi)}</td><td>${f(C.q,3)}</td><td class="${x.passed_conf?'ok':'mut'}">${x.passed_conf?'残った':'—'}</td><td class="grp">${D.n}</td><td>${f(D.ae)}</td><td class="grp">${F?f(F.ae):'<span class="mut">評価しない</span>'}</td><td>${F&&F.lo!=null?f(F.lo)+'〜'+f(F.hi):'—'}</td></tr>`}).join('');
+  $('fin').innerHTML='<tr><th class="c1">順位</th><th class="c2">条件</th><th>出走数</th><th>勝ち</th><th>単勝A/E</th><th>95%の幅</th><th>人気の基準 勝ちA/E</th><th>人気の基準 3着内A/E</th><th>着別度数</th><th>複勝A/E</th><th>単勝回収率</th><th>複勝回収率</th><th>続いた</th><th class="grp">確認用A/E</th><th>確認用の下の端</th></tr>'+
+    fin.map(x=>{const F=x.final||{},C=x.conf;return `<tr><td class="c1">${x.rank}</td><td class="c2">${cond(x)}</td><td>${F.n??'—'}</td><td>${F.wins??'—'}</td><td>${f(F.ae)}</td><td>${f(F.lo)}〜${f(F.hi)}</td><td>${f(F.pop_win_ae)}</td><td>${f(F.pop_top3_ae)}</td><td>${dist(F)}</td><td>${f(F.place_ae)}</td><td>${pct(F.roi)}</td><td>${pct(F.place_roi)}</td><td class="${F.continued?'ok':'ng'}">${F.continued==null?'数が足りない':(F.continued?'続いた':'続かない')}</td><td class="grp">${f(C.ae)}</td><td>${f(C.lo)}</td></tr>`}).join('');
+  $('rank').innerHTML='<tr><th class="c1">順位</th><th class="c2">条件</th><th>確認用 出走数</th><th>勝ち</th><th>単勝A/E</th><th>95%の幅</th><th>人気の基準 勝ちA/E</th><th>人気の基準 3着内A/E</th><th>着別度数</th><th>複勝A/E</th><th>単勝回収率</th><th>複勝回収率</th><th>q値</th><th>残った</th><th class="grp">発見用 出走数</th><th>発見用 A/E</th><th class="grp">最終 A/E</th><th>最終 95%の幅</th></tr>'+
+    d.ranking.map(x=>{const C=x.conf,D=x.disc,F=x.final;return `<tr><td class="c1">${x.rank}</td><td class="c2">${cond(x)}</td><td>${C.n}</td><td>${C.wins}</td><td>${f(C.ae)}</td><td>${f(C.lo)}〜${f(C.hi)}</td><td>${f(C.pop_win_ae)}</td><td>${f(C.pop_top3_ae)}</td><td>${dist(C)}</td><td>${f(C.place_ae)}</td><td>${pct(C.roi)}</td><td>${pct(C.place_roi)}</td><td>${f(C.q,3)}</td><td class="${x.passed_conf?'ok':'mut'}">${x.passed_conf?'残った':'—'}</td><td class="grp">${D.n}</td><td>${f(D.ae)}</td><td class="grp">${F?f(F.ae):'<span class="mut">評価しない</span>'}</td><td>${F&&F.lo!=null?f(F.lo)+'〜'+f(F.hi):'—'}</td></tr>`}).join('');
   const g=d.design;
   $('design').innerHTML=[`期間：発見用 ${g.periods.disc.join('〜')}年／確認用 ${g.periods.conf.join('〜')}年／最終確認用 ${g.periods.final_from}年〜（最後に1回だけ）`,
     `要素：発走前に分かるもの ${g.features.length}個（${g.features.join('・')}）。前走などはレースの日より前の履歴だけ`,
@@ -64,7 +72,14 @@ fetch('data/combo_screen_v1.json',{cache:'no-store'}).then(r=>r.json()).then(d=>
     `探した数：2つ ${d.beam_log['2'].tested}・3つ ${d.beam_log['3'].tested}・4つ ${d.beam_log['4'].tested} 通り`,
     `確認用の下限 ${g.min_n.conf}出走、最終確認用の下限 ${g.min_n.final}出走。偶然の見込み＝評価した数×2.5%（片側）`,
     `定義の全文：combo_screen_v1/README.md`].map(x=>`<li>${x}</li>`).join('');
-  $('limits').innerHTML=d.limits.map(x=>`<li>${x}</li>`).join('');
+  $('limits').innerHTML=d.limits.map(x=>`<li>${x}</li>`).join('')+`<li>「直前」の印：${(d.chokuzen_features||[]).join('・')}は発走直前にしか決まらないため、朝に固定する今の予想では使えません</li><li>人気の基準は、同じ期間・人気の順位・頭数帯の全馬の成績（ChatGPT の研究と同じ形）。オッズ由来の A/E と並べて見るためのもの</li>`;
+  if(d.elim){const e=d.elim,s2=e.summary;
+    $('elimSum').innerHTML=`<p>確認用で「残った」消し候補 <b>${s2.conf_passed}</b> 件（評価 ${s2.conf_evaluated} 件、偶然の見込み ${s2.chance_expected} 件、BH法 q&lt;0.10 は ${s2.bh_q10} 件）。最終確認用で上位20のうち <b>${s2.final_continued}</b> 件が続いた（偶然の見込み ${s2.final_chance_expected} 件）。</p>`+`<p style="background:#fff8e6;border:1px solid #e3c77f;border-radius:6px;padding:8px 10px"><b>読み方の注意：</b>ここで使う「人気の基準」は、同じ人気順・同じ頭数帯の馬の平均です。同じ10番人気でも単勝20倍の馬と150倍の馬を同じ扱いにするため、もともと弱い馬（前走大敗・キャリアが浅いなど）が集まる条件は「消し」として強く出やすくなります。上位の多くは、オッズで見た単勝A/E（表の列）では 0.3〜1.1 とばらつきます。<b>オッズより先に分かる消し材料とまでは言えません。</b>使うときはオッズで見た A/E とあわせて見てください。</p>`;
+    $('elim').innerHTML='<tr><th class="c1">順位</th><th class="c2">条件</th><th>確認用 出走数</th><th>着別度数</th><th>3着内A/E（人気の基準）</th><th>95%の幅</th><th>単勝A/E（オッズ）</th><th>単勝回収率</th><th>複勝回収率</th><th>残った</th><th class="grp">最終 出走数</th><th>最終 着別度数</th><th>最終 3着内A/E</th><th>最終 95%の幅</th><th>続いた</th></tr>'+
+      e.ranking.slice(0,50).map(x=>{const C=x.conf,F=x.final;return `<tr><td class="c1">${x.rank}</td><td class="c2">${cond(x)}</td><td>${C.n}</td><td>${dist(C)}</td><td>${f(C.ae)}</td><td>${f(C.lo)}〜${f(C.hi)}</td><td>${f(C.win_ae)}</td><td>${pct(C.roi)}</td><td>${pct(C.place_roi)}</td><td class="${x.passed_conf?'ok':'mut'}">${x.passed_conf?'残った':'—'}</td><td class="grp">${F?F.n:'<span class="mut">評価しない</span>'}</td><td>${F?dist(F):''}</td><td>${F?f(F.ae):''}</td><td>${F&&F.lo!=null?f(F.lo)+'〜'+f(F.hi):''}</td><td class="${F&&F.continued?'ok':'ng'}">${F?(F.continued==null?'数が足りない':(F.continued?'続いた':'続かない')):''}</td></tr>`}).join('');}
+  if(d.chatgpt_ref){const P={disc:'発見用',conf:'確認用',final:'2025〜26（参考）'};
+    $('gpt').innerHTML='<tr><th class="c2" style="left:0">条件</th><th>期間</th><th>出走数</th><th>着別度数</th><th>単勝A/E（オッズ）</th><th>人気の基準 勝ちA/E</th><th>人気の基準 3着内A/E</th><th>単勝回収率</th><th>複勝回収率</th></tr>'+
+      d.chatgpt_ref.map(r=>['disc','conf','final'].map(p=>{const v=r[p];return v?`<tr><td class="c2" style="left:0">${r.cond}<br><span class="tag">${r.mark}</span></td><td>${P[p]}</td><td>${v.n}</td><td>${dist(v)}</td><td>${f(v.win_ae)}</td><td>${f(v.pop_win_ae)}</td><td>${f(v.pop_top3_ae)}</td><td>${pct(v.roi)}</td><td>${pct(v.place_roi)}</td></tr>`:''}).join('')).join('');}
 }).catch(()=>{$('concl').textContent='データを読み込めませんでした。'});
 </script>
   <script src="../assets/visitor-counter.js?v=20261031-analytics-v1" defer></script>

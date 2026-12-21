@@ -23,6 +23,7 @@ th.c2,td.c2{position:sticky;left:42px;z-index:1;width:150px;min-width:150px;max-
 th.c1,th.c2{z-index:3;background:#f1f3f6}
 td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 .grp{border-left:2px solid #cfd5dc}
+.tag{display:inline-block;font-size:10px;background:#fff2d2;color:#7a5a12;border:1px solid #e3c77f;border-radius:8px;padding:0 5px;margin-top:2px}
 .ok{color:#0f7a35;font-weight:700}.ng{color:#9a5b20}.mut{color:#8a939e}
 .base td,.base th{text-align:right}.base td:first-child{text-align:left}
 @media(max-width:550px){.wrap{padding:8px 6px}th.c2,td.c2{width:128px;min-width:128px;max-width:128px}}
@@ -50,7 +51,8 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 const $=id=>document.getElementById(id);
 const f=(x,n=2)=>x==null?'—':Number(x).toFixed(n);
 const pct=(x,n=0)=>x==null?'—':(x*100).toFixed(n)+'%';
-const cond=x=>x.cond.map(c=>`<span class="k">${c.f}</span>${c.v}`).join('<br>');
+const cond=x=>x.cond.map(c=>`<span class="k">${c.f}</span>${c.v}`).join('<br>')+(x.chokuzen?'<br><span class="tag">直前</span>':'');
+const dist=v=>v&&v.dist?v.dist.join('-'):'—';
 let D,band='10-20',tg='win';
 function draw(){
   const m=D.modes[band+':'+tg], s=m.summary, W=tg==='win';
@@ -61,10 +63,10 @@ function draw(){
   const lab=W?['勝った穴馬での割合','負けた穴馬での割合','勝率の比']:['3着以内の穴馬での割合','来なかった穴馬での割合','3着以内率の比'];
   const sh=v=>v?[W?v.share_in_winners:v.share_in_placed,W?v.share_in_losers:v.share_in_unplaced,W?v.win_rate_ratio:v.place_rate_ratio]:[null,null,null];
   const fin=m.ranking.slice(0,D.design.top_final);
-  $('fin').innerHTML=`<tr><th class="c1">順位</th><th class="c2">条件</th><th>頭数</th><th>${W?'勝ち':'3着以内'}</th><th>${W?'単勝':'複勝'}A/E</th><th>95%の幅</th><th>${lab[0]}</th><th>${lab[1]}</th><th>${lab[2]}</th><th>${W?'複勝':'単勝'}A/E</th><th>単勝回収率</th><th>複勝回収率</th><th>続いた</th><th class="grp">確認用A/E</th></tr>`+
-    fin.map(x=>{const F=x.final||{},v=sh(x.final_vs_band);return `<tr><td class="c1">${x.rank}</td><td class="c2">${cond(x)}</td><td>${F.n??'—'}</td><td>${W?F.wins:F.placed}</td><td>${f(F.ae)}</td><td>${f(F.lo)}〜${f(F.hi)}</td><td>${pct(v[0],1)}</td><td>${pct(v[1],1)}</td><td>${f(v[2])}</td><td>${f(W?F.place_ae:F.win_ae)}</td><td>${pct(F.roi)}</td><td>${pct(F.place_roi)}</td><td class="${F.continued?'ok':'ng'}">${F.continued==null?'数が足りない':(F.continued?'続いた':'続かない')}</td><td class="grp">${f(x.conf.ae)}</td></tr>`}).join('');
-  $('rank').innerHTML=`<tr><th class="c1">順位</th><th class="c2">条件</th><th>確認用 頭数</th><th>${W?'勝ち':'3着以内'}</th><th>${W?'単勝':'複勝'}A/E</th><th>95%の幅</th><th>${lab[0]}</th><th>${lab[1]}</th><th>${lab[2]}</th><th>単勝回収率</th><th>複勝回収率</th><th>q値</th><th>残った</th><th class="grp">発見用 頭数</th><th>発見用 A/E</th><th class="grp">最終 A/E</th></tr>`+
-    m.ranking.map(x=>{const C=x.conf,v=sh(x.conf_vs_band);return `<tr><td class="c1">${x.rank}</td><td class="c2">${cond(x)}</td><td>${C.n}</td><td>${W?C.wins:C.placed}</td><td>${f(C.ae)}</td><td>${f(C.lo)}〜${f(C.hi)}</td><td>${pct(v[0],1)}</td><td>${pct(v[1],1)}</td><td>${f(v[2])}</td><td>${pct(C.roi)}</td><td>${pct(C.place_roi)}</td><td>${f(C.q,3)}</td><td class="${x.passed_conf?'ok':'mut'}">${x.passed_conf?'残った':'—'}</td><td class="grp">${x.disc.n}</td><td>${f(x.disc.ae)}</td><td class="grp">${x.final?f(x.final.ae):'<span class="mut">評価しない</span>'}</td></tr>`}).join('');
+  $('fin').innerHTML=`<tr><th class="c1">順位</th><th class="c2">条件</th><th>頭数</th><th>${W?'勝ち':'3着以内'}</th><th>${W?'単勝':'複勝'}A/E</th><th>95%の幅</th><th>${lab[0]}</th><th>${lab[1]}</th><th>${lab[2]}</th><th>人気の基準 ${W?'勝ち':'3着内'}A/E</th><th>着別度数</th><th>${W?'複勝':'単勝'}A/E</th><th>単勝回収率</th><th>複勝回収率</th><th>続いた</th><th class="grp">確認用A/E</th></tr>`+
+    fin.map(x=>{const F=x.final||{},v=sh(x.final_vs_band);return `<tr><td class="c1">${x.rank}</td><td class="c2">${cond(x)}</td><td>${F.n??'—'}</td><td>${W?F.wins:F.placed}</td><td>${f(F.ae)}</td><td>${f(F.lo)}〜${f(F.hi)}</td><td>${pct(v[0],1)}</td><td>${pct(v[1],1)}</td><td>${f(v[2])}</td><td>${f(W?F.pop_win_ae:F.pop_top3_ae)}</td><td>${dist(F)}</td><td>${f(W?F.place_ae:F.win_ae)}</td><td>${pct(F.roi)}</td><td>${pct(F.place_roi)}</td><td class="${F.continued?'ok':'ng'}">${F.continued==null?'数が足りない':(F.continued?'続いた':'続かない')}</td><td class="grp">${f(x.conf.ae)}</td></tr>`}).join('');
+  $('rank').innerHTML=`<tr><th class="c1">順位</th><th class="c2">条件</th><th>確認用 頭数</th><th>${W?'勝ち':'3着以内'}</th><th>${W?'単勝':'複勝'}A/E</th><th>95%の幅</th><th>${lab[0]}</th><th>${lab[1]}</th><th>${lab[2]}</th><th>人気の基準 ${W?'勝ち':'3着内'}A/E</th><th>着別度数</th><th>単勝回収率</th><th>複勝回収率</th><th>q値</th><th>残った</th><th class="grp">発見用 頭数</th><th>発見用 A/E</th><th class="grp">最終 A/E</th></tr>`+
+    m.ranking.map(x=>{const C=x.conf,v=sh(x.conf_vs_band);return `<tr><td class="c1">${x.rank}</td><td class="c2">${cond(x)}</td><td>${C.n}</td><td>${W?C.wins:C.placed}</td><td>${f(C.ae)}</td><td>${f(C.lo)}〜${f(C.hi)}</td><td>${pct(v[0],1)}</td><td>${pct(v[1],1)}</td><td>${f(v[2])}</td><td>${f(W?C.pop_win_ae:C.pop_top3_ae)}</td><td>${dist(C)}</td><td>${pct(C.roi)}</td><td>${pct(C.place_roi)}</td><td>${f(C.q,3)}</td><td class="${x.passed_conf?'ok':'mut'}">${x.passed_conf?'残った':'—'}</td><td class="grp">${x.disc.n}</td><td>${f(x.disc.ae)}</td><td class="grp">${x.final?f(x.final.ae):'<span class="mut">評価しない</span>'}</td></tr>`}).join('');
 }
 fetch('data/combo_screen_longshot_v1.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   D=d; const g=d.design;
@@ -82,7 +84,7 @@ fetch('data/combo_screen_longshot_v1.json',{cache:'no-store'}).then(r=>r.json())
     `期間：発見用 ${g.periods.disc.join('〜')}年／確認用 ${g.periods.conf.join('〜')}年／最終確認用 ${g.periods.final_from}年〜（最後に1回だけ）`,
     `数の下限：発見用 ${g.min_n.disc}頭・確認用 ${g.min_n.conf}頭・最終確認用 ${g.min_n.final}頭。組み合わせは2→3→4つ（各段階の上限 ${g.beam['2']}件）`,
     `並べ方：確認用の A/E の95%の幅の下の端の順。偶然の見込み＝評価した数×2.5%`,`定義の全文：${g.readme}`].map(x=>`<li>${x}</li>`).join('');
-  $('limits').innerHTML=d.limits.map(x=>`<li>${x}</li>`).join('');
+  $('limits').innerHTML=d.limits.map(x=>`<li>${x}</li>`).join('')+'<li>「直前」の印：馬体重・体重増減・人気は発走直前にしか決まらないため、朝に固定する今の予想では使えません</li><li>人気の基準＝同じ期間・人気の順位・頭数帯の全馬の成績（ChatGPT の研究と同じ形）。3着以内はこちらの基準なら Harville の偏りを受けません</li>';
   draw();
 }).catch(()=>{$('concl').textContent='データを読み込めませんでした。'});
 </script>

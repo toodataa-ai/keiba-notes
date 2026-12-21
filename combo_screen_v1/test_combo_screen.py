@@ -109,6 +109,28 @@ def test_longshot_shares_against_band():
 
 
 def test_place_target_uses_place_expectation():
-    s = {"one": 100, "win": 5, "exp": 4.0, "var": 3.8, "placed": 30, "p_place": 20.0, "pvar": 16.0, "ret": 80.0, "pay": 9000.0, "pay_ok": 100}
+    s = {"one": 100, "win": 5, "exp": 4.0, "var": 3.8, "placed": 30, "p_place": 20.0, "pvar": 16.0, "ret": 80.0, "pay": 9000.0, "pay_ok": 100,
+         "top3": 30, "b_top3": 40.0, "bvar": 24.0, "b_win": 10.0, "f1": 5, "f2": 12, "f3": 13}
     w, p = S.stats(s, "win"), S.stats(s, "place")
     assert abs(w["ae"] - 1.25) < 1e-9 and abs(p["ae"] - 1.5) < 1e-9 and p["win_ae"] == w["ae"] and abs(p["place_roi"] - 0.9) < 1e-9
+    e = S.stats(s, "elim")
+    assert abs(e["ae"] - 0.75) < 1e-9 and e["dist"] == [5, 12, 13, 70] and abs(e["pop_win_ae"] - 0.5) < 1e-9
+
+
+def test_elim_direction():
+    st = {"n": 500, "ae": 0.7, "z": -2.5}
+    assert S.passes(st, None, 300, -1) and S.passes(st, 0.8, 300, -1) and not S.passes(st, 0.7, 300, -1)
+    assert not S.passes({"n": 500, "ae": 1.3, "z": 2.5}, None, 300, -1)
+
+
+def test_popularity_baseline_is_per_period_rank_and_heads():
+    rows = []
+    for y, pop, heads, fin in [(2019, 1, 8, 1), (2019, 1, 8, 2), (2019, 1, 16, 1), (2023, 1, 8, 4)]:
+        rows.append({"date": f"{y}-01-01", "year": y, "month": 1, "code": f"c{y}{heads}{fin}", "venue": "東京", "surface": "芝", "dist": 1600,
+                     "inout": "", "going": "良", "klass": "1勝", "nichi": 1, "heads": heads, "frame": 1, "no": 1, "sex": "牡", "age": 3,
+                     "weight": 480, "wdiff": 0, "pop": pop, "odds": 2.0, "p": 0.4, "finish": float(fin), "jockey": "j", "trainer": "t",
+                     "horse": "h", "jockey_name": "J", "trainer_name": "T", "fair": 0.1, "starts": 3, "sire_line": "x", "age_m": 30,
+                     "prev_finish": "1着", "prev_vs_pop": "人気どおり", "prev_style": "先行", "interval": "4〜8週", "surf_change": "同じ芝ダ",
+                     "dist_change": "同距離", "jockey_change": "同じ騎手", "p_place": 0.7, "place_pay": 110.0, "place_k": 3})
+    d = S.prepare(pd.DataFrame(rows)).sort_values(["year", "heads", "finish"]).reset_index(drop=True)
+    assert list(d["b_win"]) == [0.5, 0.5, 1.0, 0.0]          # 2019年・8頭の1番人気は2頭で1勝、16頭は別の帯、2023年は別の期間

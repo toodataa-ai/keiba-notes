@@ -42,16 +42,25 @@ def prepare(df: pd.DataFrame) -> pd.DataFrame:
     d["pay_ok"] = d["place_pay"].notna().astype(float)
     d["pay"] = d["place_pay"].fillna(0.0)
     d["period"] = d["year"].map(period)
+    # 人気の基準（2026-12-22）：同じ期間×確定人気の順位×頭数帯（9頭以下・10〜12・13〜15・16〜18）の全馬の勝率・3着以内率
+    d["hb4"] = pd.cut(d["heads"], [0, 9, 12, 15, 99], labels=["〜9頭", "10〜12頭", "13〜15頭", "16〜18頭"]).astype(str)
+    d["f1"] = (d["finish"] == 1).astype(float); d["f2"] = (d["finish"] == 2).astype(float); d["f3"] = (d["finish"] == 3).astype(float)
+    grp = d.groupby(["period", "pop", "hb4"])
+    d["b_win"] = grp["f1"].transform("mean")
+    d["b_top3"] = grp["top3"].transform("mean")
+    d["bvar"] = d["b_top3"] * (1 - d["b_top3"])
     return d
 
 
-SUMS = ["one", "win", "exp", "var", "placed", "p_place", "pvar", "ret", "pay", "pay_ok"]
+SUMS = ["one", "win", "exp", "var", "placed", "p_place", "pvar", "ret", "pay", "pay_ok", "top3", "b_win", "b_top3", "bvar", "f1", "f2", "f3"]
+CHOKUZEN = {"weight_band", "wdiff_band", "pop_band"}     # 発走直前にしか決まらない要素（朝に固定する予想では使えない）
 
 
 def stats(s, target: str = "win") -> dict:
     """合計（Series か dict）→ 指標。target="win"（単勝 A/E）か "place"（複勝圏 A/E）で ae・z・幅を決める"""
     n = s["one"]
-    w, e, v = (s["win"], s["exp"], s["var"]) if target == "win" else (s["placed"], s["p_place"], s["pvar"])
+    w, e, v = {"win": (s["win"], s["exp"], s["var"]), "place": (s["placed"], s["p_place"], s["pvar"]),
+               "elim": (s["top3"], s["b_top3"], s["bvar"])}[target]
     ae = w / e if e > 0 else None
     z = (w - e) / math.sqrt(v) if v > 0 else None
     se = math.sqrt(v * ae) / e if (ae and e > 0) else None
@@ -59,7 +68,9 @@ def stats(s, target: str = "win") -> dict:
     wae = s["win"] / s["exp"] if s["exp"] > 0 else None
     return {"n": int(n), "wins": int(s["win"]), "placed": int(s["placed"]), "exp": round(float(e), 2), "ae": ae, "z": z,
             "lo": (ae - 1.96 * se) if se is not None else None, "hi": (ae + 1.96 * se) if se is not None else None,
-            "win_ae": wae, "place_ae": pae, "roi": s["ret"] / n if n else None, "place_roi": (s["pay"] / 100) / s["pay_ok"] if s["pay_ok"] else None}
+            "win_ae": wae, "place_ae": pae, "roi": s["ret"] / n if n else None, "place_roi": (s["pay"] / 100) / s["pay_ok"] if s["pay_ok"] else None,
+            "pop_win_ae": s["win"] / s["b_win"] if s["b_win"] > 0 else None, "pop_top3_ae": s["top3"] / s["b_top3"] if s["b_top3"] > 0 else None,
+            "dist": [int(s["f1"]), int(s["f2"]), int(s["f3"]), int(n - s["f1"] - s["f2"] - s["f3"])]}
 
 
 class Codes:
@@ -95,12 +106,16 @@ def key(cond) -> tuple:
     return tuple(sorted(cond, key=lambda x: FEATS.index(x[0])))
 
 
-def passes(st, parent_ae=None, min_n=MIN_N_DISC) -> bool:
-    return (st["n"] >= min_n and st["ae"] is not None and st["ae"] > 1.0 and st["z"] is not None and st["z"] >= Z_FIND
-            and (parent_ae is None or st["ae"] > parent_ae))
+def passes(st, parent_ae=None, min_n=MIN_N_DISC, sign: int = 1) -> bool:
+    """sign=1：オッズより来る向き。sign=-1：来ない向き（消し候補）"""
+    if st["n"] < min_n or st["ae"] is None or st["z"] is None:
+        return False
+    if sign > 0:
+        return st["ae"] > 1.0 and st["z"] >= Z_FIND and (parent_ae is None or st["ae"] > parent_ae)
+    return st["ae"] < 1.0 and st["z"] <= -Z_FIND and (parent_ae is None or st["ae"] < parent_ae)
 
 
-def beam(D: Codes, min_n: int = MIN_N_DISC, target: str = "win") -> dict:
+def beam(D: Codes, min_n: int = MIN_N_DISC, target: str = "win", sign: int = 1) -> dict:
     found, log = {}, {}
     level = []
     allm = np.ones(len(D.race), bool)
@@ -113,9 +128,9 @@ def beam(D: Codes, min_n: int = MIN_N_DISC, target: str = "win") -> dict:
             for v2, s in D.split(m1, f2).items():
                 tested += 1
                 st = stats(s, target)
-                if passes(st, None, min_n):
+                if passes(st, None, min_n, sign):
                     level.append((key([(f1, v1), (f2, v2)]), st))
-    level.sort(key=lambda x: -x[1]["z"])
+    level.sort(key=lambda x: -sign * x[1]["z"])
     log[2] = {"tested": tested, "passed": len(level), "kept": min(len(level), BEAM[2])}
     level = level[:BEAM[2]]
     found.update({k: st for k, st in level})
@@ -133,9 +148,9 @@ def beam(D: Codes, min_n: int = MIN_N_DISC, target: str = "win") -> dict:
                     k = key(list(cond) + [(f, v)])
                     if k in nxt:
                         continue
-                    if passes(st, pst["ae"], min_n):
+                    if passes(st, pst["ae"], min_n, sign):
                         nxt[k] = st
-        lv = sorted(nxt.items(), key=lambda x: -x[1]["z"])
+        lv = sorted(nxt.items(), key=lambda x: -sign * x[1]["z"])
         log[depth] = {"tested": tested, "passed": len(lv), "kept": min(len(lv), BEAM[depth])}
         level = lv[:BEAM[depth]]
         found.update({k: st for k, st in level})
@@ -146,13 +161,18 @@ def p_one_sided(z):
     return 0.5 * math.erfc(z / math.sqrt(2)) if z is not None else 1.0
 
 
-def boot_ci(C: Codes, m: np.ndarray, rng) -> tuple:
+def boot_ci(C: Codes, m: np.ndarray, rng, elim: bool = False) -> tuple:
     races, inv = np.unique(C.race[m], return_inverse=True)
     w = np.bincount(inv, weights=C.sums["win"][m]); e = np.bincount(inv, weights=C.sums["exp"][m])
     pl = np.bincount(inv, weights=C.sums["placed"][m]); pe = np.bincount(inv, weights=C.sums["p_place"][m])
+    t3 = np.bincount(inv, weights=C.sums["top3"][m]); bt = np.bincount(inv, weights=C.sums["b_top3"][m])
     idx = rng.integers(0, len(races), size=(BOOT, len(races)))
     ae = w[idx].sum(1) / e[idx].sum(1); pae = pl[idx].sum(1) / pe[idx].sum(1)
-    return (float(np.percentile(ae, 2.5)), float(np.percentile(ae, 97.5)), float(np.percentile(pae, 2.5)), float(np.percentile(pae, 97.5)))
+    out = (float(np.percentile(ae, 2.5)), float(np.percentile(ae, 97.5)), float(np.percentile(pae, 2.5)), float(np.percentile(pae, 97.5)))
+    if elim:
+        eae = t3[idx].sum(1) / bt[idx].sum(1)
+        out += (float(np.percentile(eae, 2.5)), float(np.percentile(eae, 97.5)))
+    return out
 
 
 def r(x, nd=3):
@@ -166,29 +186,36 @@ def pub(st: dict | None) -> dict | None:
 
 
 def run(d: pd.DataFrame, min_n: tuple = (MIN_N_DISC, MIN_N_CONF, MIN_N_FINAL), target: str = "win") -> dict:
+    sign = -1 if target == "elim" else 1
     t0 = time.time()
     MIN_N_CONF_, MIN_N_FINAL_ = min_n[1], min_n[2]
     parts = {p: d[d["period"] == p] for p in ("disc", "conf", "final")}
     D, C, F = (Codes(parts[p]) for p in ("disc", "conf", "final"))
-    b = beam(D, min_n[0], target)
+    b = beam(D, min_n[0], target, sign)
     rows = []
     for cond, dst in b["found"].items():
         cst = stats(C.total(C.mask(cond)), target)
         rows.append({"cond": cond, "k": len(cond), "disc": dst, "conf": cst})
     ev = [x for x in rows if x["conf"]["n"] >= MIN_N_CONF_]
-    qs = bh([p_one_sided(x["conf"]["z"]) for x in ev])
+    qs = bh([p_one_sided(sign * x["conf"]["z"] if x["conf"]["z"] is not None else None) for x in ev])
     for x, q in zip(ev, qs):
         x["conf"]["q"] = q
-    passed = [x for x in ev if x["conf"]["lo"] is not None and x["conf"]["lo"] > 1.0]
-    ev.sort(key=lambda x: -(x["conf"]["lo"] if x["conf"]["lo"] is not None else -9))
+    ok = (lambda c: c["lo"] is not None and c["lo"] > 1.0) if sign > 0 else (lambda c: c["hi"] is not None and c["hi"] < 1.0)
+    passed = [x for x in ev if ok(x["conf"])]
+    if sign > 0:
+        ev.sort(key=lambda x: -(x["conf"]["lo"] if x["conf"]["lo"] is not None else -9))
+    else:
+        ev.sort(key=lambda x: (x["conf"]["hi"] if x["conf"]["hi"] is not None else 9))
     rng = np.random.default_rng(SEED)
     for x in ev[:TOP_FINAL]:
         m = F.mask(x["cond"])
         fst = stats(F.total(m), target)
         if fst["n"] >= MIN_N_FINAL_:
-            wlo, whi, plo, phi = boot_ci(F, m, rng)
-            lo, hi = (wlo, whi) if target == "win" else (plo, phi)
-            fst.update({"lo": lo, "hi": hi, "win_lo": wlo, "win_hi": whi, "place_lo": plo, "place_hi": phi, "continued": lo > 1.0})
+            ci = boot_ci(F, m, rng, elim=target == "elim")
+            wlo, whi, plo, phi = ci[:4]
+            lo, hi = {"win": (wlo, whi), "place": (plo, phi), "elim": ci[4:6] if target == "elim" else (None, None)}[target]
+            fst.update({"lo": lo, "hi": hi, "win_lo": wlo, "win_hi": whi, "place_lo": plo, "place_hi": phi,
+                        "continued": (lo > 1.0) if sign > 0 else (hi < 1.0)})
         else:
             fst.update({"lo": None, "hi": None, "continued": None, "note": "数が足りない"})
         x["final"] = fst
@@ -198,7 +225,7 @@ def run(d: pd.DataFrame, min_n: tuple = (MIN_N_DISC, MIN_N_CONF, MIN_N_FINAL), t
     def out_row(i, x):
         return {"rank": i + 1, "k": x["k"], "cond": [{"f": NAMES[f], "v": v} for f, v in x["cond"]],
                 "disc": pub(x["disc"]), "conf": pub(x["conf"]), "final": pub(x.get("final")),
-                "passed_conf": bool(x["conf"]["lo"] is not None and x["conf"]["lo"] > 1.0)}
+                "passed_conf": bool(ok(x["conf"])), "chokuzen": any(f in CHOKUZEN for f, _ in x["cond"])}
     fin = [x for x in ev[:TOP_FINAL]]
     jst = timezone(timedelta(hours=9))
     return {
@@ -225,17 +252,45 @@ def run(d: pd.DataFrame, min_n: tuple = (MIN_N_DISC, MIN_N_CONF, MIN_N_FINAL), t
     }
 
 
+CHATGPT_REF = [   # ChatGPT の研究資料の候補（2025〜26年を見て選ばれている＝こちらの最終確認用で「確認済み」にしない。参考の列）
+    ("521kg以上 ×（ダンチヒ系 または 100m超の短縮）× 単勝50〜100倍", "直前",
+     lambda d: (d["weight"] >= 521) & ((d["sire_line"] == "ダンチヒ系") | (d["dist_change"] == "短縮")) & (d["odds"] >= 50) & (d["odds"] < 100)),
+    ("2歳 × 前走から10日以内 × 10番人気以降", "直前",
+     lambda d: (d["age"] == 2) & (d["interval"] == "連闘〜1週") & (d["pop"] >= 10)),
+    ("前走から181日以上 × 1〜3番人気", "直前",
+     lambda d: (d["interval"] == "半年以上") & (d["pop"] <= 3)),
+]
+
+
+def chatgpt_ref(d: pd.DataFrame) -> list[dict]:
+    out = []
+    for name, mark, fn in CHATGPT_REF:
+        m = fn(d).fillna(False).to_numpy(bool)
+        row = {"cond": name, "mark": mark, "note": "ChatGPT が全期間（2025〜26年を含む）を見て選んだ候補。参考の列で、こちらの最終確認には数えない"}
+        for pname in ("disc", "conf", "final"):
+            x = d[m & (d["period"] == pname).to_numpy()]
+            row[pname] = pub(stats({k: float(x[k].sum()) for k in SUMS}, "win")) if len(x) else None
+        out.append(row)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--table", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     t = time.time()
-    res = run(prepare(pd.read_pickle(a.table)))
+    d = prepare(pd.read_pickle(a.table))
+    res = run(d)
+    el = run(d, target="elim")
+    res["elim"] = {"design": el["design"], "beam_log": el["beam_log"], "summary": el["summary"], "ranking": el["ranking"],
+                   "note": "消し候補：3着以内が人気の基準（同じ期間×人気の順位×頭数帯）より明らかに少ない条件。確認用の3着以内 A/E の95%の幅の上の端の小さい順"}
+    res["chatgpt_ref"] = chatgpt_ref(d)
+    res["chokuzen_features"] = [NAMES[f] for f in sorted(CHOKUZEN)]
     res["seconds_total"] = round(time.time() - t, 1)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(json.dumps({"beam": res["beam_log"], "summary": res["summary"], "seconds": res["seconds_total"]}, ensure_ascii=False, indent=1))
+    print(json.dumps({"beam": res["beam_log"], "summary": res["summary"], "elim": res["elim"]["summary"], "seconds": res["seconds_total"]}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
