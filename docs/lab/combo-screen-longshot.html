@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>穴馬モード：条件の組み合わせの検証（LAB）</title>
+<style>
+body{font-family:Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;font-size:13px;color:#24272e;background:#f6f7f8;margin:0}
+.bar{background:#e9f0ff;border-bottom:1px solid #9db8f5;padding:8px 12px;font-size:12px;font-weight:700}
+.bar a{color:#285784;margin-left:10px;font-weight:400}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 12px 40px}
+h1{font-size:20px;margin:8px 0}h2{font-size:16px;margin:0 0 8px}p,li{line-height:1.7}
+.card{background:#fff;border:1px solid #dadfe5;border-radius:9px;padding:13px;margin:14px 0}
+.sub{color:#5c6876;font-size:12px}
+.tabs{display:flex;gap:6px;margin:4px 0 6px;flex-wrap:wrap}.tabs b,.tabs a,.sel button{padding:6px 12px;border-radius:16px;font-size:12px;border:1px solid #9db8f5;font-family:inherit}
+.tabs b{background:#285784;color:#fff}.tabs a{color:#285784;background:#fff;text-decoration:none}
+.sel{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.sel button{background:#fff;color:#285784;cursor:pointer}.sel button.on{background:#285784;color:#fff}
+.stkw{max-height:78vh;overflow:auto;border:1px solid #dadfe5;border-radius:6px;background:#fff}
+table{border-collapse:separate;border-spacing:0;font-size:12px;white-space:nowrap}
+th,td{padding:6px 7px;border-bottom:1px solid #e6e9ee;text-align:right;background:#fff}
+th{position:sticky;top:0;z-index:2;background:#f1f3f6;font-size:11px;white-space:normal;vertical-align:bottom;min-width:52px}
+th.c1,td.c1{position:sticky;left:0;z-index:1;width:28px;min-width:28px;max-width:28px;text-align:center}
+th.c2,td.c2{position:sticky;left:42px;z-index:1;width:150px;min-width:150px;max-width:150px;text-align:left;white-space:normal;
+  box-shadow:3px 0 4px -2px rgba(0,0,0,.18);border-right:1px solid #cfd5dc;font-size:11.5px;line-height:1.45}
+th.c1,th.c2{z-index:3;background:#f1f3f6}
+td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
+.grp{border-left:2px solid #cfd5dc}
+.ok{color:#0f7a35;font-weight:700}.ng{color:#9a5b20}.mut{color:#8a939e}
+.base td,.base th{text-align:right}.base td:first-child{text-align:left}
+@media(max-width:550px){.wrap{padding:8px 6px}th.c2,td.c2{width:128px;min-width:128px;max-width:128px}}
+</style></head><body>
+<div class="bar">LAB（研究のみ・予想には使っていません）<a href="index.html">LAB の一覧</a><a href="../index.html">本番サイトへ</a></div>
+<div class="wrap">
+<div class="tabs"><a href="combo-screen.html">全馬</a><b>穴馬モード（単勝10倍以上）</b></div>
+<h1>穴馬モード：単勝10倍以上で、勝つ・3着以内に来る馬に共通する条件</h1>
+<p class="sub" id="gen"></p>
+<div class="card"><h2>オッズの帯ごとの全体（基準）</h2>
+<p class="sub">穴馬全体（勝ち負けとも）が、オッズの見込みよりどれだけ勝ったか。A/E が1より上ならオッズより多く勝っています。複勝A/E が全部1より上なのは、3着以内の見込みの推定（Harville の式）が穴馬を少なく見積もるためです。</p>
+<div class="stkw"><table class="base" id="base"></table></div></div>
+<div class="card"><h2>帯と目的を選ぶ</h2>
+<div class="sel" id="bands"></div><div class="sel" id="targets"></div>
+<div id="concl"></div></div>
+<div class="card"><h2>最終確認用（2025年〜）で1回だけ評価した上位20</h2>
+<p class="sub">「勝った（3着以内に来た）穴馬のうちこの条件の割合」と「負けた（来なかった）穴馬のうちこの条件の割合」を並べています。前のほうが大きいほど、この条件の馬は来やすい。</p>
+<div class="stkw"><table id="fin"></table></div></div>
+<div class="card"><h2>ランキング（確認用の A/E の95%の幅の下の端の順・上位100）</h2>
+<div class="stkw"><table id="rank"></table></div></div>
+<div class="card"><h2>やり方（計算の前に固定）</h2><ul id="design"></ul></div>
+<div class="card"><h2>限界</h2><ul id="limits"></ul></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const f=(x,n=2)=>x==null?'—':Number(x).toFixed(n);
+const pct=(x,n=0)=>x==null?'—':(x*100).toFixed(n)+'%';
+const cond=x=>x.cond.map(c=>`<span class="k">${c.f}</span>${c.v}`).join('<br>');
+let D,band='10-20',tg='win';
+function draw(){
+  const m=D.modes[band+':'+tg], s=m.summary, W=tg==='win';
+  document.querySelectorAll('#bands button').forEach(b=>b.classList.toggle('on',b.dataset.k===band));
+  document.querySelectorAll('#targets button').forEach(b=>b.classList.toggle('on',b.dataset.k===tg));
+  const bb=m.band_base.conf;
+  $('concl').innerHTML=`<p><b>${m.band_name}・${m.target_name}</b>：確認用で残った条件 <b>${s.conf_passed}</b> 件（評価 ${s.conf_evaluated} 件、偶然でも残る見込み <b>${s.chance_expected}</b> 件、BH法 q&lt;0.10 は ${s.bh_q10} 件）。最終確認用で上位${D.design.top_final}を評価し、<b>${s.final_continued}</b> 件が続いた（偶然の見込み ${s.final_chance_expected} 件）。<br>この帯の確認用の全体：${bb.n}頭、${W?'勝率 '+pct(bb.win_rate,1)+'・単勝A/E '+f(bb.win_ae):'3着以内率 '+pct(bb.place_rate,1)+'・複勝A/E '+f(bb.place_ae)}。</p>`+(W?'':'<p class="ng"><b>注意：</b>3着以内の見込み（オッズから Harville の式で推定）は、穴馬の3着以内を<b>どの帯・どの期間でも1〜3割少なく見積もります</b>（上の基準の表の複勝A/E）。そのため、ほとんどの条件が「残った」になり、条件そのものの効き目の証拠にはなりません。見るなら「3着以内率の比」（同じ帯の穴馬全体との比べ）を見てください。</p>');
+  const lab=W?['勝った穴馬での割合','負けた穴馬での割合','勝率の比']:['3着以内の穴馬での割合','来なかった穴馬での割合','3着以内率の比'];
+  const sh=v=>v?[W?v.share_in_winners:v.share_in_placed,W?v.share_in_losers:v.share_in_unplaced,W?v.win_rate_ratio:v.place_rate_ratio]:[null,null,null];
+  const fin=m.ranking.slice(0,D.design.top_final);
+  $('fin').innerHTML=`<tr><th class="c1">順位</th><th class="c2">条件</th><th>頭数</th><th>${W?'勝ち':'3着以内'}</th><th>${W?'単勝':'複勝'}A/E</th><th>95%の幅</th><th>${lab[0]}</th><th>${lab[1]}</th><th>${lab[2]}</th><th>${W?'複勝':'単勝'}A/E</th><th>単勝回収率</th><th>複勝回収率</th><th>続いた</th><th class="grp">確認用A/E</th></tr>`+
+    fin.map(x=>{const F=x.final||{},v=sh(x.final_vs_band);return `<tr><td class="c1">${x.rank}</td><td class="c2">${cond(x)}</td><td>${F.n??'—'}</td><td>${W?F.wins:F.placed}</td><td>${f(F.ae)}</td><td>${f(F.lo)}〜${f(F.hi)}</td><td>${pct(v[0],1)}</td><td>${pct(v[1],1)}</td><td>${f(v[2])}</td><td>${f(W?F.place_ae:F.win_ae)}</td><td>${pct(F.roi)}</td><td>${pct(F.place_roi)}</td><td class="${F.continued?'ok':'ng'}">${F.continued==null?'数が足りない':(F.continued?'続いた':'続かない')}</td><td class="grp">${f(x.conf.ae)}</td></tr>`}).join('');
+  $('rank').innerHTML=`<tr><th class="c1">順位</th><th class="c2">条件</th><th>確認用 頭数</th><th>${W?'勝ち':'3着以内'}</th><th>${W?'単勝':'複勝'}A/E</th><th>95%の幅</th><th>${lab[0]}</th><th>${lab[1]}</th><th>${lab[2]}</th><th>単勝回収率</th><th>複勝回収率</th><th>q値</th><th>残った</th><th class="grp">発見用 頭数</th><th>発見用 A/E</th><th class="grp">最終 A/E</th></tr>`+
+    m.ranking.map(x=>{const C=x.conf,v=sh(x.conf_vs_band);return `<tr><td class="c1">${x.rank}</td><td class="c2">${cond(x)}</td><td>${C.n}</td><td>${W?C.wins:C.placed}</td><td>${f(C.ae)}</td><td>${f(C.lo)}〜${f(C.hi)}</td><td>${pct(v[0],1)}</td><td>${pct(v[1],1)}</td><td>${f(v[2])}</td><td>${pct(C.roi)}</td><td>${pct(C.place_roi)}</td><td>${f(C.q,3)}</td><td class="${x.passed_conf?'ok':'mut'}">${x.passed_conf?'残った':'—'}</td><td class="grp">${x.disc.n}</td><td>${f(x.disc.ae)}</td><td class="grp">${x.final?f(x.final.ae):'<span class="mut">評価しない</span>'}</td></tr>`}).join('');
+}
+fetch('data/combo_screen_longshot_v1.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  D=d; const g=d.design;
+  $('gen').textContent=`作成 ${d.generated}／計算 ${d.seconds_total||d.seconds}秒`;
+  const P={disc:'発見用',conf:'確認用',final:'最終確認用'};
+  let h='<tr><th class="c2" style="left:0">帯</th><th>期間</th><th>頭数</th><th>勝率</th><th>単勝A/E</th><th>3着以内率</th><th>複勝A/E</th><th>単勝回収率</th><th>複勝回収率</th></tr>';
+  for(const k of Object.keys(g.bands)){const bb=d.modes[k+':win'].band_base;for(const p of ['disc','conf','final']){const x=bb[p];h+=`<tr><td class="c2" style="left:0">${g.bands[k]}</td><td>${P[p]}</td><td>${x.n}</td><td>${pct(x.win_rate,1)}</td><td>${f(x.win_ae)}</td><td>${pct(x.place_rate,1)}</td><td>${f(x.place_ae)}</td><td>${pct(x.roi)}</td><td>${pct(x.place_roi)}</td></tr>`}}
+  $('base').innerHTML=h;
+  $('bands').innerHTML=Object.entries(g.bands).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
+  $('targets').innerHTML=Object.entries(g.targets).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
+  $('bands').onclick=e=>{if(e.target.dataset.k){band=e.target.dataset.k;draw()}};
+  $('targets').onclick=e=>{if(e.target.dataset.k){tg=e.target.dataset.k;draw()}};
+  $('design').innerHTML=[`対象：確定単勝10倍以上の馬すべて（勝ち負けとも）。帯：${Object.values(g.bands).join('・')}`,
+    `目的：勝ち（単勝A/E）と3着以内（複勝A/E）。3着以内の見込みは${g.place_expectation}`,
+    `期間：発見用 ${g.periods.disc.join('〜')}年／確認用 ${g.periods.conf.join('〜')}年／最終確認用 ${g.periods.final_from}年〜（最後に1回だけ）`,
+    `数の下限：発見用 ${g.min_n.disc}頭・確認用 ${g.min_n.conf}頭・最終確認用 ${g.min_n.final}頭。組み合わせは2→3→4つ（各段階の上限 ${g.beam['2']}件）`,
+    `並べ方：確認用の A/E の95%の幅の下の端の順。偶然の見込み＝評価した数×2.5%`,`定義の全文：${g.readme}`].map(x=>`<li>${x}</li>`).join('');
+  $('limits').innerHTML=d.limits.map(x=>`<li>${x}</li>`).join('');
+  draw();
+}).catch(()=>{$('concl').textContent='データを読み込めませんでした。'});
+</script>
+  <script src="../assets/visitor-counter.js?v=20261031-analytics-v1" defer></script>
+</body></html>

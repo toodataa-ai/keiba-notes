@@ -48,16 +48,18 @@ def prepare(df: pd.DataFrame) -> pd.DataFrame:
 SUMS = ["one", "win", "exp", "var", "placed", "p_place", "pvar", "ret", "pay", "pay_ok"]
 
 
-def stats(s) -> dict:
-    """合計（Series か dict）→ 指標"""
-    n, w, e, v = s["one"], s["win"], s["exp"], s["var"]
+def stats(s, target: str = "win") -> dict:
+    """合計（Series か dict）→ 指標。target="win"（単勝 A/E）か "place"（複勝圏 A/E）で ae・z・幅を決める"""
+    n = s["one"]
+    w, e, v = (s["win"], s["exp"], s["var"]) if target == "win" else (s["placed"], s["p_place"], s["pvar"])
     ae = w / e if e > 0 else None
     z = (w - e) / math.sqrt(v) if v > 0 else None
     se = math.sqrt(v * ae) / e if (ae and e > 0) else None
     pae = s["placed"] / s["p_place"] if s["p_place"] > 0 else None
-    return {"n": int(n), "wins": int(w), "exp": round(float(e), 2), "ae": ae, "z": z,
+    wae = s["win"] / s["exp"] if s["exp"] > 0 else None
+    return {"n": int(n), "wins": int(s["win"]), "placed": int(s["placed"]), "exp": round(float(e), 2), "ae": ae, "z": z,
             "lo": (ae - 1.96 * se) if se is not None else None, "hi": (ae + 1.96 * se) if se is not None else None,
-            "place_ae": pae, "roi": s["ret"] / n if n else None, "place_roi": (s["pay"] / 100) / s["pay_ok"] if s["pay_ok"] else None}
+            "win_ae": wae, "place_ae": pae, "roi": s["ret"] / n if n else None, "place_roi": (s["pay"] / 100) / s["pay_ok"] if s["pay_ok"] else None}
 
 
 class Codes:
@@ -93,25 +95,25 @@ def key(cond) -> tuple:
     return tuple(sorted(cond, key=lambda x: FEATS.index(x[0])))
 
 
-def passes(st, parent_ae=None) -> bool:
-    return (st["n"] >= MIN_N_DISC and st["ae"] is not None and st["ae"] > 1.0 and st["z"] is not None and st["z"] >= Z_FIND
+def passes(st, parent_ae=None, min_n=MIN_N_DISC) -> bool:
+    return (st["n"] >= min_n and st["ae"] is not None and st["ae"] > 1.0 and st["z"] is not None and st["z"] >= Z_FIND
             and (parent_ae is None or st["ae"] > parent_ae))
 
 
-def beam(D: Codes) -> dict:
+def beam(D: Codes, min_n: int = MIN_N_DISC, target: str = "win") -> dict:
     found, log = {}, {}
     level = []
     allm = np.ones(len(D.race), bool)
     tested = 0
     for f1, f2 in itertools.combinations(FEATS, 2):
         for v1, s1 in D.split(allm, f1).items():
-            if s1["one"] < MIN_N_DISC:
+            if s1["one"] < min_n:
                 continue
             m1 = D.code[f1] == D.vals[f1].index(v1)
             for v2, s in D.split(m1, f2).items():
                 tested += 1
-                st = stats(s)
-                if passes(st):
+                st = stats(s, target)
+                if passes(st, None, min_n):
                     level.append((key([(f1, v1), (f2, v2)]), st))
     level.sort(key=lambda x: -x[1]["z"])
     log[2] = {"tested": tested, "passed": len(level), "kept": min(len(level), BEAM[2])}
@@ -127,11 +129,11 @@ def beam(D: Codes) -> dict:
                     continue
                 for v, s in D.split(m, f).items():
                     tested += 1
-                    st = stats(s)
+                    st = stats(s, target)
                     k = key(list(cond) + [(f, v)])
                     if k in nxt:
                         continue
-                    if passes(st, pst["ae"]):
+                    if passes(st, pst["ae"], min_n):
                         nxt[k] = st
         lv = sorted(nxt.items(), key=lambda x: -x[1]["z"])
         log[depth] = {"tested": tested, "passed": len(lv), "kept": min(len(lv), BEAM[depth])}
@@ -163,16 +165,17 @@ def pub(st: dict | None) -> dict | None:
     return {k: (r(v, 3) if isinstance(v, float) else v) for k, v in st.items()}
 
 
-def run(d: pd.DataFrame) -> dict:
+def run(d: pd.DataFrame, min_n: tuple = (MIN_N_DISC, MIN_N_CONF, MIN_N_FINAL), target: str = "win") -> dict:
     t0 = time.time()
+    MIN_N_CONF_, MIN_N_FINAL_ = min_n[1], min_n[2]
     parts = {p: d[d["period"] == p] for p in ("disc", "conf", "final")}
     D, C, F = (Codes(parts[p]) for p in ("disc", "conf", "final"))
-    b = beam(D)
+    b = beam(D, min_n[0], target)
     rows = []
     for cond, dst in b["found"].items():
-        cst = stats(C.total(C.mask(cond)))
+        cst = stats(C.total(C.mask(cond)), target)
         rows.append({"cond": cond, "k": len(cond), "disc": dst, "conf": cst})
-    ev = [x for x in rows if x["conf"]["n"] >= MIN_N_CONF]
+    ev = [x for x in rows if x["conf"]["n"] >= MIN_N_CONF_]
     qs = bh([p_one_sided(x["conf"]["z"]) for x in ev])
     for x, q in zip(ev, qs):
         x["conf"]["q"] = q
@@ -181,10 +184,11 @@ def run(d: pd.DataFrame) -> dict:
     rng = np.random.default_rng(SEED)
     for x in ev[:TOP_FINAL]:
         m = F.mask(x["cond"])
-        fst = stats(F.total(m))
-        if fst["n"] >= MIN_N_FINAL:
-            lo, hi, plo, phi = boot_ci(F, m, rng)
-            fst.update({"lo": lo, "hi": hi, "place_lo": plo, "place_hi": phi, "continued": lo > 1.0})
+        fst = stats(F.total(m), target)
+        if fst["n"] >= MIN_N_FINAL_:
+            wlo, whi, plo, phi = boot_ci(F, m, rng)
+            lo, hi = (wlo, whi) if target == "win" else (plo, phi)
+            fst.update({"lo": lo, "hi": hi, "win_lo": wlo, "win_hi": whi, "place_lo": plo, "place_hi": phi, "continued": lo > 1.0})
         else:
             fst.update({"lo": None, "hi": None, "continued": None, "note": "数が足りない"})
         x["final"] = fst
@@ -200,7 +204,7 @@ def run(d: pd.DataFrame) -> dict:
     return {
         "schema": "combo_screen_v1", "generated": datetime.now(jst).strftime("%Y-%m-%d %H:%M"), "seconds": round(time.time() - t0, 1),
         "design": {"periods": {"disc": list(DISC), "conf": list(CONF), "final_from": FINAL_FROM},
-                   "min_n": {"disc": MIN_N_DISC, "conf": MIN_N_CONF, "final": MIN_N_FINAL}, "z_find": Z_FIND, "beam": BEAM,
+                   "min_n": {"disc": min_n[0], "conf": min_n[1], "final": min_n[2]}, "target": target, "z_find": Z_FIND, "beam": BEAM,
                    "top_final": TOP_FINAL, "boot": BOOT, "seed": SEED, "features": [NAMES[f] for f in FEATS], "readme": "combo_screen_v1/README.md"},
         "meta": {p: {"rows": int(len(parts[p])), "races": int(parts[p]["code"].nunique()),
                      "years": [int(parts[p]["year"].min()), int(parts[p]["year"].max())] if len(parts[p]) else None,

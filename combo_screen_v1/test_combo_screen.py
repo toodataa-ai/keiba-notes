@@ -87,3 +87,28 @@ def test_beam_needs_parent_improvement_and_limits():
     st = {"n": 500, "ae": 1.3, "z": 2.5}
     assert S.passes(st) and S.passes(st, 1.2) and not S.passes(st, 1.3) and not S.passes({**st, "n": 299})
     assert S.BEAM == {2: 400, 3: 400, 4: 400} and S.MIN_N_DISC == 300 and S.TOP_FINAL == 20
+
+
+def test_longshot_bands_and_mins():
+    from combo_screen_v1 import longshot as L
+    d = pd.DataFrame({"odds": [9.9, 10.0, 19.9, 20.0, 49.9, 50.0, 300.0]})
+    assert list(L.band_rows(d, "10-20")["odds"]) == [10.0, 19.9]
+    assert list(L.band_rows(d, "20-50")["odds"]) == [20.0, 49.9]
+    assert list(L.band_rows(d, "50+")["odds"]) == [50.0, 300.0]
+    assert list(L.band_rows(d, "10+")["odds"]) == [10.0, 19.9, 20.0, 49.9, 50.0, 300.0]
+    assert L.MIN_N == (500, 300, 200)
+
+
+def test_longshot_shares_against_band():
+    from combo_screen_v1 import longshot as L
+    bs = {"n": 1000, "wins": 50, "placed": 200, "win_rate": 0.05, "place_rate": 0.2}
+    e = L.extras({"n": 100, "wins": 10, "placed": 30}, bs)
+    assert abs(e["win_rate_ratio"] - 2.0) < 1e-9 and abs(e["place_rate_ratio"] - 1.5) < 1e-9
+    assert abs(e["share_in_winners"] - 0.2) < 1e-9 and abs(e["share_in_losers"] - 90 / 950) < 1e-9
+    assert abs(e["share_in_placed"] - 0.15) < 1e-9 and abs(e["share_in_unplaced"] - 70 / 800) < 1e-9
+
+
+def test_place_target_uses_place_expectation():
+    s = {"one": 100, "win": 5, "exp": 4.0, "var": 3.8, "placed": 30, "p_place": 20.0, "pvar": 16.0, "ret": 80.0, "pay": 9000.0, "pay_ok": 100}
+    w, p = S.stats(s, "win"), S.stats(s, "place")
+    assert abs(w["ae"] - 1.25) < 1e-9 and abs(p["ae"] - 1.5) < 1e-9 and p["win_ae"] == w["ae"] and abs(p["place_roi"] - 0.9) < 1e-9
