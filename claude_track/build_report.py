@@ -273,7 +273,7 @@ def main(pred_dir: Path | None = None, out_dir: Path | None = None, results_dir:
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--layout", choices=["v1", "v2", "v2s"], default="v2")
+    ap.add_argument("--layout", choices=["v1", "v2", "v2s"], default="v2s")
     ap.add_argument("--out-dir")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--lab", action="store_true", help="LAB の試作として出力（docs/lab/claude-reports-v2/ 用）")
