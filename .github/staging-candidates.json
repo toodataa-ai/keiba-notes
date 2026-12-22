@@ -1,17 +1,5 @@
 {
- "schema_version": 1,
- "how_it_works": "STAGING shows production pages, except pages listed here, which show the candidate source instead. Candidate sources are kept in production form under .github/staging-candidates/<same path as docs/>. After explicit user approval, .github/workflows/jra-ui-promote-v1.yml copies them byte-for-byte into docs/ and removes the entry.",
- "candidates": [
-  {
-   "id": "ui-weekend-conditions-v1",
-   "title": "新ページ『今週末の研究条件の該当馬』＋トップの入口",
-   "pages": [
-    "index.html",
-    "weekend-conditions.html"
-   ],
-   "assets": [],
-   "status": "awaiting_user_approval",
-   "summary": "毎週金曜の夕方に、研究の条件（Claude の最終確認まで残った条件と ChatGPT の未検証の候補）に当てはまる週末の馬をレースごとに一覧にする読み物。冒頭に『成績を約束するものではない・馬券の推奨ではない』。馬名の列を固定、当日判定は点線。データは docs/data/weekend_v1.json（weekend-list-v1.yml が更新）。トップの『データで見る傾向』に入口を追加。2026-12-22 ユーザーが LAB 版を見て「本番リリースOK」。"
-  }
- ]
+  "schema_version": 1,
+  "how_it_works": "STAGING shows production pages, except pages listed here, which show the candidate source instead. Candidate sources are kept in production form under .github/staging-candidates/<same path as docs/>. After explicit user approval, .github/workflows/jra-ui-promote-v1.yml copies them byte-for-byte into docs/ and removes the entry.",
+  "candidates": []
 }
