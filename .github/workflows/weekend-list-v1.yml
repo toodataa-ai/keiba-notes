@@ -1,0 +1,103 @@
+name: Weekend list v1 (research only, reading page)
+# 金曜の夕方に、週末の JRA 平地の全レースで研究の条件（Claude・ChatGPT）に当てはまる馬を一覧にする。研究のみ・読み物（LAB）。
+# 正式の印・買い目・STEP1・STEP2・理論の印には触れない。Claude は使わない（GitHub Actions だけ）。定義：weekend_v1/README.md
+#   list   ：金曜 17:40 JST  出馬表＋非公開 data_v2 の履歴 → 1頭ずつの記録は非公開リポジトリ research/weekend/records（追加のみ）、
+#                            読み物のデータは docs/lab/data/weekend_v1.json。遅れたときは手動で起動（stage=list）。
+#   summary：火曜 7:10 JST   結果（data_v2）と合わせて ChatGPT の条件と K8 を集計 → docs/lab/data/weekend_v1_summary.json
+# 失敗したら「<日付> 金曜の一覧（weekend）の失敗」の Issue を立てる。
+on:
+  schedule:
+    - cron: '40 8 * * 5'
+    - cron: '10 22 * * 1'
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'list / summary'
+        required: true
+        default: list
+      date:
+        description: '実行日 YYYY-MM-DD（空なら今日・日本時間。list はこの翌日から4日先までの開催が対象）'
+        required: false
+        default: ''
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: weekend-list-v1
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Decide stage and date
+        id: s
+        run: |
+          set -euo pipefail
+          case "${{ github.event.schedule }}" in
+            '40 8 * * 5') ST=list ;;
+            '10 22 * * 1') ST=summary ;;
+            *) ST="${{ github.event.inputs.stage }}" ;;
+          esac
+          D="${{ github.event.inputs.date }}"; [ -n "$D" ] || D=$(TZ=Asia/Tokyo date +%F)
+          echo "stage=$ST" >> "$GITHUB_OUTPUT"; echo "date=$D" >> "$GITHUB_OUTPUT"
+          echo "段階 $ST / 日付 $D"
+      - uses: actions/checkout@v4
+      - name: Check private data token
+        env:
+          T: ${{ secrets.PRIVATE_DATA_TOKEN }}
+        run: test -n "$T" || { echo 'PRIVATE_DATA_TOKEN is not set'; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          repository: toodataa-ai/keiba-notes-private-data
+          token: ${{ secrets.PRIVATE_DATA_TOKEN }}
+          path: private
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pandas numpy requests beautifulsoup4 pytest
+      - name: Tests
+        run: python3 -m pytest -q weekend_v1
+      - name: List or summarize
+        id: work
+        continue-on-error: true
+        env:
+          WEEKEND_RECORDS: ${{ github.workspace }}/private/research/weekend/records
+        run: |
+          set -euo pipefail
+          python3 -m weekend_v1.friday "${{ steps.s.outputs.stage }}" --data private/data_v2 --date "${{ steps.s.outputs.date }}" --out report.json
+      - name: Commit records (private repository)
+        id: commit_private
+        if: steps.work.outcome == 'success' && steps.s.outputs.stage == 'list'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd private
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d research/weekend ] || { echo "記録なし"; exit 0; }
+          git add research/weekend
+          git diff --cached --quiet && { echo 'no change'; exit 0; }
+          git commit -q -m "金曜の一覧（weekend）：${{ steps.s.outputs.date }}"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
+          exit 1
+      - name: Commit page data (public repository)
+        id: commit
+        if: steps.work.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/lab/data/weekend_v1.json docs/lab/data/weekend_v1_summary.json 2>/dev/null || true
+          git diff --cached --quiet && { echo 'no change'; exit 0; }
+          git commit -q -m "金曜の一覧（weekend）：${{ steps.s.outputs.stage }} ${{ steps.s.outputs.date }}"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
+          exit 1
+      - name: Failure issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          O="${{ steps.work.outcome }}"
+          [ "${{ steps.commit.outcome }}" = failure ] && O=failure
+          [ "${{ steps.commit_private.outcome }}" = failure ] && O=failure
+          python3 -m weekend_v1.fail_issue --stage "${{ steps.s.outputs.stage }}" --date "${{ steps.s.outputs.date }}" --report report.json --outcome "$O"

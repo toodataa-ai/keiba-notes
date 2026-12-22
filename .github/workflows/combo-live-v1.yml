@@ -1,7 +1,7 @@
 name: Combo live v1 (research only, pre-race records)
 # combo_screen_v1 で最終確認まで残った13条件の事前記録。研究のみ（正式の印・買い目・STEP1・STEP2・理論の印には触れない）。
 # 定義・判定の基準：combo_screen_v1/live/README.md。Claude は使わない（GitHub Actions だけ）。
-#   card   ：開催日 7:10 JST  出馬表（オッズなし）＋非公開 data_v2 の履歴 → 該当馬を保存・commit
+#   card   ：開催日 7:10 JST  出馬表（オッズなし）＋非公開 data_v2 の履歴 → 該当馬を保存・commit（1頭ずつの記録は非公開リポジトリ research/combo_live/records）
 #   odds   ：開催日 9:20 JST  発走前のレースの単勝オッズ → 保存・commit
 #   summary：火曜 6:40 JST    結果（data_v2）と合わせて集計 → docs/lab/data/combo_live_v1.json と HANDOFF.md の Claude の区切り
 # 失敗したら「<日付> 事前記録（combo_live）の失敗」の Issue を立てる。
@@ -46,7 +46,6 @@ jobs:
           echo "段階 $ST / 日付 $D"
       - uses: actions/checkout@v4
       - name: Check private data token
-        if: steps.s.outputs.stage != 'odds'
         env:
           T: ${{ secrets.PRIVATE_DATA_TOKEN }}
         run: test -n "$T" || { echo 'PRIVATE_DATA_TOKEN is not set'; exit 1; }
@@ -56,6 +55,13 @@ jobs:
           repository: toodataa-ai/keiba-notes-private-data
           token: ${{ secrets.PRIVATE_DATA_TOKEN }}
           path: private
+      - uses: actions/checkout@v4
+        if: steps.s.outputs.stage == 'odds'
+        with:
+          repository: toodataa-ai/keiba-notes-private-data
+          token: ${{ secrets.PRIVATE_DATA_TOKEN }}
+          path: private
+          sparse-checkout: research/combo_live
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install numpy pandas pytest requests beautifulsoup4
@@ -64,6 +70,8 @@ jobs:
       - name: Record or summarize
         id: work
         continue-on-error: true
+        env:
+          COMBO_LIVE_RECORDS: ${{ github.workspace }}/private/research/combo_live/records
         run: |
           set -euo pipefail
           D="${{ steps.s.outputs.date }}"
@@ -74,16 +82,30 @@ jobs:
               python3 -m combo_screen_v1.live.summarize --data private/data_v2 --today "$D" --md "$RUNNER_TEMP/live.md"
               echo '{"errors": []}' > "$RUNNER_TEMP/report.json" ;;
           esac
-      - name: Commit (records and aggregates only)
+      - name: Commit records (private repository)
+        id: commit_private
+        if: steps.work.outcome == 'success' && steps.s.outputs.stage != 'summary'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd private
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d research/combo_live ] || { echo "記録なし"; exit 0; }
+          git add research/combo_live
+          git diff --cached --quiet && { echo 'no change'; exit 0; }
+          git commit -q -m "事前記録（combo_live）：${{ steps.s.outputs.stage }} ${{ steps.s.outputs.date }}"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
+          exit 1
+      - name: Commit aggregates (public repository)
         id: commit
-        if: steps.work.outcome == 'success'
+        if: steps.work.outcome == 'success' && steps.s.outputs.stage == 'summary'
         continue-on-error: true
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add combo_screen_v1/live/records docs/lab/data/combo_live_v1.json combo_screen_v1/live/judgments_v1.json 2>/dev/null || true
+          git add docs/lab/data/combo_live_v1.json combo_screen_v1/live/judgments_v1.json 2>/dev/null || true
           git diff --cached --quiet && { echo 'no change'; exit 0; }
-          git commit -q -m "事前記録（combo_live）：${{ steps.s.outputs.stage }} ${{ steps.s.outputs.date }}"
+          git commit -q -m "事前記録（combo_live）：集計 ${{ steps.s.outputs.date }}"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
           exit 1
       - name: HANDOFF.md (Claude の区切りだけ)
@@ -113,6 +135,7 @@ jobs:
         run: |
           O="${{ steps.work.outcome }}"
           [ "${{ steps.commit.outcome }}" = failure ] && O=failure
+          [ "${{ steps.commit_private.outcome }}" = failure ] && O=failure
           [ "${{ steps.handoff.outcome }}" = failure ] && O=failure
           python3 -m combo_screen_v1.live.fail_issue --stage "${{ steps.s.outputs.stage }}" --date "${{ steps.s.outputs.date }}" \
             --report "$RUNNER_TEMP/report.json" --outcome "${O:-failure}"

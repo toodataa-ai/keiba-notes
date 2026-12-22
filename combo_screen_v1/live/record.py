@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import bisect
 import json
+import os
 import re
 import sys
 import time
@@ -28,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 HERE = Path(__file__).resolve().parent
-RECORDS = HERE / "records"
+RECORDS = Path(os.environ["COMBO_LIVE_RECORDS"]) if os.environ.get("COMBO_LIVE_RECORDS") else HERE / "records"   # 1頭ずつの記録は非公開リポジトリに置く（2026-12-22 ユーザー決定）
 CONDS = json.loads((HERE / "conditions_v1.json").read_text(encoding="utf-8"))["conditions"]
 JST = timezone(timedelta(hours=9))
 UA = "keiba-notes claude-track research/1.0 (low rate, research only; contact: github.com/toodataa-ai/keiba-notes)"
