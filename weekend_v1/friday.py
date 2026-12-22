@@ -7,7 +7,7 @@
 - 金曜に分からない情報（当日の馬体重・確定人気・確定オッズ）を使う条件は「当日判定」の欄。前日オッズが取れたレースだけ「前日オッズで仮判定」を付ける。
 - 記録：1頭ずつの一覧は WEEKEND_RECORDS（既定 weekend_v1/records。本番は非公開リポジトリ research/weekend/records）に
   <レースの日付>/<レースコード>/list-<UTC>.json として保存（追加のみ・書き換えない＝発走前の時刻つきの事前記録）。
-  読み物用の最新の一覧は docs/lab/data/weekend_v1.json（こちらは毎回置き換える）。
+  読み物用の最新の一覧は docs/data/weekend_v1.json（こちらは毎回置き換える）。
 - Claude の13条件（C01〜C13）の成績は、すでに動いている事前記録 combo_live_v1 が数える（二重に数えない）。
   ここで数えるのは ChatGPT の条件と K8（前走度外視）だけ。当日の部分は結果ページの確定値（体重・人気・単勝）で決める。
 """
@@ -30,8 +30,8 @@ from weekend_v1 import judge as J                      # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RECORDS = Path(os.environ["WEEKEND_RECORDS"]) if os.environ.get("WEEKEND_RECORDS") else HERE / "records"
-PAGE = ROOT / "docs/lab/data/weekend_v1.json"
-SUMMARY = ROOT / "docs/lab/data/weekend_v1_summary.json"
+PAGE = ROOT / "docs/data/weekend_v1.json"
+SUMMARY = ROOT / "docs/data/weekend_v1_summary.json"
 CONDS_FILE = HERE / "research_conditions_v1.json"
 JST = timezone(timedelta(hours=9))
 GPT_IDS = ["B01", "B02", "E01", "F55", "F56", "F57", "F58", "F59", "F63", "F72", "F73", "F74", "F75"]
@@ -180,6 +180,8 @@ def run_list(data_dir: Path, run_day: str, get=None, days=None, cards: dict | No
                     continue
                 card = {**card, "code": code}
                 pre = None
+                if try_pre and datetime.fromisoformat(card["start_at"]) <= now:
+                    try_pre = False                         # 発走後のレース（試しの実行など）は確定オッズになるので取らない
                 if try_pre:
                     pre = pre_odds(get, code)
                     if pre is None:

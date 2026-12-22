@@ -311,17 +311,21 @@
       "id": "weekend_v1",
       "name": "今週末の研究条件の該当馬（金曜の一覧・読み物）",
       "phase": "lab_development",
-      "approval": "not_approved",
+      "approval": "approved",
       "preview_path": "lab/weekend.html",
-      "staging_paths": [],
-      "production_paths": [],
+      "staging_paths": [
+        "docs/staging/weekend-conditions.html"
+      ],
+      "production_paths": [
+        "docs/weekend-conditions.html"
+      ],
       "lab_paths": [
         "docs/lab/weekend.html",
-        "docs/lab/data/weekend_v1.json",
-        "docs/lab/data/weekend_v1_summary.json"
+        "docs/data/weekend_v1.json",
+        "docs/data/weekend_v1_summary.json"
       ],
       "data_note": "2026-12-22 改善検討チームの依頼（ユーザー承認：ChatGPT の条件も公開してよい／当日判定は別欄／GitHub 定時＋手動／1頭ずつの記録は非公開リポジトリ）。研究のみ・馬券の推奨ではない。weekend_v1/（条件の一覧 research_conditions_v1.json）、weekend-list-v1.yml（金曜 17:40 JST・火曜 7:10 JST・手動）。",
-      "next_action": "LAB でユーザーが見て承認したら、本番の読み物に載せる。本番への表示は未承認。"
+      "next_action": "2026-12-22 ユーザーが「本番リリースOK」。STAGING 候補 ui-weekend-conditions-v1 を jra-ui-promote-v1 で本番へ。"
     }
   ]
 }

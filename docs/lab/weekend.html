@@ -86,7 +86,7 @@ function render(){
     h+='</table></div></div>'}
   if(pend.length)h+=`<p class="sub">出馬表がまだ出ていないレース：${pend.length}（あとで更新します）</p>`;
   document.getElementById('races').innerHTML=h}
-fetch('data/weekend_v1.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;d.conditions.forEach(c=>C[c.id]=c);
+fetch('../data/weekend_v1.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;d.conditions.forEach(c=>C[c.id]=c);
   document.getElementById('gen').textContent=`作成：${d.captured_at.replace('T',' ').slice(0,16)}（UTC）／前走までの記録：${d.data_last_date}まで`+(d.errors.length?`／読めなかったレース ${d.errors.length}`:'')+(d.trial?'／【試し】過去の週末（結果が出たあとのレース）で作った見本です。最初の本番は 2026年12月25日（金）の夕方':'');
   const W='日月火水木金土';
   document.getElementById('dayTabs').innerHTML=d.days.map((x,i)=>`<button class="${i===0?'on':''}" data-i="${i}">${x.date.slice(5).replace('-','/')}（${W[new Date(x.date+'T12:00:00Z').getUTCDay()]}）</button>`).join('');
@@ -95,7 +95,7 @@ fetch('data/weekend_v1.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;d.condi
   let t='<tr><th>番号</th><th>出どころ</th><th>向き</th><th>定義</th><th>検証の状態</th><th>過去の成績</th><th>金曜に分からない情報</th></tr>';
   for(const c of d.conditions)t+=`<tr><td class="id">${c.id}</td><td>${c.source}</td><td><span class="chip ${cls(c.side)}">${esc(c.side)}</span></td><td>${esc(c.definition)}</td><td class="sub">${esc(c.status)}</td><td class="sub">${esc(c.past)}${c.link?` <a href="${esc(c.link.replace(/^lab\//,''))}">詳しく</a>`:''}</td><td class="sub">${esc((c.needs_day||[]).join('・')||'なし')}</td></tr>`;
   document.getElementById('conds').innerHTML=t;render()});
-fetch('data/weekend_v1_summary.json?'+Date.now()).then(r=>r.ok?r.json():null).then(s=>{const n=document.getElementById('sumNote');
+fetch('../data/weekend_v1_summary.json?'+Date.now()).then(r=>r.ok?r.json():null).then(s=>{const n=document.getElementById('sumNote');
   if(!s){n.textContent='最初の週末（2026年12月26日〜）の結果が出たあと、週明けに載せます。';return}
   n.textContent=`${s.start} から。記録したレース ${s.races_recorded}（結果待ち ${s.races_waiting_result}）。Claude の13条件（C01〜C13）の成績は「条件の組み合わせの検証」ページの事前記録で数えています。ここは ChatGPT の条件と K8 だけ。当日判定の部分は、結果ページの確定した馬体重・人気・単勝で決めています。`;
   let t='<tr><th>番号</th><th>走数</th><th>レース</th><th>着別</th><th>単勝回収率</th><th>複勝回収率</th></tr>';

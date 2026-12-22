@@ -20,6 +20,6 @@
 - 失敗したら「<日付> 金曜の一覧（weekend）の失敗」の Issue。
 
 ## 記録と集計（事前記録との関係）
-- 1頭ずつの一覧は非公開リポジトリ `research/weekend/records/<レースの日付>/<レースコード>/list-<UTC>.json`（追加のみ・書き換えない＝発走前の時刻つき）。読み物のデータは `docs/lab/data/weekend_v1.json`（毎回置き換え）。
+- 1頭ずつの一覧は非公開リポジトリ `research/weekend/records/<レースの日付>/<レースコード>/list-<UTC>.json`（追加のみ・書き換えない＝発走前の時刻つき）。読み物のデータは `docs/data/weekend_v1.json`（毎回置き換え）。
 - 集計は 2026-12-26 以降のレース。各レースの一番早い記録を使う。**当日の部分は結果ページの確定値**（馬体重・人気・単勝）で決める（ChatGPT の条件の定義が確定値のため）。
-- **二重に数えない**：Claude の13条件の成績は事前記録 combo_live_v1（朝のオッズが基準）が数える。ここで数えるのは ChatGPT の条件と K8 だけ（`docs/lab/data/weekend_v1_summary.json`：走数・着別・単勝回収率・複勝回収率）。
+- **二重に数えない**：Claude の13条件の成績は事前記録 combo_live_v1（朝のオッズが基準）が数える。ここで数えるのは ChatGPT の条件と K8 だけ（`docs/data/weekend_v1_summary.json`：走数・着別・単勝回収率・複勝回収率）。
