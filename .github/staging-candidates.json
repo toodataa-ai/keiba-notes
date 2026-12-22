@@ -1,16 +1,5 @@
 {
   "schema_version": 1,
   "how_it_works": "STAGING shows production pages, except pages listed here, which show the candidate source instead. Candidate sources are kept in production form under .github/staging-candidates/<same path as docs/>. After explicit user approval, .github/workflows/jra-ui-promote-v1.yml copies them byte-for-byte into docs/ and removes the entry.",
-  "candidates": [
-    {
-      "id": "ui-weekend-conditions-k8-v1",
-      "title": "今週末の研究条件の該当馬：成績欄の説明から K8 を外す",
-      "pages": [
-        "weekend-conditions.html"
-      ],
-      "assets": [],
-      "status": "awaiting_user_approval",
-      "summary": "『これまでの記録の成績』の説明文『ここは ChatGPT の条件と K8 だけ』を『ここは ChatGPT の条件だけ』に直す（2026-12-22 ユーザー決定で K8＝前走度外視を金曜の一覧から外したため）。表示の仕組みは変えない。"
-    }
-  ]
+  "candidates": []
 }
