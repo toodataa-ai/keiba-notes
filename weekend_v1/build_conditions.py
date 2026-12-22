@@ -2,7 +2,7 @@
 """研究の条件（Claude・ChatGPT）を1つのファイルにまとめる（研究のみ・読み物用）。
   python3 -m weekend_v1.build_conditions [--handoff <非公開 research/jra-win-roi>]
 出力：weekend_v1/research_conditions_v1.json
-- Claude：combo_screen_v1 で最終確認まで残った13条件（combo_screen_v1/live/conditions_v1.json）と、前走度外視で最終確認まで残った K8。
+- Claude：combo_screen_v1 で最終確認まで残った13条件（combo_screen_v1/live/conditions_v1.json）。前走度外視の K8 は入れない（2026-12-22 ユーザー決定）。
 - ChatGPT：非公開リポジトリ research/jra-win-roi の HANDOFF.md と REGISTER-20261222.md の候補を**写しただけ**（定義は変えない）。
   対象＝台帳の「優先して追跡する条件」B01・B02・E01、5分類の「優先追試」F55〜F59・F63・F72、「既出」F73〜F75。
   過去の成績の数字も台帳から写す（ChatGPT の集計。こちらでは再集計していない）。
@@ -77,7 +77,6 @@ GPT_RULES = [
 
 def build() -> dict:
     live = json.loads((ROOT / "combo_screen_v1/live/conditions_v1.json").read_text(encoding="utf-8"))["conditions"]
-    dg = json.loads((ROOT / "docs/lab/data/combo_dogaishi_v1.json").read_text(encoding="utf-8"))
     out = []
     for c in live:
         fc = c["final_check"]
@@ -92,18 +91,11 @@ def build() -> dict:
                     "past": f"最終確認用（2025〜26年）：{fc['n']}走 {fc['wins']}勝、単勝 A/E {fc['ae']:.2f}［{fc['lo']:.2f}〜{fc['hi']:.2f}］、単勝回収率 {fc['roi'] * 100:.0f}%",
                     "link": "lab/combo-screen.html", "needs_day": day,
                     "spec": {"kind": "combo_live", "cond": c["cond"], "odds_band": c["odds_band"]}})
-    k8 = next(r for r in dg["rows"] if r["id"] == "K8")
-    F = k8["final"]
-    out.append({"id": "K8", "source": "Claude", "side": "買い", "group": "前走度外視",
-                "definition": "前走・前2走とも凡走（4着以下かつ勝ち馬と0.5秒以上差）× 3〜5走前に好走（3着以内か0.3秒以内）× 凡走に理由あり（外回し・出遅れ・馬場・条件のどれか）",
-                "status": "最終確認まで残った（最終確認用期間は2回目の使用）。ただし理由による上乗せはほぼなし。事前記録には未登録",
-                "past": f"最終確認用（2025〜26年）：{F['n']}走 {F['wins']}勝、単勝 A/E {F['ae']:.2f}［{F['lo']:.2f}〜{F['hi']:.2f}］、単勝回収率 {F['roi'] * 100:.0f}%",
-                "link": "lab/combo-screen.html", "needs_day": [], "spec": {"kind": "dogaishi_k8"}})
     for g in GPT:
         out.append({**{k: g[k] for k in ("id", "side", "group", "definition", "past", "needs_day")},
                     "source": "ChatGPT", "status": GPT_STATUS, "link": None, "spec": {"kind": "gpt", "id": g["id"]}})
     return {"schema": "research_conditions_v1", "note": "研究中の条件。成績を約束するものではなく、馬券の推奨ではない",
-            "sources": {"Claude": "keiba-notes combo_screen_v1（README.md・DOGAISHI.md で事前登録）", "ChatGPT": GPT_SRC},
+            "sources": {"Claude": "keiba-notes combo_screen_v1（README.md で事前登録）", "ChatGPT": GPT_SRC},
             "chatgpt_rules": GPT_RULES, "conditions": out}
 
 
