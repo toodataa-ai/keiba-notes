@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_public_release": "release/jra-site-v1.72-20261218",
-  "current_public_version": "1.72",
+  "current_public_release": "release/jra-site-v1.73-20261222",
+  "current_public_version": "1.73",
   "policy": {
     "snapshot_scope": "successful_production_UI_deploys_only",
     "rollback_scope": "only_verified_release_branches",
@@ -1537,6 +1537,30 @@
       "new_entry_pages": [],
       "scope_files": [
         "docs/improvement-cycle.html"
+      ],
+      "public_http_files_verified": null
+    },
+    {
+      "release_id": "release/jra-site-v1.73-20261222",
+      "branch": "release/jra-site-v1.73-20261222",
+      "commit_sha": "f0bb829f9950ab0bb13596a102bc738908542830",
+      "deployed_at": "2026-12-22T20:35:30+09:00",
+      "workflow_run_id": 51047232417,
+      "validation_workflow_run_id": 51047232417,
+      "public_version": "1.73",
+      "note": "2026-12-22ユーザー明示承認済み。新ページ『今週末の研究条件の該当馬』＋トップの入口：毎週金曜の夕方に、研究の条件（Claude の最終確認まで残った条件と ChatGPT の未検証の候補）に当てはまる週末の馬をレースごとに一覧にする読み物。冒頭に『成績を約束するものではない・馬券の推奨ではない』。馬名の列を固定、当日判定は点線。データは docs/data/weekend_v1.json（weekend-list-v1.yml が更新）。トップの『データで見る傾向』に入口を追加。2026-12-22 ユーザーが LAB 版を見て「本番リリースOK」。",
+      "user_approval_quote": "本番リリースOK",
+      "staging_candidate_id": "ui-weekend-conditions-v1",
+      "user_approved": true,
+      "immutable_prediction_source_preserved": true,
+      "presentation_only": true,
+      "staging_identity_not_in_production": true,
+      "new_entry_pages": [
+        "weekend-conditions.html"
+      ],
+      "scope_files": [
+        "docs/index.html",
+        "docs/weekend-conditions.html"
       ],
       "public_http_files_verified": null
     }
