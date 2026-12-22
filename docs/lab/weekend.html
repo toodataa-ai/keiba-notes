@@ -102,4 +102,5 @@ fetch('data/weekend_v1_summary.json?'+Date.now()).then(r=>r.ok?r.json():null).th
   for(const r of s.rows)t+=`<tr><td class="id">${r.id}</td><td>${r.n}</td><td>${r.races}</td><td>${r.wins}-${r.top2-r.wins}-${r.top3-r.top2}-${r.n-r.top3}</td><td>${r.win_roi==null?'—':(r.win_roi*100).toFixed(0)+'%'}</td><td>${r.place_roi==null?'—':(r.place_roi*100).toFixed(0)+'%'}</td></tr>`;
   document.getElementById('sum').innerHTML=t});
 </script>
+  <script src="../assets/visitor-counter.js?v=20261031-analytics-v1" defer></script>
 </body></html>
