@@ -2,8 +2,8 @@ name: Weekend list v1 (research only, reading page)
 # 金曜の夕方に、週末の JRA 平地の全レースで研究の条件（Claude・ChatGPT）に当てはまる馬を一覧にする。研究のみ・読み物（LAB）。
 # 正式の印・買い目・STEP1・STEP2・理論の印には触れない。Claude は使わない（GitHub Actions だけ）。定義：weekend_v1/README.md
 #   list   ：金曜 17:40 JST  出馬表＋非公開 data_v2 の履歴 → 1頭ずつの記録は非公開リポジトリ research/weekend/records（追加のみ）、
-#                            読み物のデータは docs/lab/data/weekend_v1.json。遅れたときは手動で起動（stage=list）。
-#   summary：火曜 7:10 JST   結果（data_v2）と合わせて ChatGPT の条件と K8 を集計 → docs/lab/data/weekend_v1_summary.json
+#                            読み物のデータは docs/data/weekend_v1.json。遅れたときは手動で起動（stage=list）。
+#   summary：火曜 7:10 JST   結果（data_v2）と合わせて ChatGPT の条件と K8 を集計 → docs/data/weekend_v1_summary.json
 # 失敗したら「<日付> 金曜の一覧（weekend）の失敗」の Issue を立てる。
 on:
   schedule:
@@ -87,7 +87,7 @@ jobs:
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/lab/data/weekend_v1.json docs/lab/data/weekend_v1_summary.json 2>/dev/null || true
+          git add docs/data/weekend_v1.json docs/data/weekend_v1_summary.json 2>/dev/null || true
           git diff --cached --quiet && { echo 'no change'; exit 0; }
           git commit -q -m "金曜の一覧（weekend）：${{ steps.s.outputs.stage }} ${{ steps.s.outputs.date }}"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
