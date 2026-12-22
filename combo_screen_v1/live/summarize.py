@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import math
 import sys
 from datetime import datetime, timedelta, timezone
@@ -22,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 HERE = Path(__file__).resolve().parent
-RECORDS = HERE / "records"
+RECORDS = Path(os.environ["COMBO_LIVE_RECORDS"]) if os.environ.get("COMBO_LIVE_RECORDS") else HERE / "records"   # 1頭ずつの記録は非公開リポジトリに置く（2026-12-22 ユーザー決定）
 JUDG = HERE / "judgments_v1.json"
 OUT = ROOT / "docs/lab/data/combo_live_v1.json"
 CONDS = json.loads((HERE / "conditions_v1.json").read_text(encoding="utf-8"))["conditions"]

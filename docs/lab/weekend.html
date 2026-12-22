@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今週末の研究条件の該当馬（LAB）</title>
+<style>
+body{font-family:Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;font-size:13px;color:#24272e;background:#f6f7f8;margin:0}
+.bar{background:#e9f0ff;border-bottom:1px solid #9db8f5;padding:8px 12px;font-size:12px;font-weight:700}
+.bar a{color:#285784;margin-left:10px;font-weight:400}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 12px 40px}
+h1{font-size:20px;margin:8px 0}h2{font-size:16px;margin:0 0 8px}h3{font-size:14px;margin:0 0 6px}p,li{line-height:1.7}
+.card{background:#fff;border:1px solid #dadfe5;border-radius:9px;padding:13px;margin:14px 0}
+.warn{background:#fff6e5;border:1px solid #e3c77f;border-radius:9px;padding:11px 13px;margin:12px 0;line-height:1.7}
+.sub{color:#5c6876;font-size:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tabs button{padding:6px 12px;border-radius:16px;font-size:12px;border:1px solid #9db8f5;color:#285784;background:#fff;cursor:pointer}
+.tabs button.on{background:#285784;color:#fff}
+.stkw{overflow:auto;border:1px solid #dadfe5;border-radius:6px;background:#fff;max-height:80vh}
+table{border-collapse:separate;border-spacing:0;font-size:12px}
+th,td{padding:6px 7px;border-bottom:1px solid #e6e9ee;text-align:left;background:#fff;vertical-align:top}
+th{position:sticky;top:0;z-index:2;background:#f1f3f6;font-size:11px;white-space:nowrap}
+th.c1,td.c1{position:sticky;left:0;z-index:1;width:22px;min-width:22px;text-align:center}
+th.c2,td.c2{position:sticky;left:36px;z-index:1;width:120px;min-width:120px;max-width:120px;box-shadow:3px 0 4px -2px rgba(0,0,0,.18);border-right:1px solid #cfd5dc}
+th.c1,th.c2{z-index:3;background:#f1f3f6}
+td.c2 a{color:#285784;font-weight:700;text-decoration:none}
+.chip{display:inline-block;border-radius:9px;padding:1px 7px;margin:1px 3px 2px 0;font-size:11px;border:1px solid;white-space:nowrap}
+.buy{background:#e8f6ec;border-color:#86c79a;color:#0f5a28}
+.del{background:#fdeceb;border-color:#e3a19b;color:#8a2a20}
+.risk{background:#fff2d2;border-color:#e3c77f;color:#7a5a12}
+.day{border-style:dashed;opacity:.92}
+.src{font-size:10px;color:#5c6876}
+.race{margin:12px 0}.race h3 .sub{font-weight:400}
+.none{color:#8a939e;font-size:12px}
+td.hits{min-width:220px}td.sire{white-space:nowrap;color:#5c6876;font-size:11px}
+.ct td{white-space:normal;min-width:70px}.ct td.id{white-space:nowrap;font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:6px 0}
+@media(max-width:550px){.wrap{padding:8px 6px}th.c2,td.c2{width:96px;min-width:96px;max-width:96px}}
+</style></head><body>
+<div class="bar">LAB（研究のみ・予想には使っていません）<a href="index.html">LAB の一覧</a><a href="../index.html">本番サイトへ</a></div>
+<div class="wrap">
+<h1>今週末の研究条件の該当馬</h1>
+<div class="warn"><b>研究中の条件で、成績を約束するものではありません。馬券の推奨ではありません。</b><br>
+過去のデータを見て見つけた条件を、これからのレースで確かめるための一覧です。条件の多くは<b>まだ検証の途中</b>です（下の「条件の一覧」に状態を書いています）。このサイトの正式な予想（印・買い目）とは別のもので、印・買い目には使っていません。</div>
+<p class="sub" id="gen"></p>
+<div class="card">
+<h2>見方</h2>
+<ul>
+<li><span class="chip buy">買い</span><span class="chip risk">危険な人気馬</span><span class="chip del">消し</span>：条件の向き。チップの番号で下の「条件の一覧」を引けます。</li>
+<li>実線のチップ＝金曜の時点で分かる情報だけで当てはまった。<span class="chip buy day">点線</span>＝<b>当日判定</b>：当日の馬体重・人気・単勝オッズしだいで当てはまる（金曜の時点ではまだ決まらない）。「前日オッズで仮判定」と書いたものは、前日の単勝オッズで仮に当てはめたもの（確定ではありません）。</li>
+<li>馬体重を使う条件（B01・F63）の当日判定は、前走の馬体重が線から10kg以内の馬だけ出しています。</li>
+<li>出どころ：<b>Claude</b>＝このサイトの研究（最終確認まで残った条件）。<b>ChatGPT</b>＝別の研究（探索段階・未検証の候補をそのまま写したもの）。</li>
+<li>馬名はスポーツナビの馬のページ（過去の成績）へのリンクです。</li>
+</ul>
+<div class="filters"><label><input type="checkbox" id="fDay" checked> 当日判定も出す</label>
+<label><input type="checkbox" id="fC" checked> Claude</label><label><input type="checkbox" id="fG" checked> ChatGPT</label></div>
+</div>
+<div class="tabs" id="dayTabs"></div>
+<div class="tabs" id="venueTabs"></div>
+<div id="races"></div>
+<div class="card"><h2>条件の一覧（定義・検証の状態・過去の成績）</h2>
+<p class="sub">過去の成績は、Claude の条件は最終確認用の期間（2025〜26年）の単勝の A/E（オッズから見込まれる勝ち数に対する実際の勝ち数。1より上なら、オッズの見込みより勝った）と回収率。ChatGPT の条件は ChatGPT の研究に書かれた数字をそのまま写しています（着別は1着−2着−3着−着外）。</p>
+<div class="stkw"><table class="ct" id="conds"></table></div></div>
+<div class="card"><h2>これまでの事前記録の成績</h2><p class="sub" id="sumNote"></p><div class="stkw"><table class="ct" id="sum"></table></div></div>
+</div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cls=side=>side.startsWith('買い')?'buy':side.startsWith('危険')?'risk':'del';
+let D,C={},curDay=0,curVenue=null;
+function chip(x){const c=C[x.id];if(!c)return'';
+  let t=x.id+' '+c.side.replace(/（.*/,'');
+  if(x.v==='day'){t+=' 当日判定';if(x.prov===true)t+='（前日オッズで仮判定：当てはまる）';else if(x.prov===false)t+='（前日オッズで仮判定：外れる）';}
+  return `<span class="chip ${cls(c.side)} ${x.v==='day'?'day':''}" title="${esc(c.definition)}">${esc(t)} <span class="src">${c.source}</span></span>`}
+function render(){
+  const day=D.days[curDay];if(!day){document.getElementById('races').innerHTML='<p class="none">対象の開催がありません。</p>';return}
+  const vs=[...new Set(day.races.filter(r=>r.venue).map(r=>r.venue))];
+  if(!vs.includes(curVenue))curVenue=vs[0];
+  document.getElementById('venueTabs').innerHTML=vs.map(v=>`<button class="${v===curVenue?'on':''}" data-v="${esc(v)}">${esc(v)}</button>`).join('');
+  document.querySelectorAll('#venueTabs button').forEach(b=>b.onclick=()=>{curVenue=b.dataset.v;render()});
+  const sd=document.getElementById('fDay').checked,sc=document.getElementById('fC').checked,sg=document.getElementById('fG').checked;
+  const keep=x=>(sd||x.v!=='day')&&((C[x.id]||{}).source==='Claude'?sc:sg);
+  let h='';const pend=day.races.filter(r=>r.status!=='ok');
+  for(const r of day.races.filter(r=>r.status==='ok'&&r.venue===curVenue).sort((a,b)=>a.race_no-b.race_no)){
+    const rows=r.horses.map(x=>({...x,hits:x.hits.filter(keep)})).filter(x=>x.hits.length);
+    h+=`<div class="card race"><h3>${esc(r.venue)}${r.race_no}R ${esc(r.race_name||'')} <span class="sub">${esc(r.start_at.slice(11,16))}発走・${esc(r.surface)}${r.distance_m}m・${r.field_size}頭${r.pre_odds?'・前日オッズあり':''}</span></h3>`;
+    if(!rows.length){h+='<p class="none">当てはまる馬はいません。</p></div>';continue}
+    h+='<div class="stkw"><table><tr><th class="c1">馬番</th><th class="c2">馬名</th><th>当てはまった条件</th><th>父</th></tr>';
+    for(const x of rows)h+=`<tr><td class="c1">${x.no}</td><td class="c2"><a href="https://sports.yahoo.co.jp/keiba/directory/horse/${esc(x.horse_id)}/" target="_blank" rel="noopener">${esc(x.name)}</a></td><td class="hits">${x.hits.map(chip).join('')}</td><td class="sire">${esc(x.sire||'')}</td></tr>`;
+    h+='</table></div></div>'}
+  if(pend.length)h+=`<p class="sub">出馬表がまだ出ていないレース：${pend.length}（あとで更新します）</p>`;
+  document.getElementById('races').innerHTML=h}
+fetch('data/weekend_v1.json?'+Date.now()).then(r=>r.json()).then(d=>{D=d;d.conditions.forEach(c=>C[c.id]=c);
+  document.getElementById('gen').textContent=`作成：${d.captured_at.replace('T',' ').slice(0,16)}（UTC）／前走までの記録：${d.data_last_date}まで`+(d.errors.length?`／読めなかったレース ${d.errors.length}`:'')+(d.trial?'／【試し】過去の週末（結果が出たあとのレース）で作った見本です。最初の本番は 2026年12月25日（金）の夕方':'');
+  const W='日月火水木金土';
+  document.getElementById('dayTabs').innerHTML=d.days.map((x,i)=>`<button class="${i===0?'on':''}" data-i="${i}">${x.date.slice(5).replace('-','/')}（${W[new Date(x.date+'T12:00:00Z').getUTCDay()]}）</button>`).join('');
+  document.querySelectorAll('#dayTabs button').forEach(b=>b.onclick=()=>{curDay=+b.dataset.i;document.querySelectorAll('#dayTabs button').forEach(z=>z.classList.toggle('on',z===b));render()});
+  ['fDay','fC','fG'].forEach(id=>document.getElementById(id).onchange=render);
+  let t='<tr><th>番号</th><th>出どころ</th><th>向き</th><th>定義</th><th>検証の状態</th><th>過去の成績</th><th>金曜に分からない情報</th></tr>';
+  for(const c of d.conditions)t+=`<tr><td class="id">${c.id}</td><td>${c.source}</td><td><span class="chip ${cls(c.side)}">${esc(c.side)}</span></td><td>${esc(c.definition)}</td><td class="sub">${esc(c.status)}</td><td class="sub">${esc(c.past)}${c.link?` <a href="${esc(c.link.replace(/^lab\//,''))}">詳しく</a>`:''}</td><td class="sub">${esc((c.needs_day||[]).join('・')||'なし')}</td></tr>`;
+  document.getElementById('conds').innerHTML=t;render()});
+fetch('data/weekend_v1_summary.json?'+Date.now()).then(r=>r.ok?r.json():null).then(s=>{const n=document.getElementById('sumNote');
+  if(!s){n.textContent='最初の週末（2026年12月26日〜）の結果が出たあと、週明けに載せます。';return}
+  n.textContent=`${s.start} から。記録したレース ${s.races_recorded}（結果待ち ${s.races_waiting_result}）。Claude の13条件（C01〜C13）の成績は「条件の組み合わせの検証」ページの事前記録で数えています。ここは ChatGPT の条件と K8 だけ。当日判定の部分は、結果ページの確定した馬体重・人気・単勝で決めています。`;
+  let t='<tr><th>番号</th><th>走数</th><th>レース</th><th>着別</th><th>単勝回収率</th><th>複勝回収率</th></tr>';
+  for(const r of s.rows)t+=`<tr><td class="id">${r.id}</td><td>${r.n}</td><td>${r.races}</td><td>${r.wins}-${r.top2-r.wins}-${r.top3-r.top2}-${r.n-r.top3}</td><td>${r.win_roi==null?'—':(r.win_roi*100).toFixed(0)+'%'}</td><td>${r.place_roi==null?'—':(r.place_roi*100).toFixed(0)+'%'}</td></tr>`;
+  document.getElementById('sum').innerHTML=t});
+</script>
+  <script src="../assets/visitor-counter.js?v=20261031-analytics-v1" defer></script>
+</body></html>
