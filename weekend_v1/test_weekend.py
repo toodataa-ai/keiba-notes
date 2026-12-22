@@ -70,16 +70,16 @@ def test_provisional_uses_pre_odds_only():
 
 
 def test_shown_weight_filter_keeps_record():
-    h = {"facts": {"prev_weight": 480}, "hits": [{"id": "B01", "v": "day"}, {"id": "F55", "v": "day"}, {"id": "K8", "v": "yes"}]}
-    assert [x["id"] for x in F.shown(h)] == ["F55", "K8"]
+    h = {"facts": {"prev_weight": 480}, "hits": [{"id": "B01", "v": "day"}, {"id": "F55", "v": "day"}, {"id": "C04", "v": "yes"}]}
+    assert [x["id"] for x in F.shown(h)] == ["F55", "C04"]
     h["facts"]["prev_weight"] = 515
-    assert [x["id"] for x in F.shown(h)] == ["B01", "F55", "K8"]
+    assert [x["id"] for x in F.shown(h)] == ["B01", "F55", "C04"]
     assert len(h["hits"]) == 3                  # 記録は削らない
 
 
 def test_settle_uses_confirmed_values():
     lst = {"surface": "ダート", "distance_m": 1600, "horses": [
-        {"no": 1, "sire": "X", "sire_line": "サンデーサイレンス系", "hits": [{"id": "F55", "v": "day"}, {"id": "K8", "v": "yes"}],
+        {"no": 1, "sire": "X", "sire_line": "サンデーサイレンス系", "hits": [{"id": "F55", "v": "day"}, {"id": "K8", "v": "yes"}],   # 試しの記録に残る K8 は数えない
          "facts": {k: v for k, v in facts().items() if k in ("gap", "gpt_age", "carried", "jockey_id", "dirt_exp", "dirt_top3", "prev")}},
         {"no": 2, "sire": "X", "sire_line": "サンデーサイレンス系", "hits": [{"id": "F55", "v": "day"}],
          "facts": {k: v for k, v in facts().items() if k in ("gap", "gpt_age", "carried", "jockey_id", "dirt_exp", "dirt_top3", "prev")}},
@@ -87,4 +87,4 @@ def test_settle_uses_confirmed_values():
     res = {"rows": {1: {"finish": 1, "pop": 2, "odds": 4.0, "weight": 480}, 2: {"finish": 5, "pop": 7, "odds": 20.0, "weight": 470},
                     3: {"finish": None, "pop": None, "odds": None, "weight": None}}, "place": {1: 150}}
     got = sorted(F.settle(lst, res))
-    assert got == [("F55", 1), ("K8", 1)]       # 2番は7番人気で外れる、3番は取消
+    assert got == [("F55", 1)]                  # 2番は7番人気で外れる、3番は取消、K8 は対象外

@@ -9,7 +9,7 @@
   <レースの日付>/<レースコード>/list-<UTC>.json として保存（追加のみ・書き換えない＝発走前の時刻つきの事前記録）。
   読み物用の最新の一覧は docs/data/weekend_v1.json（こちらは毎回置き換える）。
 - Claude の13条件（C01〜C13）の成績は、すでに動いている事前記録 combo_live_v1 が数える（二重に数えない）。
-  ここで数えるのは ChatGPT の条件と K8（前走度外視）だけ。当日の部分は結果ページの確定値（体重・人気・単勝）で決める。
+  ここで数えるのは ChatGPT の条件だけ（K8＝前走度外視は 2026-12-22 ユーザー決定で対象外。C04 とほぼ同じ馬を拾うため）。当日の部分は結果ページの確定値（体重・人気・単勝）で決める。
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ SUMMARY = ROOT / "docs/data/weekend_v1_summary.json"
 CONDS_FILE = HERE / "research_conditions_v1.json"
 JST = timezone(timedelta(hours=9))
 GPT_IDS = ["B01", "B02", "E01", "F55", "F56", "F57", "F58", "F59", "F63", "F72", "F73", "F74", "F75"]
-COUNTED = GPT_IDS + ["K8"]                              # ここで成績を数える条件
+COUNTED = GPT_IDS                                       # ここで成績を数える条件（K8 は対象外）
 START = "2026-12-26"                                   # 最初の対象日（これより前の結果は数えない）
 
 
@@ -75,13 +75,11 @@ def horse_facts(card: dict, h: dict, hd: dict | None, line_of: dict, jid: str | 
             "weight": None, "pop": None, "odds": None, "pre_pop": None, "pre_odds": None}
 
 
-def judge_race(card: dict, html: str, hs: dict, LM, line_of: dict, rix: dict, fdays: dict, pre: dict | None) -> list[dict]:
+def judge_race(card: dict, html: str, hs: dict, LM, line_of: dict, pre: dict | None) -> list[dict]:
     """1レースの全馬 -> 当てはまった条件の行"""
-    from combo_screen_v1.dogaishi import flags
     jids = jockey_ids(html) if html else {}
     code = card["code"]
     b = R.banded(R.card_frame(card, code, hs, LM))
-    fl = flags(b[["date", "horse", "surface", "dist", "klass"]].copy(), hs, rix, fdays)
     live = {c["id"]: c for c in R.CONDS}
     facts = []
     for h in card["horses"]:
@@ -101,9 +99,6 @@ def judge_race(card: dict, html: str, hs: dict, LM, line_of: dict, rix: dict, fd
             c = live[cid]
             needs = c["odds_band"] is not None or any(k["key"] == "pop_band" for k in c["cond"])
             hits.append({"id": cid, "v": "day" if needs else "yes", "prov": None})
-        k8 = bool(fl["r1b"].iloc[i] and fl["r2"].iloc[i] and (fl["p1_any"].iloc[i] or fl["p2_any"].iloc[i]))
-        if k8:
-            hits.append({"id": "K8", "v": "yes", "prov": None})
         now = J.gpt_atoms(f)
         prov = J.gpt_atoms(f, use_prov=True) if pre else {}
         for cid in GPT_IDS:
@@ -146,7 +141,6 @@ def pre_odds(get, code: str, html: str | None = None) -> dict | None:
 
 def run_list(data_dir: Path, run_day: str, get=None, days=None, cards: dict | None = None, now=None, want_pre: bool = True) -> dict:
     from claude_track.fetch_race_inputs_sportnavi import parse_denma_card
-    from combo_screen_v1.dogaishi import front_days, race_index
     from sire_db_v1.debut_common import load_horses
     from sire_db_v1.lineage import lineage_map
     now = now or R.now_utc()
@@ -154,7 +148,6 @@ def run_list(data_dir: Path, run_day: str, get=None, days=None, cards: dict | No
     days = days if days is not None else target_days(get, run_day)
     hs = load_horses(data_dir); LM, _ = lineage_map(hs)
     line_of = json.loads((ROOT / "sire_db_v1/lineage_v1.json").read_text(encoding="utf-8"))["line_of"]
-    rix, fdays = race_index(data_dir), front_days(data_dir)
     last = R.data_last_date(data_dir)
     res = {"run_day": run_day, "captured_at": now.isoformat(timespec="seconds"), "data_last_date": last,
            "days": [], "errors": [], "saved": 0, "races": 0, "pre_odds_races": 0}
@@ -188,7 +181,7 @@ def run_list(data_dir: Path, run_day: str, get=None, days=None, cards: dict | No
                         try_pre = False                     # その日の最初のレースに前日オッズがなければ、その日は取りに行かない
                     else:
                         res["pre_odds_races"] += 1
-                horses = judge_race(card, html, hs, LM, line_of, rix, fdays, pre)
+                horses = judge_race(card, html, hs, LM, line_of, pre)
                 rid = f"{d}-{code[2:4]}-{code[8:10]}"
                 obj = {"schema": "weekend_list_v1", "captured_at": now.isoformat(timespec="seconds"), "race_id": rid, "code": code,
                        "date": d, "start_at": card["start_at"], "venue": R.VENUE_NAME.get(code[2:4]), "race_no": int(code[8:10]),
@@ -243,7 +236,7 @@ def page_json(res: dict) -> dict:
             "days": days, "errors": res["errors"]}
 
 
-# ---------- 週明けの集計（ChatGPT の条件と K8） ----------
+# ---------- 週明けの集計（ChatGPT の条件だけ） ----------
 def latest_lists() -> list[dict]:
     out = []
     for dirp in sorted(RECORDS.glob("*/*")):
@@ -299,8 +292,6 @@ def settle(lst: dict, res: dict) -> list[tuple[str, int]]:
         for cid in GPT_IDS:
             if cid in ids and now[cid] is True:
                 out.append((cid, h["no"]))
-        if "K8" in ids:
-            out.append(("K8", h["no"]))
     return out
 
 
@@ -331,7 +322,7 @@ def run_summary(data_dir: Path) -> dict:
                      "win_roi": round(a["win_pay"] / (100 * n), 4) if n else None,
                      "place_roi": round(a["place_pay"] / (100 * n), 4) if n else None})
     return {"schema": "weekend_v1_summary", "start": START, "races_recorded": len(lists), "races_waiting_result": pending,
-            "note": "Claude の13条件（C01〜C13）の成績は combo_live_v1（事前記録）が数える。ここは ChatGPT の条件と K8 だけ",
+            "note": "Claude の13条件（C01〜C13）の成績は combo_live_v1（事前記録）が数える。ここは ChatGPT の条件だけ（K8 は対象外）",
             "rows": rows}
 
 
