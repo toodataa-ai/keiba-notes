@@ -45,6 +45,10 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 <div class="card"><h2>前走度外視（前走・前2走の凡走に理由がある馬）</h2>
 <p class="sub">凡走＝4着以下かつ勝ち馬と0.5秒以上差。好走＝3着以内か0.3秒以内。①a＝前走が凡走、①b＝前走・前2走とも凡走、②＝3〜5走前に好走、③＝凡走の理由（外回し・出遅れ・馬場・条件）。組み合わせは計算の前に9個に固定（定義：combo_screen_v1/DOGAISHI.md）。<b>最終確認用（2025〜26年）は組み合わせ検証ですでに1回使っていて、ここで2回目</b>。どれも前の走りだけで決まるので、朝の予想で使えます。</p>
 <div id="dgSum"></div><div class="stkw"><table id="dg"></table></div></div>
+<div class="card" id="c08in"><h2>C08（外枠・前走大敗の人気薄）の中での違い（参考）</h2>
+<p class="sub">C08 の該当馬を3つの分け方で2つずつに分け、どちらがより来ているかを見た参考の分析。分け方と線引きは計算の前に固定（combo_screen_v1/c08_inside/README.md）。<b>C08 の定義と事前記録は変えません。</b>単勝 A/E は確定オッズ基準。<b>2025〜26年（最終確認）は C08 を選ぶときにすでに使った期間</b>なので、確かめにはなりません。</p>
+<div id="c08inSum"></div><div class="stkw"><table id="c08inT"></table></div>
+<details style="margin-top:8px"><summary>3つを掛け合わせた8組（全期間・参考。1組の数が少なく、上下が大きい）</summary><div class="stkw"><table id="c08inX"></table></div></details></div>
 <div class="card"><h2>消し候補（3着以内が人気の基準より明らかに少ない条件）</h2>
 <p class="sub">基準＝同じ期間・同じ人気の順位・同じ頭数帯の全馬の3着以内率。確認用の3着以内 A/E の95%の幅の<b>上の端</b>の小さい順。上位20は最終確認用で1回だけ評価。</p>
 <div id="elimSum"></div><div class="stkw"><table id="elim"></table></div></div>
@@ -100,6 +104,16 @@ fetch('data/combo_dogaishi_v1.json',{cache:'no-store'}).then(r=>r.json()).then(G
   $('dg').innerHTML='<tr><th class="c1">id</th><th class="c2">条件</th><th>期間</th><th>出走数</th><th>勝ち</th><th>単勝A/E</th><th>95%の幅</th><th>単勝回収率</th><th>複勝回収率</th><th>人気の基準 勝ちA/E</th><th>人気の基準 3着内A/E</th><th>着別度数</th><th>R1 との差</th><th>判定</th></tr>'+
     G.rows.map(x=>['disc','conf','final'].map((p,i)=>{const v=x[p];return `<tr><td class="c1">${x.id}</td><td class="c2">${x.name}${x.ref?'<br><span class="tag">比べる相手</span>':''}</td><td>${P[p]}</td><td>${v.n}</td><td>${v.wins}</td><td>${f(v.ae)}</td><td>${v.enough?f(v.lo)+'〜'+f(v.hi):'—'}</td><td>${pct(v.roi)}</td><td>${pct(v.place_roi)}</td><td>${f(v.pop_win_ae)}</td><td>${f(v.pop_top3_ae)}</td><td>${dist(v)}</td><td>${x.ref?'—':(x.lift.R1[p]==null?'—':(x.lift.R1[p]>=0?'+':'')+f(x.lift.R1[p]))}</td><td>${i<2?'':(x.continued?'<span class="ok">続いた</span>':x.survived?'残ったが続かず':'残らず')}</td></tr>`}).join('')).join('');
 }).catch(()=>{$('dgSum').textContent='前走度外視のデータを読み込めませんでした。'});
+fetch('data/c08_inside_v1.json',{cache:'no-store'}).then(r=>r.json()).then(Q=>{
+  const P={disc:'発見用',conf:'確認用',final:'最終確認',total:'全期間'};
+  $('c08inSum').innerHTML=`<p>C08 全体：${Q.all.total.n}走 ${Q.all.total.wins}勝（単勝 A/E ${f(Q.all.total.ae)}・単勝回収率 ${pct(Q.all.total.roi)}）。<b>3つの分け方とも「はっきりしない」</b>（判断の目安：来る側が発見用・確認用の両方で A/E が高く、全期間の勝率が2倍以上）。以前の好走と前走の負け方は、むしろ「なし」「2.0秒以上」の側の A/E が高めでした。</p>`+
+    Q.splits.map(x=>`<p style="margin:4px 0"><b>${x.name}</b>：${x.verdict}（勝率の比 ${x.win_rate_ratio_total}）</p>`).join('');
+  const SN={h1:'以前の好走',h2:'前走の負け方',h3:'今回のクラス'};
+  $('c08inT').innerHTML='<tr><th>組</th><th>期間</th><th>走数</th><th>勝ち</th><th>3着内</th><th>単勝A/E</th><th>単勝回収率</th><th>複勝回収率</th></tr>'+
+    Q.splits.map(x=>`<tr><td colspan="8" style="background:#eef2f7;text-align:left"><b>${x.name}</b></td></tr>`+x.rows.map(r=>['disc','conf','final','total'].map(p=>{const v=r[p];return `<tr${p==='total'?' style="font-weight:700"':''}><td style="text-align:left">${SN[x.id]}：${r.group}</td><td>${P[p]}</td><td>${v.n}</td><td>${v.wins??'—'}</td><td>${v.top3??'—'}</td><td>${f(v.ae)}</td><td>${pct(v.roi)}</td><td>${pct(v.place_roi)}</td></tr>`}).join('')).join('')).join('');
+  $('c08inX').innerHTML='<tr><th>以前の好走</th><th>前走の負け方</th><th>今回のクラス</th><th>走数</th><th>勝ち</th><th>単勝A/E</th><th>単勝回収率</th><th>複勝回収率</th></tr>'+
+    Q.cross.map(c=>{const v=c.total;return `<tr><td>${c.h1}</td><td>${c.h2}</td><td>${c.h3}</td><td>${v.n}</td><td>${v.wins??'—'}</td><td>${f(v.ae)}</td><td>${pct(v.roi)}</td><td>${pct(v.place_roi)}</td></tr>`}).join('');
+}).catch(()=>{$('c08inSum').textContent='C08 の中での違いのデータを読み込めませんでした。'});
 </script>
   <script src="../assets/visitor-counter.js?v=20261031-analytics-v1" defer></script>
 </body></html>
