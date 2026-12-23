@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_public_release": "release/jra-site-v1.74-20261223",
-  "current_public_version": "1.74",
+  "current_public_release": "release/jra-site-v1.75-20261223",
+  "current_public_version": "1.75",
   "policy": {
     "snapshot_scope": "successful_production_UI_deploys_only",
     "rollback_scope": "only_verified_release_branches",
@@ -1575,6 +1575,27 @@
       "note": "2026-12-23ユーザー明示承認済み。今週末の研究条件の該当馬：成績欄の説明から K8 を外す：『これまでの記録の成績』の説明文『ここは ChatGPT の条件と K8 だけ』を『ここは ChatGPT の条件だけ』に直す（2026-12-22 ユーザー決定で K8＝前走度外視を金曜の一覧から外したため）。表示の仕組みは変えない。",
       "user_approval_quote": "はい、マージして本番リリースOK",
       "staging_candidate_id": "ui-weekend-conditions-k8-v1",
+      "user_approved": true,
+      "immutable_prediction_source_preserved": true,
+      "presentation_only": true,
+      "staging_identity_not_in_production": true,
+      "new_entry_pages": [],
+      "scope_files": [
+        "docs/weekend-conditions.html"
+      ],
+      "public_http_files_verified": null
+    },
+    {
+      "release_id": "release/jra-site-v1.75-20261223",
+      "branch": "release/jra-site-v1.75-20261223",
+      "commit_sha": "ab0721754d6a92d4776de77b3edb12d6af0dcf7c",
+      "deployed_at": "2026-12-23T17:35:01+09:00",
+      "workflow_run_id": 51287845386,
+      "validation_workflow_run_id": 51287845386,
+      "public_version": "1.75",
+      "note": "2026-12-23ユーザー明示承認済み。今週末の研究条件の該当馬：レースの結果を書き足す：該当馬の行に結果の列（着順・確定の人気と単勝オッズ・単勝/複勝払戻・取消など）を追加。勝った馬・3着内の馬は色付き、消しは『消しどおり／消し失敗』、危険な人気馬は『危険どおり／危険はずれ』、買いは『勝ち／3着内』、当日判定で当てはまらなかったものは『当日は非該当』。過去の週を選ぶボタン、成績欄の説明の直し、Claude の13条件の事前記録（LAB）へのリンクを追加。データは docs/data/weekend_v1.json と docs/data/weekend_archive/。",
+      "user_approval_quote": "よい",
+      "staging_candidate_id": "ui-weekend-results-v1",
       "user_approved": true,
       "immutable_prediction_source_preserved": true,
       "presentation_only": true,
