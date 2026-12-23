@@ -85,13 +85,18 @@ def stats(x: pd.DataFrame, rng=None) -> dict:
     return out
 
 
+def c08_mask(x: pd.DataFrame) -> pd.Series:
+    """C08 の定義そのもの：7〜8枠 × 10番人気以下 × 前走10着以下 × 単勝20〜50倍（確定オッズ）"""
+    return (x["frame"] >= 7) & (x["pop"] >= 10) & (x["prev_finish"] == "10着以下") & (x["odds"] >= 20) & (x["odds"] < 50)
+
+
 def block(x: pd.DataFrame, rng) -> dict:
     o = {p: stats(x[x["period"] == p], rng) for p in PER}
     o["total"] = stats(x)
     o["by_year"] = {int(y): {"n": int(len(g)), "wins": int(g["win"].sum()), "roi": S.r(float(g["ret"].mean())),
                              "place_roi": S.r(float(g["pay"].sum() / 100 / g["pay_ok"].sum())) if g["pay_ok"].sum() else None}
                     for y, g in x.groupby("year")}
-    o["c08_share"] = S.r(float(((x["odds"] >= 20) & (x["odds"] < 50)).mean()), 3) if len(x) else None
+    o["c08_share"] = S.r(float(c08_mask(x).mean()), 3) if len(x) else None
     return o
 
 
