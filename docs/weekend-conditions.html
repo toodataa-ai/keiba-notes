@@ -34,6 +34,18 @@ td.res{white-space:nowrap;font-size:12px;line-height:1.5}td.res b{font-size:13px
 .vd{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:0 4px;margin-left:3px}
 .vd.ok{background:#0f5a28;color:#fff}.vd.ng{background:#a4372b;color:#fff}.vd.hit{background:#b88400;color:#fff}.vd.off{background:#e6e7ea;color:#6d6e75;font-weight:400}
 .chip.offday{opacity:.55}
+button.chip{font:inherit;font-size:12.5px;cursor:pointer;line-height:1.5;text-align:left;white-space:normal;padding:3px 8px;margin:2px 4px 3px 0;border-radius:10px}
+.chip .src{display:inline-block;margin-left:4px}
+.chip .dj{display:inline-block;font-size:10.5px;border:1px dashed currentColor;border-radius:5px;padding:0 3px;margin-left:4px}
+tr.hrow td{border-bottom:0;padding-bottom:2px}
+.stkw table.wk{width:100%}table.wk td.sire{white-space:normal;word-break:break-all}table.wk td.res{white-space:normal}
+button.chip{max-width:100%;box-sizing:border-box}
+tr.crow td{padding-top:0;padding-bottom:9px}
+tr.crow td.chips{position:static;white-space:normal}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;align-items:center;margin:4px 0}
+.legend .vd{margin-left:0}.legend .lg{display:block;width:100%;font-size:12px}
+#pop{position:fixed;left:8px;right:8px;bottom:8px;max-width:560px;margin:0 auto;background:#fff;border:1px solid #cfd2d8;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:12px 14px;font-size:13px;line-height:1.7;z-index:20;display:none}
+#pop b{font-size:14px}#pop .x{float:right;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:#6d6e75}
 .filters{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:8px 0 0}
 @media(max-width:550px){th.c2,td.c2{width:96px;min-width:96px;max-width:96px}}
 </style>
@@ -51,6 +63,10 @@ td.res{white-space:nowrap;font-size:12px;line-height:1.5}td.res b{font-size:13px
 <div class="wk-warn"><b>研究中の条件で、成績を約束するものではありません。馬券の推奨ではありません。</b><br>
 過去のデータを見て見つけた条件を、これからのレースで確かめるための一覧です。条件の多くは<b>まだ検証の途中</b>です（下の「条件の一覧」に状態を書いています）。このサイトの正式な予想（印・買い目）とは別のもので、印・買い目には使っていません。</div>
 <p class="sub" id="gen"></p>
+<div class="wk-box" id="legend"><b>凡例</b>
+<div class="legend"><span class="chip buy">買い</span><span class="chip risk">危険な人気馬</span><span class="chip del">消し</span><span class="chip buy day">点線＝当日判定</span><span class="sub">札をタップすると、条件の中身と過去の成績が出ます</span></div>
+<div class="legend"><span class="lg">買い：<span class="vd hit">勝ち</span> <span class="vd ok">3着内</span></span><span class="lg">消し：<span class="vd ok">消しどおり</span>（3着外） <span class="vd ng">消し失敗</span>（3着内）</span><span class="lg">危険な人気馬：<span class="vd ok">危険どおり</span>（3着外） <span class="vd ng">危険はずれ</span>（3着内）</span></div>
+<div class="legend"><span style="background:#fff6d6;padding:0 5px">勝った馬</span><span style="background:#eef8f1;padding:0 5px">3着内の馬</span><span class="sub">結果が出たあとは、実際に当てはまった札だけを表示（当日判定で外れたものは下のボタンで表示）</span></div></div>
 
 <section aria-labelledby="howTitle">
 <h2 id="howTitle">見方</h2>
@@ -64,6 +80,7 @@ td.res{white-space:nowrap;font-size:12px;line-height:1.5}td.res b{font-size:13px
 <li>Claude の13条件（C01〜C13）の成績は、毎開催日の朝に記録している事前記録で数えています：<a href="lab/combo-screen.html">条件の組み合わせの検証（事前記録）</a></li>
 </ul>
 <div class="filters"><label><input type="checkbox" id="fDay" checked> 当日判定も出す</label>
+<label><input type="checkbox" id="fOff"> 当日判定で外れたものも表示</label>
 <label><input type="checkbox" id="fC" checked> Claude</label><label><input type="checkbox" id="fG" checked> ChatGPT</label></div></div>
 </section>
 
@@ -98,10 +115,11 @@ function verdict(x,c,res){
   if(s.startsWith('消し'))return f<=3?'<span class="vd ng">消し失敗</span>':'<span class="vd ok">消しどおり</span>';
   if(s.startsWith('危険'))return f<=3?'<span class="vd ng">危険はずれ</span>':'<span class="vd ok">危険どおり</span>';
   if(f===1)return'<span class="vd hit">勝ち</span>';if(f<=3)return'<span class="vd ok">3着内</span>';return'';}
+function sideWord(c){return c.side.startsWith('買い')?'買い':c.side.startsWith('危険')?'危険な人気馬':'消し'}
 function chip(x,res){const c=C[x.id];if(!c)return'';
-  let t=x.id+' '+c.side.replace(/（.*/,'');
-  if(x.v==='day'){t+=' 当日判定';if(x.prov===true)t+='（前日オッズで仮判定：当てはまる）';else if(x.prov===false)t+='（前日オッズで仮判定：外れる）';}
-  return `<span class="chip ${cls(c.side)} ${x.v==='day'?'day':''} ${x.v==='day'&&x.final===false?'offday':''}" title="${esc(c.definition)}">${esc(t)} <span class="src">${c.source}</span>${verdict(x,c,res)}</span>`}
+  const off=x.v==='day'&&x.final===false;
+  let dj='';if(x.v==='day'&&!res){dj='<span class="dj">当日判定'+(x.prov===true?'・前日オッズで該当':x.prov===false?'・前日オッズでは外れ':'')+'</span>'}
+  return `<button type="button" class="chip ${cls(c.side)} ${x.v==='day'?'day':''} ${off?'offday':''}" data-id="${esc(x.id)}">${esc(c.short||x.id)}（${sideWord(c)}）<span class="src">${esc(x.id)}・${c.source}</span>${dj}${verdict(x,c,res)}</button>`}
 function resCell(r){if(!r)return'<span class="x">結果待ち</span>';
   if(r.status!=='完走'&&r.status!=='降着')return`<span class="x">${esc(r.status)}</span>`;
   let h=r.finish===1?`<b class="w">1着</b>`:r.finish<=3?`<b class="p">${r.finish}着</b>`:`<b>${r.finish}着</b>`;
@@ -117,16 +135,18 @@ function render(){
   document.getElementById('venueTabs').innerHTML=vs.map(v=>`<button class="${v===curVenue?'on':''}" data-v="${esc(v)}">${esc(v)}</button>`).join('');
   document.querySelectorAll('#venueTabs button').forEach(b=>b.onclick=()=>{curVenue=b.dataset.v;render()});
   const sd=document.getElementById('fDay').checked,sc=document.getElementById('fC').checked,sg=document.getElementById('fG').checked;
-  const keep=x=>(sd||x.v!=='day')&&((C[x.id]||{}).source==='Claude'?sc:sg);
+  const so=document.getElementById('fOff').checked;
+  const keep=x=>(sd||x.v!=='day')&&(so||!(x.v==='day'&&x.final===false))&&((C[x.id]||{}).source==='Claude'?sc:sg);
   let h='';const pend=day.races.filter(r=>r.status!=='ok');
   for(const r of day.races.filter(r=>r.status==='ok'&&r.venue===curVenue).sort((a,b)=>a.race_no-b.race_no)){
     const rows=r.horses.map(x=>({...x,hits:x.hits.filter(keep)})).filter(x=>x.hits.length);
     h+=`<div class="card race"><h3>${esc(r.venue)}${r.race_no}R ${esc(r.race_name||'')} <span class="sub">${esc(r.start_at.slice(11,16))}発走・${esc(r.surface)}${r.distance_m}m・${r.field_size}頭${r.pre_odds?'・前日オッズあり':''}</span></h3>`;
     if(!rows.length){h+='<p class="none">当てはまる馬はいません。</p></div>';continue}
-    const hr=r.has_result;
-    h+=`<div class="stkw"><table><tr><th class="c1">馬番</th><th class="c2">馬名</th>${hr?'<th>結果</th>':''}<th>当てはまった条件</th><th>父</th></tr>`;
+    const hr=r.has_result,ncol=hr?4:3;
+    h+=`<div class="stkw"><table class="wk"><tr><th class="c1">馬番</th><th class="c2">馬名</th>${hr?'<th>結果</th>':''}<th>父</th></tr>`;
     for(const x of rows){const rs=x.result,rc=rs&&rs.finish===1&&rs.status!=='降着'?'win':rs&&rs.finish&&rs.finish<=3?'top3':'';
-      h+=`<tr class="${rc}"><td class="c1">${x.no}</td><td class="c2"><a href="https://sports.yahoo.co.jp/keiba/directory/horse/${esc(x.horse_id)}/" target="_blank" rel="noopener">${esc(x.name)}</a></td>${hr?`<td class="res">${resCell(rs)}</td>`:''}<td class="hits">${x.hits.map(y=>chip(y,rs)).join('')}</td><td class="sire">${esc(x.sire||'')}</td></tr>`}
+      h+=`<tr class="${rc} hrow"><td class="c1">${x.no}</td><td class="c2"><a href="https://sports.yahoo.co.jp/keiba/directory/horse/${esc(x.horse_id)}/" target="_blank" rel="noopener">${esc(x.name)}</a></td>${hr?`<td class="res">${resCell(rs)}</td>`:''}<td class="sire">${esc(x.sire||'')}</td></tr>`;
+      h+=`<tr class="${rc} crow"><td colspan="${ncol}" class="chips">${x.hits.map(y=>chip(y,rs)).join('')}</td></tr>`}
     h+='</table></div></div>'}
   if(pend.length)h+=`<p class="sub">出馬表がまだ出ていないレース：${pend.length}（あとで更新します）</p>`;
   document.getElementById('races').innerHTML=h}
@@ -136,10 +156,13 @@ function show(d){D=d;curDay=0;C={};d.conditions.forEach(c=>C[c.id]=c);
   const W='日月火水木金土';
   document.getElementById('dayTabs').innerHTML=d.days.map((x,i)=>`<button class="${i===0?'on':''}" data-i="${i}">${x.date.slice(5).replace('-','/')}（${W[new Date(x.date+'T12:00:00Z').getUTCDay()]}）</button>`).join('');
   document.querySelectorAll('#dayTabs button').forEach(b=>b.onclick=()=>{curDay=+b.dataset.i;document.querySelectorAll('#dayTabs button').forEach(z=>z.classList.toggle('on',z===b));render()});
-  ['fDay','fC','fG'].forEach(id=>document.getElementById(id).onchange=render);
+  ['fDay','fOff','fC','fG'].forEach(id=>document.getElementById(id).onchange=render);
   let t='<tr><th>番号</th><th>出どころ</th><th>向き</th><th>定義</th><th>検証の状態</th><th>過去の成績</th><th>金曜に分からない情報</th></tr>';
-  for(const c of d.conditions)t+=`<tr><td class="id">${c.id}</td><td>${c.source}</td><td><span class="chip ${cls(c.side)}">${esc(c.side)}</span></td><td>${esc(c.definition)}</td><td class="sub">${esc(c.status)}</td><td class="sub">${esc(c.past)}${c.link?` <a href="${esc(c.link)}">詳しく</a>`:''}</td><td class="sub">${esc((c.needs_day||[]).join('・')||'なし')}</td></tr>`;
+  for(const c of d.conditions)t+=`<tr id="cond-${c.id}"><td class="id">${c.id}<br><span class="sub" style="font-weight:400">${esc(c.short||'')}</span></td><td>${c.source}</td><td><span class="chip ${cls(c.side)}">${esc(c.side)}</span></td><td>${esc(c.definition)}</td><td class="sub">${esc(c.status)}</td><td class="sub">${esc(c.past)}${c.link?` <a href="${esc(c.link)}">詳しく</a>`:''}</td><td class="sub">${esc((c.needs_day||[]).join('・')||'なし')}</td></tr>`;
   document.getElementById('conds').innerHTML=t;render()}
+document.addEventListener('click',e=>{const b=e.target.closest('button.chip');const p=document.getElementById('pop');
+  if(b){const c=C[b.dataset.id];if(!c)return;p.innerHTML=`<button class="x" aria-label="閉じる">×</button><b>${esc(c.short)}（${sideWord(c)}）</b> <span class="sub">${esc(c.id)}・${c.source}</span><br>${esc(c.definition)}<br><span class="sub">検証の状態：${esc(c.status)}</span><br><span class="sub">過去の成績：${esc(c.past)}</span>${(c.needs_day||[]).length?`<br><span class="sub">金曜に分からない情報：${esc(c.needs_day.join('・'))}</span>`:''}`;p.style.display='block';return}
+  if(e.target.closest('#pop .x')||!e.target.closest('#pop'))p.style.display='none'});
 load('data/weekend_v1.json');
 fetch('data/weekend_archive/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(ix=>{if(!ix||!ix.weeks.length)return;
   const el=document.getElementById('weekTabs');const W='日月火水木金土';
@@ -154,5 +177,6 @@ fetch('data/weekend_v1_summary.json',{cache:'no-store'}).then(r=>r.ok?r.json():n
   document.getElementById('sum').innerHTML=t});
 </script>
   <script src="assets/visitor-counter.js?v=20261031-analytics-v1" defer></script>
+<div id="pop" role="dialog" aria-label="条件の説明"></div>
 </body>
 </html>
