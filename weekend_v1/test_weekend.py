@@ -88,3 +88,30 @@ def test_settle_uses_confirmed_values():
                     3: {"finish": None, "pop": None, "odds": None, "weight": None}}, "place": {1: 150}}
     got = sorted(F.settle(lst, res))
     assert got == [("F55", 1)]                  # 2番は7番人気で外れる、3番は取消、K8 は対象外
+
+
+def test_result_status():
+    assert F.result_status("取消", None) == "取消"
+    assert F.result_status("除外", None) == "除外"
+    assert F.result_status("中止", None) == "中止"
+    assert F.result_status("3 (降)", 3) == "降着"
+    assert F.result_status("1", 1) == "完走"
+    assert F.result_status(None, None) == "結果なし"
+
+
+def test_raw_finish_reads_horse_numbers():
+    rec = {"pages": {"result": {"tables": [[["着順", "枠番", "馬番", "馬名"], ["1", "1", "2", "A"], ["取消", "7", "13", "B"], ["3\n(降)", "2", "4", "C"]]]}}}
+    assert F.raw_finish(rec) == {2: "1", 13: "取消", 4: "3 (降)"}
+
+
+def test_archive_keeps_past_week(tmp_path, monkeypatch):
+    import json
+    page = tmp_path / "w.json"
+    page.write_text(json.dumps({"trial": True, "days": [{"date": "2026-12-19", "races": []}, {"date": "2026-12-20", "races": []}]}))
+    monkeypatch.setattr(F, "PAGE", page)
+    monkeypatch.setattr(F, "ARCHIVE", tmp_path / "arc")
+    assert F.archive_page() == "2026-12-19"
+    idx = json.loads((tmp_path / "arc" / "index.json").read_text())
+    assert idx["weeks"][0]["dates"] == ["2026-12-19", "2026-12-20"] and idx["weeks"][0]["trial"] is True
+    assert F.archive_page() == "2026-12-19"          # 同じ週は1つにまとめる
+    assert len(json.loads((tmp_path / "arc" / "index.json").read_text())["weeks"]) == 1
