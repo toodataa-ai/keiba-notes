@@ -21,3 +21,8 @@ def test_hist_uses_only_before(monkeypatch):
     monkeypatch.setattr(A, "load_horses", lambda d: {"h": {"history": hist}})
     c = A.add_hist(pd.DataFrame([{"horse": "h", "date": "2026-06-01"}]), None)
     assert c.loc[0, "prev_frame"] == 2 and c.loc[0, "prev_margin"] == 3.2 and c.loc[0, "bad_streak"] == 2
+
+
+def test_c08_mask_uses_full_definition():
+    x = pd.DataFrame({"frame": [8, 3, 8, 8], "pop": [11, 11, 5, 11], "prev_finish": ["10着以下"] * 3 + ["6〜9着"], "odds": [30.0] * 4})
+    assert list(A.c08_mask(x)) == [True, False, False, False]

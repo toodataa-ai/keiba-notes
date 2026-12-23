@@ -46,6 +46,10 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 <div class="card"><h2>前走度外視（前走・前2走の凡走に理由がある馬）</h2>
 <p class="sub">凡走＝4着以下かつ勝ち馬と0.5秒以上差。好走＝3着以内か0.3秒以内。①a＝前走が凡走、①b＝前走・前2走とも凡走、②＝3〜5走前に好走、③＝凡走の理由（外回し・出遅れ・馬場・条件）。組み合わせは計算の前に9個に固定（定義：combo_screen_v1/DOGAISHI.md）。<b>最終確認用（2025〜26年）は組み合わせ検証ですでに1回使っていて、ここで2回目</b>。どれも前の走りだけで決まるので、朝の予想で使えます。</p>
 <div id="dgSum"></div><div class="stkw"><table id="dg"></table></div></div>
+<div class="card" id="hf"><h2>市場が見落としやすい前走の中身（展開・脚を余した・コースの形）</h2>
+<p class="sub">馬柱の着順だけでは見えない「前走の中身」を、市場が割り引きすぎていないか。7つの仮説 × 人気の帯3つ＝21個を、定義と判定の線を計算の前に固定して（combo_screen_v1/hidden_form/README.md）、<b>2018〜2026年の当てはまる走を全部</b>数えました。2009〜2017年は、手元に全頭そろうレースが無いので除いています。<b>2025〜26年はこれまでの検証で4回使った期間</b>です。判定：全期間で単勝 A/E のブートストラップの下の端が1超え、かつ3つの期間のどれでも単勝 A/E が1以上。</p>
+<div id="hfSum"></div><div class="stkw"><table id="hfT"></table></div>
+<details style="margin-top:8px"><summary>生き残った条件の年ごとの回収率</summary><div id="hfY"></div></details></div>
 <div class="card" id="wd"><h2>前走大敗 × 人気薄 × 斤量3キロ以上減</h2>
 <p class="sub">本命の仮説を1本だけ計算の前に固定（combo_screen_v1/weight_drop/README.md）。今回の斤量は出馬表の値、前走の斤量は馬の履歴の値。<b>2025〜26年は4回目の使用</b>。生き残っても「有望な候補」の扱い。人気を使うので「直前」の条件です。</p>
 <div id="wdSum"></div><div id="wdMain"></div>
@@ -117,6 +121,13 @@ fetch('data/combo_dogaishi_v1.json',{cache:'no-store'}).then(r=>r.json()).then(G
   $('dg').innerHTML='<tr><th class="c1">id</th><th class="c2">条件</th><th>期間</th><th>出走数</th><th>勝ち</th><th>単勝A/E</th><th>95%の幅</th><th>単勝回収率</th><th>複勝回収率</th><th>人気の基準 勝ちA/E</th><th>人気の基準 3着内A/E</th><th>着別度数</th><th>R1 との差</th><th>判定</th></tr>'+
     G.rows.map(x=>['disc','conf','final'].map((p,i)=>{const v=x[p];return `<tr><td class="c1">${x.id}</td><td class="c2">${x.name}${x.ref?'<br><span class="tag">比べる相手</span>':''}</td><td>${P[p]}</td><td>${v.n}</td><td>${v.wins}</td><td>${f(v.ae)}</td><td>${v.enough?f(v.lo)+'〜'+f(v.hi):'—'}</td><td>${pct(v.roi)}</td><td>${pct(v.place_roi)}</td><td>${f(v.pop_win_ae)}</td><td>${f(v.pop_top3_ae)}</td><td>${dist(v)}</td><td>${x.ref?'—':(x.lift.R1[p]==null?'—':(x.lift.R1[p]>=0?'+':'')+f(x.lift.R1[p]))}</td><td>${i<2?'':(x.continued?'<span class="ok">続いた</span>':x.survived?'残ったが続かず':'残らず')}</td></tr>`}).join('')).join('');
 }).catch(()=>{$('dgSum').textContent='前走度外視のデータを読み込めませんでした。'});
+fetch('data/hidden_form_v1.json',{cache:'no-store'}).then(r=>r.json()).then(H=>{
+  const sv=H.cells.filter(c=>c.survived),P=['disc','conf','final'];
+  $('hfSum').innerHTML=`<p>21個のうち、判定の線を越えたのは <b>${sv.length}</b> 個（${sv.map(c=>c.id+'・'+c.band_name).join('／')||'なし'}）。ただし<b>どれも下の端が1をわずかに超えただけ</b>（BH の q 値は ${sv.map(c=>c.q).join('・')}）で、<b>単勝回収率は ${sv.map(c=>pct(c.x.total.roi)).join('・')}</b>。比べる相手（前走の着順の線が同じで中身が無い馬）も A/E が1を少し超えていて、中身による上乗せは小さい（A/E で +0.02〜+0.06）。オッズより効くと言えるほどではありません。</p><p class="sub">前走のレースのページが無い走 ${H.counts.prev_not_in_pages}（2017年以前の前走）を除き、${H.counts.used}走を使用。</p>`;
+  $('hfT').innerHTML='<tr><th>仮説</th><th>前走</th><th>人気の帯</th><th>走数</th><th>勝ち</th><th>単勝A/E</th><th>下の端</th><th>期間ごとのA/E</th><th>単勝</th><th>複勝</th><th>3着内A/E</th><th>比べる相手のA/E</th><th>q</th><th>判定</th></tr>'+
+    H.cells.map(c=>{const t=c.x.total;return `<tr${c.survived?' style="background:#eef8f1"':''}><td style="text-align:left">${c.id} ${c.name}</td><td>${c.prev_finish_from}着以下</td><td>${c.band_name}</td><td>${t.n}</td><td>${t.wins}</td><td>${f(t.ae)}</td><td>${f(t.boot_lo)}</td><td>${P.map(p=>f(c.x[p].ae)).join('／')}</td><td>${pct(t.roi)}</td><td>${pct(t.place_roi)}</td><td>${f(t.top3_ae)}</td><td>${f(c.comp.total.ae)}</td><td>${f(c.q)}</td><td>${c.survived?'<span class="ok">越えた</span>':'—'}</td></tr>`}).join('');
+  $('hfY').innerHTML=sv.map(c=>`<p style="margin:6px 0"><b>${c.id} ${c.name}（${c.prev_finish_from}着以下・${c.band_name}）</b><br>${Object.entries(c.x.by_year).map(([y,b])=>y+'年 '+b.n+'走 単勝'+pct(b.roi)+' 複勝'+pct(b.place_roi)).join('<br>')}<br><span class="sub">C08 にも当てはまる ${Math.round(c.x.c08_share*100)}%</span></p>`).join('');
+}).catch(()=>{$('hfSum').textContent='このデータを読み込めませんでした。'});
 fetch('data/inner_outer_v1.json',{cache:'no-store'}).then(r=>r.json()).then(Q=>{
   const P={disc:'発見用',conf:'確認用',final:'最終確認'},lo=x=>x==null?'—':f(Math.max(0,x));
   const h=Q.main.H1;
