@@ -230,3 +230,17 @@ def test_handoff_only_touches_claude_block():
     assert "途中経過1" not in t2 and "途中経過2" in t2
     assert H.strip_block(t2) == H.strip_block(t1)
     assert H.update("# ChatGPT だけ\n", "x") is None                  # Claude の見出しが無ければ書かない
+
+
+def test_focus_streak_and_weeks():
+    def r(date, code, win, top3=0, pay=0.0, pp=0):
+        return {"date": date, "code": code, "no": 1, "match": ["C08"], "p_m": 0.03, "p_f": 0.03, "win": win,
+                "top3": max(top3, win), "win_pay": pay, "place_pay": pp}
+    rows = [r("2026-12-26", "a", 0), r("2026-12-27", "b", 1, pay=3000, pp=800), r("2026-12-28", "c", 0),
+            r("2027-01-04", "d", 0), r("2027-01-05", "e", 0)]
+    f = S.focus_stats(rows)
+    assert f["last_win_date"] == "2026-12-27" and f["losing_streak"] == 3
+    assert [w["week"] for w in f["weeks"]] == ["2026-12-26", "2027-01-02"]
+    assert f["weeks"][0]["cum_n"] == 3 and f["weeks"][0]["cum_roi"] == 10.0
+    assert f["weeks"][1]["cum_n"] == 5 and f["weeks"][1]["cum_roi"] == 6.0
+    assert S.focus_stats([])["weeks"] == [] and S.focus_stats([])["losing_streak"] == 0

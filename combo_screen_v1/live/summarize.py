@@ -115,6 +115,38 @@ def cond_stats(rows: list[dict], cid: str) -> dict:
             "ae_final_odds": round(w / ef, 4) if ef else None, "races": len({x["code"] for x in s})}
 
 
+FOCUS = "C08"   # ユーザーが注目している条件（2026-12-23）。累計と週ごとの推移を別に出す（判定の手順は変えない）
+
+
+def week_of(date: str) -> str:
+    """その週の土曜日（金曜の一覧と同じ週の区切り。月曜開催は前の土曜の週）"""
+    d = datetime.strptime(date, "%Y-%m-%d").date()
+    return (d - timedelta(days=(d.weekday() - 5) % 7)).isoformat()
+
+
+def focus_stats(rows: list[dict], cid: str = FOCUS) -> dict:
+    s = sorted((x for x in rows if cid in x["match"]), key=lambda x: (x["date"], x["code"], x["no"]))
+    st = cond_stats(rows, cid)
+    last_win = max((x["date"] for x in s if x["win"]), default=None)
+    streak = 0
+    for x in reversed(s):
+        if x["win"]:
+            break
+        streak += 1
+    weeks, cum = [], {"n": 0, "wins": 0, "top3": 0, "win_pay": 0.0, "place_pay": 0.0, "pl_n": 0}
+    for wk in sorted({week_of(x["date"]) for x in s}):
+        ws = [x for x in s if week_of(x["date"]) == wk]
+        cum["n"] += len(ws); cum["wins"] += sum(x["win"] for x in ws); cum["top3"] += sum(x["top3"] for x in ws)
+        cum["win_pay"] += sum(x["win_pay"] for x in ws)
+        pl = [x for x in ws if x["place_pay"] is not None]
+        cum["place_pay"] += sum(x["place_pay"] for x in pl); cum["pl_n"] += len(pl)
+        weeks.append({"week": wk, "n": len(ws), "wins": sum(x["win"] for x in ws), "top3": sum(x["top3"] for x in ws),
+                      "cum_n": cum["n"], "cum_wins": cum["wins"], "cum_top3": cum["top3"],
+                      "cum_roi": round(cum["win_pay"] / (100 * cum["n"]), 4),
+                      "cum_place_roi": round(cum["place_pay"] / (100 * cum["pl_n"]), 4) if cum["pl_n"] else None})
+    return {"id": cid, "stats": st, "last_win_date": last_win, "losing_streak": streak, "weeks": weeks}
+
+
 def verdict(st: dict) -> str:
     if st["lo"] is not None and st["lo"] > 1 and st["p_one"] is not None and st["p_one"] < ALPHA_BONF:
         return "提案（95%の幅の下の端が1超え、かつ13条件ぶんの補正後も有意）"
@@ -144,7 +176,8 @@ def summarize(data_dir: Path, today: str, judg_path: Path = JUDG) -> dict:
     return {"schema": "combo_live_summary_v1", "generated": datetime.now(JST).isoformat(timespec="seconds"), "today": today,
             "first_date": dates[0] if dates else None, "last_date": dates[-1] if dates else None,
             "missing": miss, "deadline": DEADLINE, "alpha_bonferroni": ALPHA_BONF, "new_judgments": new_j,
-            "note": "途中経過は判断に使わない（判定は目標に届いた集計で1回だけ）", "conditions": out}
+            "note": "途中経過は判断に使わない（判定は目標に届いた集計で1回だけ）", "conditions": out,
+            "focus": focus_stats(rows)}
 
 
 def to_md(s: dict) -> str:
