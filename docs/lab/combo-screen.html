@@ -26,7 +26,7 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 .tabs{display:flex;gap:6px;margin:4px 0 6px}.tabs b,.tabs a{padding:6px 12px;border-radius:16px;font-size:12px;border:1px solid #9db8f5}.tabs b{background:#285784;color:#fff}.tabs a{color:#285784;background:#fff;text-decoration:none}
 .ok{color:#0f7a35;font-weight:700}.ng{color:#9a5b20}.mut{color:#8a939e}
 @media(max-width:550px){.wrap{padding:8px 6px}th.c2,td.c2{width:128px;min-width:128px;max-width:128px}}
-#plcFin table.mini th,#plcFin table.mini td,#io table.mini th,#io table.mini td{padding:3px 4px;white-space:normal;min-width:0}
+#plcFin table.mini th,#plcFin table.mini td,#io table.mini th,#io table.mini td,#wd table.mini th,#wd table.mini td{padding:3px 4px;white-space:normal;min-width:0}
 </style></head><body>
 <div class="bar">LAB（研究のみ・予想には使っていません）<a href="index.html">LAB の一覧</a><a href="../index.html">本番サイトへ</a></div>
 <div class="wrap">
@@ -46,6 +46,10 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 <div class="card"><h2>前走度外視（前走・前2走の凡走に理由がある馬）</h2>
 <p class="sub">凡走＝4着以下かつ勝ち馬と0.5秒以上差。好走＝3着以内か0.3秒以内。①a＝前走が凡走、①b＝前走・前2走とも凡走、②＝3〜5走前に好走、③＝凡走の理由（外回し・出遅れ・馬場・条件）。組み合わせは計算の前に9個に固定（定義：combo_screen_v1/DOGAISHI.md）。<b>最終確認用（2025〜26年）は組み合わせ検証ですでに1回使っていて、ここで2回目</b>。どれも前の走りだけで決まるので、朝の予想で使えます。</p>
 <div id="dgSum"></div><div class="stkw"><table id="dg"></table></div></div>
+<div class="card" id="wd"><h2>前走大敗 × 人気薄 × 斤量3キロ以上減</h2>
+<p class="sub">本命の仮説を1本だけ計算の前に固定（combo_screen_v1/weight_drop/README.md）。今回の斤量は出馬表の値、前走の斤量は馬の履歴の値。<b>2025〜26年は4回目の使用</b>。生き残っても「有望な候補」の扱い。人気を使うので「直前」の条件です。</p>
+<div id="wdSum"></div><div id="wdMain"></div>
+<details style="margin-top:8px"><summary>斤量が減った理由ごとの表など（参考。判定には使わない。いくつも見るので偶然よく見えるものが混じります）</summary><div id="wdRef"></div></details></div>
 <div class="card" id="io"><h2>前走は内枠で大敗 → 今回は外枠 × ダート（ChatGPT の考えの検証）</h2>
 <p class="sub">考え：前走の大敗が砂をかぶった・揉まれたせいなら、外枠に替われば一変する（ChatGPT の考えだけを借り、予想・買い目は見ていません）。本命の仮説を1本だけ計算の前に固定し（combo_screen_v1/inner_outer/README.md）、生き残りの判定はそれだけで行いました。前走の枠は、前走の馬番と頭数から JRA の枠の決め方で出しています。<b>2025〜26年は3回目の使用</b>。人気を使うので「直前」の条件です。</p>
 <div id="ioSum"></div><div id="ioMain"></div>
@@ -117,11 +121,16 @@ fetch('data/inner_outer_v1.json',{cache:'no-store'}).then(r=>r.json()).then(Q=>{
   const P={disc:'発見用',conf:'確認用',final:'最終確認'},lo=x=>x==null?'—':f(Math.max(0,x));
   const h=Q.main.H1;
   $('ioSum').innerHTML=`<p><b>生き残りませんでした。</b>単勝 A/E は3つの期間とも1を超えています（${['disc','conf','final'].map(p=>f(h[p].ae)).join('／')}）が、勝ちが少なく（${['disc','conf','final'].map(p=>h[p].wins).join('／')}勝）、95%の幅の下の端が1に届きません。単勝回収率 ${['disc','conf','final'].map(p=>pct(h[p].roi)).join('／')}、複勝回収率 ${['disc','conf','final'].map(p=>pct(h[p].place_roi)).join('／')}。</p><p style="background:#fff8e6;border:1px solid #e3c77f;border-radius:6px;padding:8px 10px"><b>読み方：</b>前走が4〜8枠の馬（比べる相手A）より、3つの期間とも A/E が高く、「内→外」の替わりに少し意味がある可能性はあります。ただし芝（比べる相手B）でも同じくらい高く、ダートの砂かぶりの話だけでは説明できません。C08 と重なるのは1割ほどです。</p>`;
-  const card=(k,v)=>`<div style="border:1px solid ${k==='H1'?'#2f7d4f':'#d9dce2'};border-radius:8px;padding:8px 10px;margin:8px 0"><div style="font-weight:700;margin-bottom:3px">${v.name}</div>
+  const card=(k,v)=>`<div style="border:1px solid ${k==='H1'||k==='H2'?'#2f7d4f':'#d9dce2'};border-radius:8px;padding:8px 10px;margin:8px 0"><div style="font-weight:700;margin-bottom:3px">${v.name}</div>
 <table class="mini" style="width:100%;font-size:12px"><tr><th style="text-align:left">期間</th><th>走数</th><th>勝ち</th><th>単勝A/E</th><th>下の端</th><th>単勝</th><th>複勝</th><th>3着内A/E</th></tr>`+
     ['disc','conf','final'].map(p=>{const x=v[p];return `<tr><td style="text-align:left">${P[p]}</td><td>${x.n}</td><td>${x.wins}</td><td>${f(x.ae)}</td><td>${p==='final'?lo(x.boot_lo):lo(x.lo)}</td><td>${pct(x.roi)}</td><td>${pct(x.place_roi)}</td><td>${f(x.top3_ae)}</td></tr>`}).join('')+
     `</table><div class="sub">着別度数（全期間）${v.total.dist.join('-')}・勝率 ${(v.total.win_rate*100).toFixed(1)}%・C08 にも当てはまる ${Math.round(v.c08_share*100)}%<br>年ごとの単勝回収率：${Object.entries(v.by_year).map(([y,b])=>y.slice(2)+'年 '+pct(b.roi)).join('・')}</div></div>`;
   $('ioMain').innerHTML=['H1','A','B'].map(k=>card(k,Q.main[k])).join('');
+  fetch('data/weight_drop_v1.json',{cache:'no-store'}).then(r=>r.json()).then(W=>{const h=W.main.H2,c=W.counts,sn=W.sensitivity_fill_prev_from_pages;
+    $('wdSum').innerHTML=`<p><b>生き残りませんでした。</b>単勝 A/E ${['disc','conf','final'].map(p=>f(h[p].ae)).join('／')}（勝ち ${['disc','conf','final'].map(p=>h[p].wins).join('／')}）で、95%の幅の下の端が1に届きません。単勝回収率 ${['disc','conf','final'].map(p=>pct(h[p].roi)).join('／')}、複勝回収率 ${['disc','conf','final'].map(p=>pct(h[p].place_roi)).join('／')}。</p><p class="sub">対象（前走10着以下×10番人気以下）${c.rows}走のうち、前走の斤量が履歴に無い ${c.excluded_no_kg}走を除いた（出馬表と結果の値が違った走 ${c.denma_result_differ}）。補足：その分を前走のレースの出馬表で埋めても、本命は単勝 A/E ${['disc','conf','final'].map(p=>f(sn.H2[p].ae)).join('／')}で結論は同じ。</p><p style="background:#fff8e6;border:1px solid #e3c77f;border-radius:6px;padding:8px 10px"><b>読み方：</b>斤量が同じ馬（比べる相手A）や1〜2.5キロ減（B）と比べて、はっきりした差はありません。3キロ以上減の多くは減量騎手（見習い）への乗り替わりです。理由ごとではハンデ戦の分が3つの期間とも A/E 1超え・3着内も人気以上でしたが、数が少なく、判定には使っていません。</p>`;
+    $('wdMain').innerHTML=['H2','A','B'].map(k=>card(k,W.main[k])).join('');
+    $('wdRef').innerHTML=Object.entries(W.ref).map(([k,v])=>card(k,{...v,name:'本命 ＋ '+v.name})).join('');
+  }).catch(()=>{$('wdSum').textContent='このデータを読み込めませんでした。'});
   $('ioRef').innerHTML=Object.entries(Q.ref).map(([k,v])=>card(k,{...v,name:'H1 ＋ '+v.name})).join('');
 }).catch(()=>{$('ioSum').textContent='このデータを読み込めませんでした。'});
 fetch('data/combo_screen_place_v1.json',{cache:'no-store'}).then(r=>r.json()).then(Q=>{
