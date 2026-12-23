@@ -87,7 +87,7 @@ jobs:
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/weekend_v1.json docs/data/weekend_v1_summary.json 2>/dev/null || true
+          for f in docs/data/weekend_v1.json docs/data/weekend_v1_summary.json docs/data/weekend_archive; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet && { echo 'no change'; exit 0; }
           git commit -q -m "金曜の一覧（weekend）：${{ steps.s.outputs.stage }} ${{ steps.s.outputs.date }}"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done

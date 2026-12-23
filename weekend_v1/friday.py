@@ -295,6 +295,94 @@ def settle(lst: dict, res: dict) -> list[tuple[str, int]]:
     return out
 
 
+def raw_finish(rec: dict) -> dict:
+    """結果ページの着順の欄の文字（取消・除外・中止・失格・降着も） -> {馬番: 文字}"""
+    t = next((t for t in rec["pages"]["result"].get("tables") or [] if t and t[0] and t[0][0] == "着順"), None)
+    if not t:
+        return {}
+    head = t[0]
+    i_no = next((i for i, h in enumerate(head) if h.startswith("馬番")), None)
+    out = {}
+    for r in t[1:]:
+        if i_no is None or len(r) <= i_no or not r[i_no].strip().isdigit():
+            continue
+        out[int(r[i_no])] = re.sub(r"\s+", " ", r[0]).strip()
+    return out
+
+
+def result_status(raw: str | None, finish) -> str:
+    if raw is None:
+        return "結果なし"
+    for k in ("取消", "除外", "中止", "失格"):
+        if k in raw:
+            return k
+    if "降" in raw:
+        return "降着"
+    return "完走" if finish is not None else (raw or "結果なし")
+
+
+def final_hits(code: str, rows: dict, place: dict) -> set | None:
+    """発走前の記録（非公開）と確定値から、当日判定の条件が実際に当てはまった (条件, 馬番) の集合。記録がなければ None。
+    ChatGPT の条件は確定の体重・人気・単勝、Claude の条件は確定の単勝・人気（事前記録 combo_live は朝のオッズが基準なので、ここは参考）"""
+    ps = sorted((RECORDS).glob(f"*/{code}/list-*.json"))
+    if not ps:
+        return None
+    lst = json.loads(ps[0].read_text(encoding="utf-8"))
+    out = set(settle(lst, {"rows": rows, "place": place}))
+    for h in lst["horses"]:
+        r = rows.get(h["no"])
+        if not r or r.get("odds") is None:
+            continue
+        for x in h["hits"]:
+            if x["id"].startswith("C") and x["id"] in R.odds_match([x["id"]], r["odds"], r.get("pop")):
+                out.add((x["id"], h["no"]))
+    return out
+
+
+def add_results(page: dict, data_dir: Path) -> int:
+    """読み物のデータの該当馬に、公開の結果（着順・確定単勝オッズ・人気・単勝払戻・複勝払戻・取消など）を書き足す。
+    書き足した馬の数を返す。結果がまだのレースはそのまま"""
+    from combo_screen_v1.table import place_payouts
+    from trends_v1.parse import parse_race
+    codes = {r["code"] for d in page["days"] for r in d["races"] if r.get("status") == "ok"}
+    found = {}
+    for y in sorted({"20" + c[:2] for c in codes}):
+        p = data_dir / "race_pages" / f"{y}.jsonl"
+        if not p.exists():
+            continue
+        with p.open(encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                rec = json.loads(line)
+                if rec.get("code") in codes:
+                    found[rec["code"]] = rec
+    n = 0
+    for d in page["days"]:
+        for r in d["races"]:
+            rec = found.get(r.get("code"))
+            if rec is None or r.get("status") != "ok":
+                continue
+            pr = parse_race(rec)
+            rows = {x["no"]: x for x in pr[1] if x["no"] is not None} if pr else {}
+            raws = raw_finish(rec)
+            place = place_payouts(rec) or {}
+            final = final_hits(r["code"], rows, place)
+            for h in r["horses"]:
+                for x_hit in h["hits"]:
+                    if x_hit["v"] == "day":                  # 当日判定：確定した体重・人気・オッズで当てはまったか（None＝記録なし）
+                        x_hit["final"] = None if final is None else (x_hit["id"], h["no"]) in final
+                x = rows.get(h["no"]) or {}
+                fin = x.get("finish")
+                st = result_status(raws.get(h["no"]), fin)
+                h["result"] = {"finish": fin, "status": st, "raw": raws.get(h["no"]), "pop": x.get("pop"), "odds": x.get("odds"),
+                               "win_pay": int(round(x["odds"] * 100)) if fin == 1 and x.get("odds") else 0,
+                               "place_pay": int(place.get(h["no"], 0)) if fin in (1, 2, 3) else 0}
+                n += 1
+            r["has_result"] = True
+    return n
+
+
 def run_summary(data_dir: Path) -> dict:
     lists = latest_lists()
     resd = load_results(data_dir, {x["code"] for x in lists})
@@ -322,8 +410,31 @@ def run_summary(data_dir: Path) -> dict:
                      "win_roi": round(a["win_pay"] / (100 * n), 4) if n else None,
                      "place_roi": round(a["place_pay"] / (100 * n), 4) if n else None})
     return {"schema": "weekend_v1_summary", "start": START, "races_recorded": len(lists), "races_waiting_result": pending,
-            "note": "Claude の13条件（C01〜C13）の成績は combo_live_v1（事前記録）が数える。ここは ChatGPT の条件だけ（K8 は対象外）",
+            "note": "ChatGPT の条件だけ（Claude の13条件は事前記録 combo_live が数える）",
             "rows": rows}
+
+
+ARCHIVE = ROOT / "docs/data/weekend_archive"
+
+
+def archive_page() -> str | None:
+    """新しい一覧で置き換える前に、今の読み物のデータ（結果つき）を週ごとに残す：weekend_archive/<最初の対象日>.json と index.json"""
+    if not PAGE.exists():
+        return None
+    page = json.loads(PAGE.read_text(encoding="utf-8"))
+    if not page.get("days"):
+        return None
+    first = page["days"][0]["date"]
+    ARCHIVE.mkdir(parents=True, exist_ok=True)
+    (ARCHIVE / f"{first}.json").write_text(json.dumps(page, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    idx_p = ARCHIVE / "index.json"
+    idx = json.loads(idx_p.read_text(encoding="utf-8")) if idx_p.exists() else {"weeks": []}
+    idx["weeks"] = [w for w in idx["weeks"] if w["first"] != first]
+    idx["weeks"].append({"first": first, "dates": [d["date"] for d in page["days"]], "trial": bool(page.get("trial")),
+                         "file": f"{first}.json"})
+    idx["weeks"].sort(key=lambda w: w["first"], reverse=True)
+    idx_p.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return first
 
 
 def main(argv=None) -> int:
@@ -338,6 +449,7 @@ def main(argv=None) -> int:
     data = Path(a.data)
     if a.stage == "list":
         res = run_list(data, run_day, want_pre=not a.no_pre_odds)
+        archive_page()
         PAGE.parent.mkdir(parents=True, exist_ok=True)
         PAGE.write_text(json.dumps(page_json(res), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         n_hit = sum(len(r.get("horses", [])) for d in res["days"] for r in d["races"])
@@ -349,6 +461,11 @@ def main(argv=None) -> int:
     else:
         s = run_summary(data)
         SUMMARY.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        if PAGE.exists():                                   # 読み物の該当馬に公開の結果を書き足す
+            page = json.loads(PAGE.read_text(encoding="utf-8"))
+            k = add_results(page, data)
+            PAGE.write_text(json.dumps(page, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            print(f"results_added={k}")
         print(json.dumps(s, ensure_ascii=False)[:2000])
         summ = {"stage": "summary", "date": run_day, "errors": []}
     if a.out:
