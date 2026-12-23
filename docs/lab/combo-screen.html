@@ -26,6 +26,7 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 .tabs{display:flex;gap:6px;margin:4px 0 6px}.tabs b,.tabs a{padding:6px 12px;border-radius:16px;font-size:12px;border:1px solid #9db8f5}.tabs b{background:#285784;color:#fff}.tabs a{color:#285784;background:#fff;text-decoration:none}
 .ok{color:#0f7a35;font-weight:700}.ng{color:#9a5b20}.mut{color:#8a939e}
 @media(max-width:550px){.wrap{padding:8px 6px}th.c2,td.c2{width:128px;min-width:128px;max-width:128px}}
+#plcFin table.mini th,#plcFin table.mini td{padding:3px 4px;white-space:normal;min-width:0}
 </style></head><body>
 <div class="bar">LAB（研究のみ・予想には使っていません）<a href="index.html">LAB の一覧</a><a href="../index.html">本番サイトへ</a></div>
 <div class="wrap">
@@ -45,6 +46,10 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 <div class="card"><h2>前走度外視（前走・前2走の凡走に理由がある馬）</h2>
 <p class="sub">凡走＝4着以下かつ勝ち馬と0.5秒以上差。好走＝3着以内か0.3秒以内。①a＝前走が凡走、①b＝前走・前2走とも凡走、②＝3〜5走前に好走、③＝凡走の理由（外回し・出遅れ・馬場・条件）。組み合わせは計算の前に9個に固定（定義：combo_screen_v1/DOGAISHI.md）。<b>最終確認用（2025〜26年）は組み合わせ検証ですでに1回使っていて、ここで2回目</b>。どれも前の走りだけで決まるので、朝の予想で使えます。</p>
 <div id="dgSum"></div><div class="stkw"><table id="dg"></table></div></div>
+<div class="card" id="plc"><h2>複勝版：3着以内に人気以上に来て、複勝の回収率も高い条件</h2>
+<p class="sub">上の組み合わせ検証は単勝の A/E で選んでいて、残った条件の複勝回収率は3つの期間すべてで100%を超えたものがありませんでした。ここでは<b>3着内の A/E（人気の基準＝同じ期間×確定人気の順位×頭数帯の3着内率）</b>で探し、<b>複勝回収率100%以上</b>を生き残りの条件に加えました。人気の帯（全馬・1〜3・4〜6・7〜9・10番人気以下）ごとに別々に探しています。決め方は計算の前に固定（combo_screen_v1/PLACE.md）。<b>2025〜26年（最終確認）は単勝の探索ですでに使った期間で、ここで2回目の使用</b>です。人気の帯で探した条件はすべて「直前」（朝のオッズで確かめる必要があります）。</p>
+<div id="plcSum"></div><div class="stkw"><table id="plcBand"></table></div>
+<h3 style="margin:14px 0 4px;font-size:15px">最終確認で評価した条件（確認用で残ったもの）</h3><div id="plcFin"></div></div>
 <div class="card" id="c08in"><h2>C08（外枠・前走大敗の人気薄）の中での違い（参考）</h2>
 <p class="sub">C08 の該当馬を3つの分け方で2つずつに分け、どちらがより来ているかを見た参考の分析。分け方と線引きは計算の前に固定（combo_screen_v1/c08_inside/README.md）。<b>C08 の定義と事前記録は変えません。</b>単勝 A/E は確定オッズ基準。<b>2025〜26年（最終確認）は C08 を選ぶときにすでに使った期間</b>なので、確かめにはなりません。</p>
 <div id="c08inSum"></div><div class="stkw"><table id="c08inT"></table></div>
@@ -104,6 +109,19 @@ fetch('data/combo_dogaishi_v1.json',{cache:'no-store'}).then(r=>r.json()).then(G
   $('dg').innerHTML='<tr><th class="c1">id</th><th class="c2">条件</th><th>期間</th><th>出走数</th><th>勝ち</th><th>単勝A/E</th><th>95%の幅</th><th>単勝回収率</th><th>複勝回収率</th><th>人気の基準 勝ちA/E</th><th>人気の基準 3着内A/E</th><th>着別度数</th><th>R1 との差</th><th>判定</th></tr>'+
     G.rows.map(x=>['disc','conf','final'].map((p,i)=>{const v=x[p];return `<tr><td class="c1">${x.id}</td><td class="c2">${x.name}${x.ref?'<br><span class="tag">比べる相手</span>':''}</td><td>${P[p]}</td><td>${v.n}</td><td>${v.wins}</td><td>${f(v.ae)}</td><td>${v.enough?f(v.lo)+'〜'+f(v.hi):'—'}</td><td>${pct(v.roi)}</td><td>${pct(v.place_roi)}</td><td>${f(v.pop_win_ae)}</td><td>${f(v.pop_top3_ae)}</td><td>${dist(v)}</td><td>${x.ref?'—':(x.lift.R1[p]==null?'—':(x.lift.R1[p]>=0?'+':'')+f(x.lift.R1[p]))}</td><td>${i<2?'':(x.continued?'<span class="ok">続いた</span>':x.survived?'残ったが続かず':'残らず')}</td></tr>`}).join('')).join('');
 }).catch(()=>{$('dgSum').textContent='前走度外視のデータを読み込めませんでした。'});
+fetch('data/combo_screen_place_v1.json',{cache:'no-store'}).then(r=>r.json()).then(Q=>{
+  const B=Object.values(Q.bands),sv=B.flatMap(b=>b.survivors.map(x=>({b,x})));
+  $('plcSum').innerHTML=`<p>生き残りは <b>${sv.length}</b> 個（${[...new Set(sv.map(o=>o.b.name))].join('・')||'なし'}）。どれも「直前」の条件です。</p><p style="background:#fff8e6;border:1px solid #e3c77f;border-radius:6px;padding:8px 10px"><b>読み方：</b>人気の基準より3着内に多く来る条件はたくさんあります（確認用で下の端が1を超えたものが帯ごとに数百）。ただし控除があるので、<b>複勝回収率100%以上まで続くものはわずか</b>です。全馬・1〜3番人気・4〜6番人気では、確認用で100%を超えた条件はほぼありませんでした。</p>`;
+  $('plcBand').innerHTML='<tr><th>人気の帯</th><th>発見用で見つけた</th><th>確認用で評価</th><th>確認用で下の端>1</th><th>偶然の見込み</th><th>BH q<0.10</th><th>確認用で残った（複勝100%以上も）</th><th>最終確認で評価</th><th>生き残り</th><th>帯全体の複勝回収率（3期間）</th></tr>'+
+    B.map(b=>{const s=b.summary;return `<tr><td>${b.name}</td><td>${s.found}</td><td>${s.conf_evaluated}</td><td>${s.conf_lo_gt1}</td><td>${s.chance_expected}</td><td>${s.bh_q10}</td><td>${s.conf_passed}</td><td>${s.final_evaluated}</td><td><b>${s.final_continued}</b></td><td>${['disc','conf','final'].map(p=>pct(b.base[p].place_roi)).join('／')}</td></tr>`}).join('');
+  const P={disc:'発見用',conf:'確認用',final:'最終確認'};
+  $('plcFin').innerHTML=B.flatMap(b=>b.final_list.map(x=>`<div style="border:1px solid ${x.final.continued?'#2f7d4f':'#d9dce2'};background:${x.final.continued?'#f4fbf6':'#fff'};border-radius:8px;padding:8px 10px;margin:8px 0">
+<div>${x.final.continued?'<span class="ok">生き残り</span> ':'<span class="sub">続かず</span> '}<span class="sub">${b.name}</span>${x.chokuzen?' <span class="tag">直前</span>':''}</div>
+<div style="font-weight:700;margin:3px 0">${x.cond.map(c=>c.f+'='+(c.f==='性別'&&c.v==='ん'?'せん馬':c.v)).join(' × ')}</div>
+<table class="mini" style="width:100%;font-size:12px"><tr><th style="text-align:left">期間</th><th>走数</th><th>3着内A/E</th><th>複勝</th><th>単勝A/E</th><th>単勝</th></tr>`+
+    ['disc','conf','final'].map(p=>{const v=x[p];return `<tr><td style="text-align:left">${P[p]}</td><td>${v.n}</td><td>${f(v.ae)}</td><td><b>${pct(v.place_roi)}</b></td><td>${f(v.win_ae)}</td><td>${pct(v.roi)}</td></tr>`}).join('')+
+    `</table><div class="sub">最終確認の3着内A/Eの95%の幅：${x.final.lo!=null?f(x.final.lo)+'〜'+f(x.final.hi):'—'}／C01〜C13との重なり：${x.overlap_c01_c13?Math.round(x.overlap_c01_c13.share*100)+'%（'+x.overlap_c01_c13.in_c+'／'+x.overlap_c01_c13.n+'走）':'—'}</div></div>`)).join('');
+}).catch(()=>{$('plcSum').textContent='複勝版のデータを読み込めませんでした。'});
 fetch('data/c08_inside_v1.json',{cache:'no-store'}).then(r=>r.json()).then(Q=>{
   const P={disc:'発見用',conf:'確認用',final:'最終確認',total:'全期間'};
   $('c08inSum').innerHTML=`<p>C08 全体：${Q.all.total.n}走 ${Q.all.total.wins}勝（単勝 A/E ${f(Q.all.total.ae)}・単勝回収率 ${pct(Q.all.total.roi)}）。<b>3つの分け方とも「はっきりしない」</b>（判断の目安：来る側が発見用・確認用の両方で A/E が高く、全期間の勝率が2倍以上）。以前の好走と前走の負け方は、むしろ「なし」「2.0秒以上」の側の A/E が高めでした。</p>`+
