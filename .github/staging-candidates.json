@@ -1,5 +1,16 @@
 {
   "schema_version": 1,
   "how_it_works": "STAGING shows production pages, except pages listed here, which show the candidate source instead. Candidate sources are kept in production form under .github/staging-candidates/<same path as docs/>. After explicit user approval, .github/workflows/jra-ui-promote-v1.yml copies them byte-for-byte into docs/ and removes the entry.",
-  "candidates": []
+  "candidates": [
+    {
+      "id": "ui-weekend-chips-v1",
+      "title": "今週末の研究条件の該当馬：当てはまった条件をぱっと見て分かるように",
+      "pages": [
+        "weekend-conditions.html"
+      ],
+      "assets": [],
+      "status": "awaiting_user_approval",
+      "summary": "条件の札を記号（C03 など）から短い言葉（例：ダート×シアトルスルー系（買い））に変え、記号と出どころは小さく添える。札をタップすると定義・検証の状態・過去の成績が出る。札は馬の行の下に横幅いっぱいで並べ、途中で切れない。結果が出たあとは当日判定で外れた札を隠す（ボタンで表示）。ページの上に凡例。短い名前は weekend_v1/research_conditions_v1.json の short（定義は変えない）。"
+    }
+  ]
 }

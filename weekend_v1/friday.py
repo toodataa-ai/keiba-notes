@@ -232,7 +232,7 @@ def page_json(res: dict) -> dict:
         days.append({"date": d["date"], "races": races})
     return {"schema": "weekend_v1_page", "note": "研究中の条件で、成績を約束するものではない。馬券の推奨ではない",
             "run_day": res["run_day"], "trial": res["run_day"] < "2026-12-25", "captured_at": res["captured_at"], "data_last_date": res["data_last_date"],
-            "conditions": [{k: c.get(k) for k in ("id", "source", "side", "group", "definition", "status", "past", "needs_day", "link")} for c in cs],
+            "conditions": [{k: c.get(k) for k in ("id", "short", "source", "side", "group", "definition", "status", "past", "needs_day", "link")} for c in cs],
             "days": days, "errors": res["errors"]}
 
 

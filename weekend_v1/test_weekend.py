@@ -115,3 +115,11 @@ def test_archive_keeps_past_week(tmp_path, monkeypatch):
     assert idx["weeks"][0]["dates"] == ["2026-12-19", "2026-12-20"] and idx["weeks"][0]["trial"] is True
     assert F.archive_page() == "2026-12-19"          # 同じ週は1つにまとめる
     assert len(json.loads((tmp_path / "arc" / "index.json").read_text())["weeks"]) == 1
+
+
+def test_every_condition_has_short_name():
+    import json
+    cs = json.loads(F.CONDS_FILE.read_text(encoding="utf-8"))["conditions"]
+    assert len(cs) == 26
+    for c in cs:
+        assert c.get("short") and len(c["short"]) <= 20, c["id"]

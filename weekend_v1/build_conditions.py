@@ -75,6 +75,21 @@ GPT_RULES = [
 ]
 
 
+# 一覧の札に出す短い名前（定義は変えない。読み物で「何に当てはまったか」をぱっと見て分かるように。2026-12-23）
+SHORT = {
+    "C01": "未勝利・前走6〜9着・中4〜8週", "C02": "2勝クラスの3歳", "C03": "ダート×シアトルスルー系",
+    "C04": "前走6〜9着・中4〜8週", "C05": "中距離・開催中盤の20〜50倍", "C06": "中距離・3歳・開催中盤の20〜50倍",
+    "C07": "中距離・4〜9戦の20〜50倍", "C08": "外枠・前走大敗の人気薄", "C09": "ダート・開催中盤のシアトル系穴",
+    "C10": "中4〜8週・同芝ダのシアトル系穴", "C11": "ダート・中4〜8週のシアトル系穴", "C12": "開催中盤のシアトル系穴",
+    "C13": "中4〜8週のシアトル系穴",
+    "B01": "大型馬（521kg〜）の50〜100倍", "B02": "芝→ダの上位人気・サドラー系", "E01": "芝→ダで凡走歴の2〜3番人気",
+    "F55": "芝→ダの上位人気", "F56": "芝→ダ1401〜1800mの上位人気", "F57": "芝→ダ・斤量ほぼ同じの上位人気",
+    "F58": "芝→ダ・同じ距離の上位人気", "F59": "芝→ダの3歳の上位人気", "F63": "小型馬（〜439kg）の芝→ダ",
+    "F72": "半年休み・乗替りの人気薄", "F73": "カナロア産駒の距離短縮・上位人気", "F74": "半年休み明けの上位人気",
+    "F75": "2歳の連闘の人気薄",
+}
+
+
 def build() -> dict:
     live = json.loads((ROOT / "combo_screen_v1/live/conditions_v1.json").read_text(encoding="utf-8"))["conditions"]
     out = []
@@ -94,6 +109,8 @@ def build() -> dict:
     for g in GPT:
         out.append({**{k: g[k] for k in ("id", "side", "group", "definition", "past", "needs_day")},
                     "source": "ChatGPT", "status": GPT_STATUS, "link": None, "spec": {"kind": "gpt", "id": g["id"]}})
+    for c in out:
+        c["short"] = SHORT[c["id"]]
     return {"schema": "research_conditions_v1", "note": "研究中の条件。成績を約束するものではなく、馬券の推奨ではない",
             "sources": {"Claude": "keiba-notes combo_screen_v1（README.md で事前登録）", "ChatGPT": GPT_SRC},
             "chatgpt_rules": GPT_RULES, "conditions": out}
