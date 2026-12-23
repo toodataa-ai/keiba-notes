@@ -15,7 +15,7 @@ git diff --cached --quiet || git commit -q -m "$msg"
 ok=0
 for i in 1 2 3 4 5; do
   git fetch -q origin main
-  if git rebase -q origin/main; then
+  if git rebase -q --autostash origin/main; then
     python3 tools/merge_refresh_log_v1.py "$mine" "$LOG" "$ids" $top
     logc=0
     git add -- "$LOG"
