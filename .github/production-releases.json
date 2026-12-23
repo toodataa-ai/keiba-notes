@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_public_release": "release/jra-site-v1.76-20261224",
-  "current_public_version": "1.76",
+  "current_public_release": "release/jra-site-v1.77-20261224",
+  "current_public_version": "1.77",
   "policy": {
     "snapshot_scope": "successful_production_UI_deploys_only",
     "rollback_scope": "only_verified_release_branches",
@@ -1617,6 +1617,27 @@
       "note": "2026-12-24ユーザー明示承認済み。今週末の研究条件の該当馬：当てはまった条件をぱっと見て分かるように：条件の札を記号（C03 など）から短い言葉（例：ダート×シアトルスルー系（買い））に変え、記号と出どころは小さく添える。札をタップすると定義・検証の状態・過去の成績が出る。札は馬の行の下に横幅いっぱいで並べ、途中で切れない。結果が出たあとは当日判定で外れた札を隠す（ボタンで表示）。ページの上に凡例。短い名前は weekend_v1/research_conditions_v1.json の short（定義は変えない）。",
       "user_approval_quote": "よい",
       "staging_candidate_id": "ui-weekend-chips-v1",
+      "user_approved": true,
+      "immutable_prediction_source_preserved": true,
+      "presentation_only": true,
+      "staging_identity_not_in_production": true,
+      "new_entry_pages": [],
+      "scope_files": [
+        "docs/weekend-conditions.html"
+      ],
+      "public_http_files_verified": null
+    },
+    {
+      "release_id": "release/jra-site-v1.77-20261224",
+      "branch": "release/jra-site-v1.77-20261224",
+      "commit_sha": "6dd070f9f1785c5d1fd1e920ff50a643f8b03d51",
+      "deployed_at": "2026-12-24T00:21:54+09:00",
+      "workflow_run_id": 51367528600,
+      "validation_workflow_run_id": 51367528600,
+      "public_version": "1.77",
+      "note": "2026-12-24ユーザー明示承認済み。今週末の研究条件の該当馬：注目の条件 C08（外枠・前走大敗の人気薄）の累計を目立たせる：凡例の上に「注目の条件」の枠。定義・過去の検証（発見用・確認用・最終確認）・2026-12-26 からの事前記録の累計（走数・勝ち・3着内・単勝／複勝回収率・A/E・最後に勝った日・今の連敗・週ごとの推移）・この週の候補（結果のあとは当てはまった馬だけ）・【試し】12/19・20（累計に含めない）・注意書き。累計は combo_screen_v1/live/summarize.py の focus（docs/lab/data/combo_live_v1.json、馬名なし）。",
+      "user_approval_quote": "よい",
+      "staging_candidate_id": "ui-weekend-c08-focus-v1",
       "user_approved": true,
       "immutable_prediction_source_preserved": true,
       "presentation_only": true,
