@@ -46,6 +46,13 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 <div class="card"><h2>前走度外視（前走・前2走の凡走に理由がある馬）</h2>
 <p class="sub">凡走＝4着以下かつ勝ち馬と0.5秒以上差。好走＝3着以内か0.3秒以内。①a＝前走が凡走、①b＝前走・前2走とも凡走、②＝3〜5走前に好走、③＝凡走の理由（外回し・出遅れ・馬場・条件）。組み合わせは計算の前に9個に固定（定義：combo_screen_v1/DOGAISHI.md）。<b>最終確認用（2025〜26年）は組み合わせ検証ですでに1回使っていて、ここで2回目</b>。どれも前の走りだけで決まるので、朝の予想で使えます。</p>
 <div id="dgSum"></div><div class="stkw"><table id="dg"></table></div></div>
+<div class="card" id="ar"><h2>有馬記念に似たレースの傾向（参考）</h2>
+<p class="sub">有馬記念は2018年以降で8回しかないので、<b>中山・芝2200m以上・3勝クラス〜重賞</b>に広げて、8つの仮説を調べました。定義と判定の線は計算の前に固定（combo_screen_v1/arima_like/README.md）。判定：全期間でブートストラップの下の端が1超え、かつ3つの期間とも単勝 A/E が1以上。データは2026-12-20まで。</p>
+<div id="arSum"></div><div class="stkw"><table id="arT"></table></div>
+<details style="margin-top:8px"><summary>参考：全クラス・有馬記念だけ（判定に使わない）</summary><div id="arRef"></div></details>
+<h3 style="margin-top:14px">今年の有馬記念（12/27）の出走馬への当てはめ</h3>
+<p class="sub">結果を見る前の記録です。Claude の条件は 12/25 の金曜の一覧（発走前）のとおりで、人気・オッズを使う条件は「候補」。<b>判定の線を越えた仮説は無いので、ここに当てはまることは「傾向に合う」という意味ではありません。</b></p>
+<div class="stkw"><table id="arE"></table></div></div>
 <div class="card" id="hf"><h2>市場が見落としやすい前走の中身（展開・脚を余した・コースの形）</h2>
 <p class="sub">馬柱の着順だけでは見えない「前走の中身」を、市場が割り引きすぎていないか。7つの仮説 × 人気の帯3つ＝21個を、定義と判定の線を計算の前に固定して（combo_screen_v1/hidden_form/README.md）、<b>2018〜2026年の当てはまる走を全部</b>数えました。2009〜2017年は、手元に全頭そろうレースが無いので除いています。<b>2025〜26年はこれまでの検証で4回使った期間</b>です。判定：全期間で単勝 A/E のブートストラップの下の端が1超え、かつ3つの期間のどれでも単勝 A/E が1以上。</p>
 <div id="hfSum"></div><div class="stkw"><table id="hfT"></table></div>
@@ -121,6 +128,15 @@ fetch('data/combo_dogaishi_v1.json',{cache:'no-store'}).then(r=>r.json()).then(G
   $('dg').innerHTML='<tr><th class="c1">id</th><th class="c2">条件</th><th>期間</th><th>出走数</th><th>勝ち</th><th>単勝A/E</th><th>95%の幅</th><th>単勝回収率</th><th>複勝回収率</th><th>人気の基準 勝ちA/E</th><th>人気の基準 3着内A/E</th><th>着別度数</th><th>R1 との差</th><th>判定</th></tr>'+
     G.rows.map(x=>['disc','conf','final'].map((p,i)=>{const v=x[p];return `<tr><td class="c1">${x.id}</td><td class="c2">${x.name}${x.ref?'<br><span class="tag">比べる相手</span>':''}</td><td>${P[p]}</td><td>${v.n}</td><td>${v.wins}</td><td>${f(v.ae)}</td><td>${v.enough?f(v.lo)+'〜'+f(v.hi):'—'}</td><td>${pct(v.roi)}</td><td>${pct(v.place_roi)}</td><td>${f(v.pop_win_ae)}</td><td>${f(v.pop_top3_ae)}</td><td>${dist(v)}</td><td>${x.ref?'—':(x.lift.R1[p]==null?'—':(x.lift.R1[p]>=0?'+':'')+f(x.lift.R1[p]))}</td><td>${i<2?'':(x.continued?'<span class="ok">続いた</span>':x.survived?'残ったが続かず':'残らず')}</td></tr>`}).join('')).join('');
 }).catch(()=>{$('dgSum').textContent='前走度外視のデータを読み込めませんでした。'});
+fetch('data/arima_like_v1.json',{cache:'no-store'}).then(r=>r.json()).then(A=>{
+  const m=A.main,P=['disc','conf','final'],sv=m.cells.filter(c=>c.survived);
+  $('arSum').innerHTML=`<p>対象は <b>${m.n_races}レース・${m.n_runs}走</b>（3勝クラス ${m.by_klass['3勝']}・オープン／重賞 ${m.by_klass['OP・重賞']}レース）。全体の単勝 A/E は ${f(m.base.ae)}、単勝回収率 ${pct(m.base.roi)}。</p><p><b>${sv.length?sv.length+'個が判定の線を越えました。':'判定の線を越えた仮説はありません。'}</b>いちばん強いのは「前走で先行」（A/E ${f(m.cells.find(c=>c.id==='Hd').x.total.ae)}、下の端 ${f(m.cells.find(c=>c.id==='Hd').x.total.boot_lo)}、単勝回収率 ${pct(m.cells.find(c=>c.id==='Hd').x.total.roi)}）ですが、数が少なく線は越えません。「傾向が見つかった」とは言えません。</p>`;
+  $('arT').innerHTML='<tr><th>仮説</th><th>走数</th><th>勝ち</th><th>3着内</th><th>単勝A/E</th><th>下の端</th><th>期間ごとのA/E</th><th>単勝</th><th>複勝</th><th>3着内A/E</th><th>比べる相手のA/E</th><th>q</th></tr>'+
+    m.cells.map(c=>{const t=c.x.total;return `<tr><td style="text-align:left">${c.id} ${c.name}</td><td>${t.n}</td><td>${t.wins}</td><td>${t.top3}</td><td>${f(t.ae)}</td><td>${f(t.boot_lo)}</td><td>${P.map(p=>f(c.x[p].ae)).join('／')}</td><td>${pct(t.roi)}</td><td>${pct(t.place_roi)}</td><td>${f(t.top3_ae)}</td><td>${f(c.comp.total.ae)}</td><td>${f(c.q)}</td></tr>`}).join('');
+  const rt=(R,t)=>`<p style="margin:8px 0 4px"><b>${t}</b>（${R.n_races}レース・${R.n_runs}走）</p><table>`+'<tr><th>仮説</th><th>走数</th><th>勝ち</th><th>3着内</th><th>単勝A/E</th><th>単勝</th><th>複勝</th></tr>'+R.cells.map(c=>`<tr><td style="text-align:left">${c.id}</td><td>${c.n}</td><td>${c.wins??0}</td><td>${c.top3??0}</td><td>${f(c.ae)}</td><td>${pct(c.roi)}</td><td>${pct(c.place_roi)}</td></tr>`).join('')+'</table>';
+  $('arRef').innerHTML=rt(A.ref_all,'中山・芝2200m以上・全クラス')+rt(A.ref_arima,'有馬記念だけ（'+A.arima_dates.length+'回）');
+  $('arE').innerHTML='<tr><th>枠</th><th>馬番</th><th>馬名</th><th>前走</th><th>当てはまる仮説</th><th>Claude の条件</th></tr>'+A.entrants.horses.map(h=>`<tr><td>${h.frame??''}</td><td>${h.no}</td><td style="text-align:left">${h.name}</td><td style="text-align:left">${h.no_history?'記録なし（海外など）':(h.prev.p_venue||'')+' '+(h.prev.p_grade||'')+' '+(h.prev.p_fin??'')+'着'}</td><td style="text-align:left">${h.hyp.join('・')||'—'}</td><td style="text-align:left">${h.claude.map(c=>c.id+(c.kind.startsWith('候補')?'（候補）':'')).join('・')||'—'}</td></tr>`).join('');
+}).catch(()=>{$('arSum').textContent='このデータを読み込めませんでした。'});
 fetch('data/hidden_form_v1.json',{cache:'no-store'}).then(r=>r.json()).then(H=>{
   const sv=H.cells.filter(c=>c.survived),P=['disc','conf','final'];
   $('hfSum').innerHTML=`<p>21個のうち、判定の線を越えたのは <b>${sv.length}</b> 個（${sv.map(c=>c.id+'・'+c.band_name).join('／')||'なし'}）。ただし<b>どれも下の端が1をわずかに超えただけ</b>（BH の q 値は ${sv.map(c=>c.q).join('・')}）で、<b>単勝回収率は ${sv.map(c=>pct(c.x.total.roi)).join('・')}</b>。比べる相手（前走の着順の線が同じで中身が無い馬）も A/E が1を少し超えていて、中身による上乗せは小さい（A/E で +0.02〜+0.06）。オッズより効くと言えるほどではありません。</p><p class="sub">前走のレースのページが無い走 ${H.counts.prev_not_in_pages}（2017年以前の前走）を除き、${H.counts.used}走を使用。</p>`;
