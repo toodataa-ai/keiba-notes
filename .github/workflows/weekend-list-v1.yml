@@ -3,16 +3,20 @@ name: Weekend list v1 (research only, reading page)
 # 正式の印・買い目・STEP1・STEP2・理論の印には触れない。Claude は使わない（GitHub Actions だけ）。定義：weekend_v1/README.md
 #   list   ：金曜 17:40 JST  出馬表＋非公開 data_v2 の履歴 → 1頭ずつの記録は非公開リポジトリ research/weekend/records（追加のみ）、
 #                            読み物のデータは docs/data/weekend_v1.json。遅れたときは手動で起動（stage=list）。
+#   day    ：土日 9:40・12:40 JST  その日と翌日の開催を、最新の単勝オッズで作り直す（当日判定の仮判定）。発走まで5分を切った
+#            レースと前の日は、前の一覧のまま。土曜の朝に日曜の出馬表（馬番）も埋まる。1頭ずつの記録は追加のみ。
 #   summary：火曜 7:10 JST   結果（data_v2）と合わせて ChatGPT の条件と K8 を集計 → docs/data/weekend_v1_summary.json
 # 失敗したら「<日付> 金曜の一覧（weekend）の失敗」の Issue を立てる。
 on:
   schedule:
     - cron: '40 8 * * 5'
     - cron: '10 22 * * 1'
+    - cron: '40 0 * * 6,0'
+    - cron: '40 3 * * 6,0'
   workflow_dispatch:
     inputs:
       stage:
-        description: 'list / summary'
+        description: 'list / day / summary'
         required: true
         default: list
       date:
@@ -37,6 +41,7 @@ jobs:
           case "${{ github.event.schedule }}" in
             '40 8 * * 5') ST=list ;;
             '10 22 * * 1') ST=summary ;;
+            '40 0 * * 6,0'|'40 3 * * 6,0') ST=day ;;
             *) ST="${{ github.event.inputs.stage }}" ;;
           esac
           D="${{ github.event.inputs.date }}"; [ -n "$D" ] || D=$(TZ=Asia/Tokyo date +%F)
@@ -68,7 +73,7 @@ jobs:
           python3 -m weekend_v1.friday "${{ steps.s.outputs.stage }}" --data private/data_v2 --date "${{ steps.s.outputs.date }}" --out report.json
       - name: Commit records (private repository)
         id: commit_private
-        if: steps.work.outcome == 'success' && steps.s.outputs.stage == 'list'
+        if: steps.work.outcome == 'success' && steps.s.outputs.stage != 'summary'
         continue-on-error: true
         run: |
           set -euo pipefail

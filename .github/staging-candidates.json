@@ -1,5 +1,16 @@
 {
   "schema_version": 1,
   "how_it_works": "STAGING shows production pages, except pages listed here, which show the candidate source instead. Candidate sources are kept in production form under .github/staging-candidates/<same path as docs/>. After explicit user approval, .github/workflows/jra-ui-promote-v1.yml copies them byte-for-byte into docs/ and removes the entry.",
-  "candidates": []
+  "candidates": [
+    {
+      "id": "ui-weekend-day-odds-v1",
+      "title": "今週末の研究条件の該当馬：土日の朝・昼に最新の単勝オッズで当日判定を仮判定し直す",
+      "pages": [
+        "weekend-conditions.html"
+      ],
+      "assets": [],
+      "status": "awaiting_user_approval",
+      "summary": "当日判定のチップの仮判定の言葉を、オッズを取った時刻で「前日オッズで該当」か「当日HH:MMのオッズで該当」に出し分ける（レースの odds_at）。C08 の候補の説明と凡例に、土日 9:40・12:40 ごろの作り直しと「発走まで5分を切ったレースは前の判定のまま」を書く。作成の時刻を「最終更新」と書く。データの作り直しは weekend-list-v1 の day の段階。"
+    }
+  ]
 }

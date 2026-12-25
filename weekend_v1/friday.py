@@ -98,7 +98,11 @@ def judge_race(card: dict, html: str, hs: dict, LM, line_of: dict, pre: dict | N
         for cid in R.card_match(row):                       # Claude の13条件
             c = live[cid]
             needs = c["odds_band"] is not None or any(k["key"] == "pop_band" for k in c["cond"])
-            hits.append({"id": cid, "v": "day" if needs else "yes", "prov": None})
+            prov = None
+            if needs and pre and (pre.get(h["number"]) or {}).get("win_odds") is not None:
+                o = pre[h["number"]]
+                prov = cid in R.odds_match([cid], o["win_odds"], o["pop"])
+            hits.append({"id": cid, "v": "day" if needs else "yes", "prov": prov})
         now = J.gpt_atoms(f)
         prov = J.gpt_atoms(f, use_prov=True) if pre else {}
         for cid in GPT_IDS:
@@ -139,7 +143,9 @@ def pre_odds(get, code: str, html: str | None = None) -> dict | None:
     return {n: {"win_odds": win[n], "pop": order.index(n) + 1} for n in win}
 
 
-def run_list(data_dir: Path, run_day: str, get=None, days=None, cards: dict | None = None, now=None, want_pre: bool = True) -> dict:
+def run_list(data_dir: Path, run_day: str, get=None, days=None, cards: dict | None = None, now=None, want_pre: bool = True,
+             day_mode: bool = False) -> dict:
+    """day_mode：開催日の再判定。発走まで KEEP_MIN 分を切ったレースは作り直さない（前の一覧のまま残す）"""
     from claude_track.fetch_race_inputs_sportnavi import parse_denma_card
     from sire_db_v1.debut_common import load_horses
     from sire_db_v1.lineage import lineage_map
@@ -173,6 +179,10 @@ def run_list(data_dir: Path, run_day: str, get=None, days=None, cards: dict | No
                     continue
                 card = {**card, "code": code}
                 pre = None
+                if day_mode and datetime.fromisoformat(card["start_at"]) <= now + timedelta(minutes=KEEP_MIN):
+                    races.append({"code": code, "status": "keep"}); continue      # 発走直前・発走後：前の判定のまま
+                if day_mode and not try_pre and want_pre:
+                    try_pre = True
                 if try_pre and datetime.fromisoformat(card["start_at"]) <= now:
                     try_pre = False                         # 発走後のレース（試しの実行など）は確定オッズになるので取らない
                 if try_pre:
@@ -187,17 +197,47 @@ def run_list(data_dir: Path, run_day: str, get=None, days=None, cards: dict | No
                        "date": d, "start_at": card["start_at"], "venue": R.VENUE_NAME.get(code[2:4]), "race_no": int(code[8:10]),
                        "race_name": card.get("race_name"), "surface": card["surface"], "distance_m": card["distance_m"],
                        "class": card.get("class"), "field_size": card["field_size"], "pre_odds": bool(pre),
+                       "odds_at": now.isoformat(timespec="seconds") if pre else None,
                        "data_last_date": last, "conditions_file": "weekend_v1/research_conditions_v1.json", "horses": horses}
                 if R.write_once(RECORDS / d / code / f"list-{R.stamp(now)}.json", obj):
                     res["saved"] += 1
                 res["races"] += 1
                 races.append({k: obj[k] for k in ("code", "race_id", "start_at", "venue", "race_no", "race_name", "surface",
-                                                  "distance_m", "class", "field_size", "pre_odds")} | {"status": "ok",
+                                                  "distance_m", "class", "field_size", "pre_odds", "odds_at")} | {"status": "ok",
                              "horses": [x for x in horses if x["hits"]]})
             except Exception as e:      # 1レースの失敗で全体を止めない（Issue で知らせる）
                 res["errors"].append({"code": code, "error": f"{type(e).__name__}: {e}"})
         res["days"].append({"date": d, "races": races})
     return res
+
+
+KEEP_MIN = 5                                            # 開催日の再判定で、発走まで5分を切ったレースは作り直さない
+
+
+def merge_pages(old: dict | None, new: dict, today: str) -> dict:
+    """開催日の再判定：今日より前の日は前の一覧のまま。今日の発走直前・発走後のレース（status=keep）は前の一覧の行に戻す"""
+    if not old or not old.get("days"):
+        for d in new["days"]:
+            d["races"] = [r for r in d["races"] if r.get("status") != "keep"]
+        return new
+    old_days = {d["date"]: d for d in old["days"]}
+    old_race = {r["code"]: r for d in old["days"] for r in d["races"]}
+    days = [d for d in old["days"] if d["date"] < today]
+    for d in new["days"]:
+        rs = []
+        for r in d["races"]:
+            if r.get("status") == "keep":
+                if r["code"] in old_race:
+                    rs.append(old_race[r["code"]])
+                continue
+            rs.append(r)
+        days.append({"date": d["date"], "races": rs})
+    have = {d["date"] for d in days}
+    days += [d for dt, d in old_days.items() if dt not in have and dt >= today]
+    days.sort(key=lambda d: d["date"])
+    errs = [e for e in new["errors"]]
+    return {**new, "run_day": old.get("run_day", new["run_day"]), "trial": old.get("trial", new["trial"]),
+            "first_captured_at": old.get("first_captured_at") or old.get("captured_at"), "days": days, "errors": errs}
 
 
 WEIGHT_NEAR = {"B01": lambda w: w >= 511, "F63": lambda w: w <= 449}     # 読み物での表示だけ：前走の体重が線から10kg以内
@@ -417,7 +457,7 @@ def run_summary(data_dir: Path) -> dict:
 ARCHIVE = ROOT / "docs/data/weekend_archive"
 
 
-def archive_page() -> str | None:
+def archive_page(new_first: str | None = None) -> str | None:
     """新しい一覧で置き換える前に、今の読み物のデータ（結果つき）を週ごとに残す：weekend_archive/<最初の対象日>.json と index.json"""
     if not PAGE.exists():
         return None
@@ -425,6 +465,8 @@ def archive_page() -> str | None:
     if not page.get("days"):
         return None
     first = page["days"][0]["date"]
+    if new_first is not None and new_first == first:
+        return None                                     # 同じ週の作り直し：過去の週として残さない
     ARCHIVE.mkdir(parents=True, exist_ok=True)
     (ARCHIVE / f"{first}.json").write_text(json.dumps(page, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     idx_p = ARCHIVE / "index.json"
@@ -439,7 +481,7 @@ def archive_page() -> str | None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["list", "summary"])
+    ap.add_argument("stage", choices=["list", "day", "summary"])
     ap.add_argument("--data", required=True)
     ap.add_argument("--date", default=None, help="実行日（JST）。既定は今日")
     ap.add_argument("--no-pre-odds", action="store_true")
@@ -447,15 +489,22 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     run_day = a.date or datetime.now(JST).date().isoformat()
     data = Path(a.data)
-    if a.stage == "list":
-        res = run_list(data, run_day, want_pre=not a.no_pre_odds)
-        archive_page()
+    if a.stage in ("list", "day"):
+        day = a.stage == "day"
+        start = (date.fromisoformat(run_day) - timedelta(days=1)).isoformat() if day else run_day   # day：今日の開催から
+        res = run_list(data, start, want_pre=not a.no_pre_odds, day_mode=day)
+        new = page_json(res)
+        old = json.loads(PAGE.read_text(encoding="utf-8")) if PAGE.exists() else None
+        if day:
+            new = merge_pages(old, new, run_day)
+        else:
+            archive_page(new["days"][0]["date"] if new["days"] else None)
         PAGE.parent.mkdir(parents=True, exist_ok=True)
-        PAGE.write_text(json.dumps(page_json(res), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        PAGE.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         n_hit = sum(len(r.get("horses", [])) for d in res["days"] for r in d["races"])
         print(f"days={[d['date'] for d in res['days']]} races={res['races']} saved={res['saved']} horses_with_hits={n_hit} "
               f"pre_odds_races={res['pre_odds_races']} errors={len(res['errors'])}")
-        summ = {"stage": "list", "date": run_day, "errors": res["errors"]}
+        summ = {"stage": a.stage, "date": run_day, "errors": res["errors"]}
         if not res["days"]:
             summ["note"] = "対象の日に JRA の開催が見つからない"
     else:
