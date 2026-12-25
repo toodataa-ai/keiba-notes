@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_public_release": "release/jra-site-v1.77-20261224",
-  "current_public_version": "1.77",
+  "current_public_release": "release/jra-site-v1.78-20261225",
+  "current_public_version": "1.78",
   "policy": {
     "snapshot_scope": "successful_production_UI_deploys_only",
     "rollback_scope": "only_verified_release_branches",
@@ -1638,6 +1638,27 @@
       "note": "2026-12-24ユーザー明示承認済み。今週末の研究条件の該当馬：注目の条件 C08（外枠・前走大敗の人気薄）の累計を目立たせる：凡例の上に「注目の条件」の枠。定義・過去の検証（発見用・確認用・最終確認）・2026-12-26 からの事前記録の累計（走数・勝ち・3着内・単勝／複勝回収率・A/E・最後に勝った日・今の連敗・週ごとの推移）・この週の候補（結果のあとは当てはまった馬だけ）・【試し】12/19・20（累計に含めない）・注意書き。累計は combo_screen_v1/live/summarize.py の focus（docs/lab/data/combo_live_v1.json、馬名なし）。",
       "user_approval_quote": "よい",
       "staging_candidate_id": "ui-weekend-c08-focus-v1",
+      "user_approved": true,
+      "immutable_prediction_source_preserved": true,
+      "presentation_only": true,
+      "staging_identity_not_in_production": true,
+      "new_entry_pages": [],
+      "scope_files": [
+        "docs/weekend-conditions.html"
+      ],
+      "public_http_files_verified": null
+    },
+    {
+      "release_id": "release/jra-site-v1.78-20261225",
+      "branch": "release/jra-site-v1.78-20261225",
+      "commit_sha": "88cfabc549ddedf5ee162f624ec3c4763a8ad51e",
+      "deployed_at": "2026-12-25T20:50:50+09:00",
+      "workflow_run_id": 51780533900,
+      "validation_workflow_run_id": 51780533900,
+      "public_version": "1.78",
+      "note": "2026-12-25ユーザー明示承認済み。今週末の研究条件の該当馬：土日の朝・昼に最新の単勝オッズで当日判定を仮判定し直す：当日判定のチップの仮判定の言葉を、オッズを取った時刻で「前日オッズで該当」か「当日HH:MMのオッズで該当」に出し分ける（レースの odds_at）。C08 の候補の説明と凡例に、土日 9:40・12:40 ごろの作り直しと「発走まで5分を切ったレースは前の判定のまま」を書く。作成の時刻を「最終更新」と書く。データの作り直しは weekend-list-v1 の day の段階。",
+      "user_approval_quote": "本番リリースOK",
+      "staging_candidate_id": "ui-weekend-day-odds-v1",
       "user_approved": true,
       "immutable_prediction_source_preserved": true,
       "presentation_only": true,
