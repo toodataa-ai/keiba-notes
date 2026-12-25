@@ -1,5 +1,5 @@
 """金曜の一覧（weekend_v1）の失敗を GitHub の Issue で知らせる（combo_screen_v1.live.fail_issue と同じやり方）。
-  python3 -m weekend_v1.fail_issue --stage list|summary --date D --report r.json --outcome success|failure
+  python3 -m weekend_v1.fail_issue --stage list|day|summary --date D --report r.json --outcome success|failure
 - 処理が失敗した（outcome が success でない・report が無い）か、report の errors が空でないとき、
   「<日付> 金曜の一覧（weekend）の失敗」の Issue を立てる（同じ題名があれば立てない）。いつも終了コード0。
 """
@@ -13,7 +13,7 @@ from pathlib import Path
 
 from sim_v2.theory_fail_issue import REPO, _api, already_open
 
-STAGE = {"list": "金曜の一覧", "summary": "週明けの集計"}
+STAGE = {"list": "金曜の一覧", "day": "当日の再判定", "summary": "週明けの集計"}
 
 
 def title_for(date: str) -> str:

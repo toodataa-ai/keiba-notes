@@ -123,3 +123,30 @@ def test_every_condition_has_short_name():
     assert len(cs) == 26
     for c in cs:
         assert c.get("short") and len(c["short"]) <= 20, c["id"]
+
+
+def test_archive_skips_same_week(tmp_path, monkeypatch):
+    import json
+    page = tmp_path / "w.json"
+    page.write_text(json.dumps({"days": [{"date": "2026-12-26", "races": []}]}))
+    monkeypatch.setattr(F, "PAGE", page)
+    monkeypatch.setattr(F, "ARCHIVE", tmp_path / "arc")
+    assert F.archive_page("2026-12-26") is None and not (tmp_path / "arc").exists()   # 同じ週の作り直しは残さない
+    assert F.archive_page("2027-01-04") == "2026-12-26"
+
+
+def test_merge_pages_keeps_past_and_started():
+    old = {"run_day": "2026-12-25", "trial": False, "captured_at": "2026-12-25T09:36:15+00:00",
+           "days": [{"date": "2026-12-26", "races": [{"code": "A1", "status": "ok", "horses": ["old-sat"]}]},
+                    {"date": "2026-12-27", "races": [{"code": "B1", "status": "ok", "horses": ["old1"]},
+                                                     {"code": "B2", "status": "ok", "horses": ["old2"]}]}]}
+    new = {"run_day": "2026-12-26", "trial": False, "captured_at": "2026-12-27T00:40:00+00:00", "errors": [],
+           "days": [{"date": "2026-12-27", "races": [{"code": "B1", "status": "keep"},
+                                                     {"code": "B2", "status": "ok", "horses": ["new2"]},
+                                                     {"code": "B3", "status": "keep"}]}]}
+    m = F.merge_pages(old, new, "2026-12-27")
+    assert [d["date"] for d in m["days"]] == ["2026-12-26", "2026-12-27"]
+    assert m["days"][0]["races"][0]["horses"] == ["old-sat"]                 # 前の日はそのまま
+    assert [r["horses"] for r in m["days"][1]["races"]] == [["old1"], ["new2"]]  # 発走後は前の判定、未発走は最新、前に無いものは出さない
+    assert m["run_day"] == "2026-12-25" and m["first_captured_at"] == "2026-12-25T09:36:15+00:00"
+    assert m["captured_at"] == "2026-12-27T00:40:00+00:00"

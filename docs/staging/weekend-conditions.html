@@ -64,7 +64,7 @@ tr.crow td.chips{position:static;white-space:normal}
 <link rel="stylesheet" href="staging/stage-indicator.css?v=20261012-1">
 </head>
 <body class="ic-light">
-<div class="staging-shell-marker" role="status" aria-label="ステージング版">STAGING <span>検証中</span></div>
+<div class="staging-shell-marker" role="status" aria-label="ステージング版・承認待ちの変更案">STAGING <span>変更案・承認待ち</span></div>
 <div class="wrap">
 <nav aria-label="ページ移動"><a href="staging/index.html">← トップページに戻る</a><a href="staging/factor-screen.html">要素の検証</a></nav>
 
@@ -98,7 +98,7 @@ tr.crow td.chips{position:static;white-space:normal}
 <h2 id="howTitle">見方</h2>
 <div class="wk-box"><ul>
 <li><span class="chip buy">買い</span><span class="chip risk">危険な人気馬</span><span class="chip del">消し</span>：条件の向き。チップの番号で下の「条件の一覧」を引けます。</li>
-<li>実線のチップ＝金曜の時点で分かる情報だけで当てはまった。<span class="chip buy day">点線</span>＝<b>当日判定</b>：当日の馬体重・人気・単勝オッズしだいで当てはまる（金曜の時点ではまだ決まらない）。「前日オッズで仮判定」は、前日の単勝オッズで仮に当てはめたもの（確定ではありません）。</li>
+<li>実線のチップ＝金曜の時点で分かる情報だけで当てはまった。<span class="chip buy day">点線</span>＝<b>当日判定</b>：当日の馬体重・人気・単勝オッズしだいで当てはまる（金曜の時点ではまだ決まらない）。「前日オッズで」「当日○時○分のオッズで」は、そのときの単勝オッズで仮に当てはめたもの（確定ではありません）。土日の朝（9:40ごろ）と昼（12:40ごろ）に最新のオッズで作り直します。</li>
 <li>馬体重を使う条件（B01・F63）の当日判定は、前走の馬体重が線から10kg以内の馬だけ出しています。</li>
 <li>出どころ：<b>Claude</b>＝このサイトの研究（最終確認まで残った条件）。<b>ChatGPT</b>＝別の研究（探索段階・未検証の候補をそのまま写したもの）。</li>
 <li>馬名はスポーツナビの馬のページ（過去の成績）へのリンクです。</li>
@@ -142,9 +142,11 @@ function verdict(x,c,res){
   if(s.startsWith('危険'))return f<=3?'<span class="vd ng">危険はずれ</span>':'<span class="vd ok">危険どおり</span>';
   if(f===1)return'<span class="vd hit">勝ち</span>';if(f<=3)return'<span class="vd ok">3着内</span>';return'';}
 function sideWord(c){return c.side.startsWith('買い')?'買い':c.side.startsWith('危険')?'危険な人気馬':'消し'}
-function chip(x,res){const c=C[x.id];if(!c)return'';
+function oddsWord(r){if(!r||!r.odds_at)return'前日オッズで';const t=new Date(new Date(r.odds_at).getTime()+9*3600e3).toISOString();
+  return t.slice(0,10)===r.start_at.slice(0,10)?'当日'+t.slice(11,16)+'のオッズで':'前日オッズで'}
+function chip(x,res,r){const c=C[x.id];if(!c)return'';
   const off=x.v==='day'&&x.final===false;
-  let dj='';if(x.v==='day'&&!res){dj='<span class="dj">当日判定'+(x.prov===true?'・前日オッズで該当':x.prov===false?'・前日オッズでは外れ':'')+'</span>'}
+  let dj='';if(x.v==='day'&&!res){dj='<span class="dj">当日判定'+(x.prov===true?'・'+oddsWord(r)+'該当':x.prov===false?'・'+oddsWord(r)+'は外れ':'')+'</span>'}
   return `<button type="button" class="chip ${cls(c.side)} ${x.v==='day'?'day':''} ${off?'offday':''}" data-id="${esc(x.id)}">${esc(c.short||x.id)}（${sideWord(c)}）<span class="src">${esc(x.id)}・${c.source}</span>${dj}${verdict(x,c,res)}</button>`}
 function resCell(r){if(!r)return'<span class="x">結果待ち</span>';
   if(r.status!=='完走'&&r.status!=='降着')return`<span class="x">${esc(r.status)}</span>`;
@@ -166,13 +168,13 @@ function render(){
   let h='';const pend=day.races.filter(r=>r.status!=='ok');
   for(const r of day.races.filter(r=>r.status==='ok'&&r.venue===curVenue).sort((a,b)=>a.race_no-b.race_no)){
     const rows=r.horses.map(x=>({...x,hits:x.hits.filter(keep)})).filter(x=>x.hits.length);
-    h+=`<div class="card race"><h3>${esc(r.venue)}${r.race_no}R ${esc(r.race_name||'')} <span class="sub">${esc(r.start_at.slice(11,16))}発走・${esc(r.surface)}${r.distance_m}m・${r.field_size}頭${r.pre_odds?'・前日オッズあり':''}</span></h3>`;
+    h+=`<div class="card race"><h3>${esc(r.venue)}${r.race_no}R ${esc(r.race_name||'')} <span class="sub">${esc(r.start_at.slice(11,16))}発走・${esc(r.surface)}${r.distance_m}m・${r.field_size}頭${r.pre_odds?'・'+oddsWord(r).replace('で','')+'あり':''}</span></h3>`;
     if(!rows.length){h+='<p class="none">当てはまる馬はいません。</p></div>';continue}
     const hr=r.has_result,ncol=hr?4:3;
     h+=`<div class="stkw"><table class="wk"><tr><th class="c1">馬番</th><th class="c2">馬名</th>${hr?'<th>結果</th>':''}<th>父</th></tr>`;
     for(const x of rows){const rs=x.result,rc=rs&&rs.finish===1&&rs.status!=='降着'?'win':rs&&rs.finish&&rs.finish<=3?'top3':'';
       h+=`<tr class="${rc} hrow"><td class="c1">${x.no}</td><td class="c2"><a href="https://sports.yahoo.co.jp/keiba/directory/horse/${esc(x.horse_id)}/" target="_blank" rel="noopener">${esc(x.name)}</a></td>${hr?`<td class="res">${resCell(rs)}</td>`:''}<td class="sire">${esc(x.sire||'')}</td></tr>`;
-      h+=`<tr class="${rc} crow"><td colspan="${ncol}" class="chips">${x.hits.map(y=>chip(y,rs)).join('')}</td></tr>`}
+      h+=`<tr class="${rc} crow"><td colspan="${ncol}" class="chips">${x.hits.map(y=>chip(y,rs,r)).join('')}</td></tr>`}
     h+='</table></div></div>'}
   if(pend.length)h+=`<p class="sub">出馬表がまだ出ていないレース：${pend.length}（あとで更新します）</p>`;
   document.getElementById('races').innerHTML=h}
@@ -194,17 +196,17 @@ fetch('lab/data/combo_live_v1.json',{cache:'no-store'}).then(r=>r.ok?r.json():nu
 function renderFocusWeek(d){const el=document.getElementById('focusWeek');const L=[];const W='日月火水木金土';
   for(const day of d.days)for(const r of day.races)for(const x of (r.horses||[])){const y=x.hits.find(z=>z.id==='C08');if(y)L.push({day,r,x,y})}
   const hr=L.some(o=>o.r.has_result);
-  let h=`<b>${d.trial?'【試し】':''}この週の候補（${L.length}頭）</b><br><span class="sub">${hr?'結果が出たあとの判定：朝のオッズで実際に当てはまった馬を「当てはまった」としています。':'金曜の夕方の時点の候補です。人気とオッズは当日の朝に決まるので、このページでは当日判定のままです（朝のオッズでの判定と結果は、火曜の朝に書き足します）。'}</span>`;
+  let h=`<b>${d.trial?'【試し】':''}この週の候補（${L.length}頭）</b><br><span class="sub">${hr?'結果が出たあとの判定：朝のオッズで実際に当てはまった馬を「当てはまった」としています。':'人気とオッズは当日に決まります。土日の朝（9:40ごろ）と昼（12:40ごろ）に、最新の単勝オッズで仮に判定し直します（発走まで5分を切ったレースはその前の判定のまま）。確定の判定と結果は、火曜の朝に書き足します。'}</span>`;
   if(!L.length){el.innerHTML=h;return}
   const show=hr?L.filter(o=>o.y.final===true):L,rest=L.length-show.length;
   if(hr)h+=`<div class="sub">当てはまった ${show.length}頭／当日は非該当 ${rest}頭（下に表示しません）</div>`;
   h+=(hr?'':`<details><summary>候補 ${show.length}頭を表示</summary>`)+'<ul class="fl">'+show.map(o=>{const rs=o.x.result,fin=o.y.final;
-    const j=fin===true?'':(o.y.prov===true?'<span class="dj">当日判定・前日オッズで該当</span>':o.y.prov===false?'<span class="dj">当日判定・前日オッズでは外れ</span>':'<span class="dj">当日判定</span>');
+    const j=fin===true?'':(o.y.prov===true?'<span class="dj">当日判定・'+oddsWord(o.r)+'該当</span>':o.y.prov===false?'<span class="dj">当日判定・'+oddsWord(o.r)+'は外れ</span>':'<span class="dj">当日判定</span>');
     const res=rs?`<b class="${rs.finish===1?'fw':rs.finish&&rs.finish<=3?'ft3':''}">${rs.finish?rs.finish+'着':esc(rs.raw||rs.status||'')}</b>${rs.pop?' '+rs.pop+'番人気':''}${rs.odds?' '+rs.odds+'倍':''}`:'';
     return `<li><span class="sub">${o.day.date.slice(5).replace('-','/')}（${W[new Date(o.day.date+'T12:00:00Z').getUTCDay()]}） ${esc(o.r.venue)}${o.r.race_no}R</span> ${o.x.no} ${esc(o.x.name)} ${j}${res?'<br>'+res:''}</li>`}).join('')+'</ul>'+(hr?'':'</details>');
   el.innerHTML=h}
 function show(d){D=d;curDay=0;renderFocusWeek(d);C={};d.conditions.forEach(c=>C[c.id]=c);
-  document.getElementById('gen').textContent=`作成：${d.captured_at.replace('T',' ').slice(0,16)}（UTC）／前走までの記録：${d.data_last_date}まで`+(d.errors.length?`／読めなかったレース ${d.errors.length}`:'')+(d.trial?'／【試し】過去の週末（結果が出たあとのレース）で作った見本です。最初の本番は 2026年12月25日（金）の夕方':'');
+  document.getElementById('gen').textContent=`最終更新：${d.captured_at.replace('T',' ').slice(0,16)}（UTC）／前走までの記録：${d.data_last_date}まで`+(d.errors.length?`／読めなかったレース ${d.errors.length}`:'')+(d.trial?'／【試し】過去の週末（結果が出たあとのレース）で作った見本です。最初の本番は 2026年12月25日（金）の夕方':'');
   const W='日月火水木金土';
   document.getElementById('dayTabs').innerHTML=d.days.map((x,i)=>`<button class="${i===0?'on':''}" data-i="${i}">${x.date.slice(5).replace('-','/')}（${W[new Date(x.date+'T12:00:00Z').getUTCDay()]}）</button>`).join('');
   document.querySelectorAll('#dayTabs button').forEach(b=>b.onclick=()=>{curDay=+b.dataset.i;document.querySelectorAll('#dayTabs button').forEach(z=>z.classList.toggle('on',z===b));render()});
