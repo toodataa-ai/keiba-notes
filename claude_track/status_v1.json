@@ -2,21 +2,21 @@
  "schema_version": 1,
  "predictor": "claude",
  "summary": {
-  "races": 42,
+  "races": 44,
   "excluded_not_prospective": 0,
-  "honmei_win_rate": 0.2619047619047619,
-  "honmei_top3_rate": 0.47619047619047616,
-  "avg_marked_in_top3": 1.1904761904761905,
-  "log_loss": 2.2868754176458332,
-  "brier": 0.8670621808896629,
-  "stake_yen": 31700,
+  "honmei_win_rate": 0.2727272727272727,
+  "honmei_top3_rate": 0.5,
+  "avg_marked_in_top3": 1.2045454545454546,
+  "log_loss": 2.2760632461871944,
+  "brier": 0.8648704985764964,
+  "stake_yen": 32100,
   "payout_yen": 11690,
-  "roi": 0.3687697160883281,
+  "roi": 0.36417445482866045,
   "by_bet_type": {
    "ワイド": {
-    "bets": 110,
+    "bets": 114,
     "hits": 3,
-    "stake_yen": 19100,
+    "stake_yen": 19500,
     "payout_yen": 7290
    },
    "単勝": {
@@ -103,21 +103,21 @@
     "by_bet_type": {}
    },
    "theory_v1": {
-    "races": 3,
+    "races": 5,
     "excluded_not_prospective": 0,
-    "honmei_win_rate": 0.0,
-    "honmei_top3_rate": 0.0,
-    "avg_marked_in_top3": 0.3333333333333333,
-    "log_loss": 2.9209145970295918,
-    "brier": 0.9794699533333334,
-    "stake_yen": 100,
+    "honmei_win_rate": 0.2,
+    "honmei_top3_rate": 0.4,
+    "avg_marked_in_top3": 0.8,
+    "log_loss": 2.5721518164400674,
+    "brier": 0.91522004,
+    "stake_yen": 500,
     "payout_yen": 0,
     "roi": 0.0,
     "by_bet_type": {
      "ワイド": {
-      "bets": 1,
+      "bets": 5,
       "hits": 0,
-      "stake_yen": 100,
+      "stake_yen": 500,
       "payout_yen": 0
      }
     }
@@ -3214,6 +3214,95 @@
    ],
    "revised": true,
    "result_file": "2026-12-20-09-11.json",
+   "theory_era": "theory_v1"
+  },
+  {
+   "race_id": "2026-12-26-06-11",
+   "prospective": true,
+   "honmei_no": 2,
+   "honmei_win": false,
+   "honmei_top3": true,
+   "marked_in_top3": 1,
+   "log_loss": 2.4304184645039304,
+   "brier": 0.9186334200000001,
+   "bets": [
+    {
+     "type": "ワイド",
+     "selection": [
+      12,
+      13
+     ],
+     "stake_yen": 100,
+     "hit": false,
+     "payout_yen": 0
+    },
+    {
+     "type": "ワイド",
+     "selection": [
+      1,
+      12
+     ],
+     "stake_yen": 100,
+     "hit": false,
+     "payout_yen": 0
+    },
+    {
+     "type": "ワイド",
+     "selection": [
+      11,
+      12
+     ],
+     "stake_yen": 100,
+     "hit": false,
+     "payout_yen": 0
+    },
+    {
+     "type": "ワイド",
+     "selection": [
+      2,
+      12
+     ],
+     "stake_yen": 100,
+     "hit": false,
+     "payout_yen": 0
+    }
+   ],
+   "stake_yen": 400,
+   "payout_yen": 0,
+   "prediction_files": [
+    "2026-12-26-06-11/step1-20261226T002102Z.json",
+    "2026-12-26-06-11/step2-20261226T002351Z.json"
+   ],
+   "official_files": [
+    "2026-12-26-06-11/step1-20261226T002102Z.json",
+    "2026-12-26-06-11/step2-20261226T002351Z.json"
+   ],
+   "revised": false,
+   "result_file": "2026-12-26-06-11.json",
+   "theory_era": "theory_v1"
+  },
+  {
+   "race_id": "2026-12-26-09-11",
+   "prospective": true,
+   "honmei_no": 5,
+   "honmei_win": true,
+   "honmei_top3": true,
+   "marked_in_top3": 2,
+   "log_loss": 1.6675968266076324,
+   "brier": 0.71905692,
+   "bets": [],
+   "stake_yen": 0,
+   "payout_yen": 0,
+   "prediction_files": [
+    "2026-12-26-09-11/step1-20261226T002102Z.json",
+    "2026-12-26-09-11/step2-20261226T002351Z.json"
+   ],
+   "official_files": [
+    "2026-12-26-09-11/step1-20261226T002102Z.json",
+    "2026-12-26-09-11/step2-20261226T002351Z.json"
+   ],
+   "revised": false,
+   "result_file": "2026-12-26-09-11.json",
    "theory_era": "theory_v1"
   }
  ]
