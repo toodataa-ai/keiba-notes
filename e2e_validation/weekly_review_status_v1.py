@@ -30,9 +30,19 @@ def evaluate(registry, e2e, shadow, calendar, latest_version):
             elif r.get("status")!="reviewed":
                 reasons.append("awaiting_official_result_and_review")
             else:
-                for field in ("result","settlements","performance","review","e2e_case"):
+                for field in ("result","performance","review","e2e_case"):
                     if not r.get(field):
                         reasons.append("missing_"+field)
+                if r.get("purchase_decision") == "pass":
+                    perf = r.get("performance") or {}
+                    if (r.get("final_bets") != [] or r.get("settlements") != []
+                            or r.get("total_stake_yen") != 0 or perf.get("stake_yen") != 0
+                            or perf.get("payout_yen") != 0 or perf.get("profit_yen") != 0
+                            or "roi_pct" not in perf or perf["roi_pct"] is not None
+                            or "ticket_hit" not in perf or perf["ticket_hit"] is not None):
+                        reasons.append("invalid_no_bet_settlement")
+                elif not r.get("settlements"):
+                    reasons.append("missing_settlements")
                 if rid not in strict:
                     reasons.append("grade_a_proof_not_validated")
                 if r.get("id") not in strict:

@@ -59,7 +59,14 @@ jobs:
                  'docs/data/jra_postrace_audit_2026-10-18.json'}
           for rid in sorted(expected):
               r=by_id[rid]
-              assert r['status']=='reviewed' and r.get('settlements') and r.get('review')
+              assert r['status']=='reviewed' and r.get('review')
+              if r.get('purchase_decision') == 'pass':
+                  perf=r.get('performance') or {}
+                  assert r.get('final_bets')==[] and r.get('settlements')==[], rid
+                  assert r.get('total_stake_yen')==0 and perf.get('stake_yen')==0 and perf.get('payout_yen')==0 and perf.get('profit_yen')==0, rid
+                  assert 'roi_pct' in perf and perf['roi_pct'] is None and 'ticket_hit' in perf and perf['ticket_hit'] is None, rid
+              else:
+                  assert r.get('settlements'), rid
               assert r.get('e2e_case') and r.get('result') and r.get('performance')
               assert display[rid]['status']=='reviewed'
               for p in ('docs/'+r['report'],'docs/'+r['pdf'],
