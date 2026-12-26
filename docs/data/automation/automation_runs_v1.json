@@ -1,12 +1,23 @@
 {
  "schema_version": 2,
- "generated_at": "2026-12-25T21:24:35+00:00",
+ "generated_at": "2026-12-26T00:12:49+00:00",
  "keep_days": 14,
  "note": "GitHub Actionsの実行記録（開始・終了時刻は実際の値、UTC）。ClaudeのT2/T3・ChatGPTの手動実行は含まない。by＝G:GitHub定時／H:Haiku起動役／O:Opusタスク／手:手動・復旧・push。",
  "workflows": {
   "baba-forecast-archive-v1.yml": {
    "label": "予報・馬場ページの保存",
    "runs": [
+    {
+     "id": 51868986394,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-26T00:10:56Z",
+     "started_at": "2026-12-26T00:10:56Z",
+     "ended_at": "2026-12-26T00:12:23Z",
+     "status": "completed",
+     "conclusion": "success",
+     "attempt": 1,
+     "by": "手"
+    },
     {
      "id": 51848521878,
      "event": "workflow_dispatch",
@@ -656,17 +667,6 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "G"
-    },
-    {
-     "id": 49090491831,
-     "event": "schedule",
-     "created_at": "2026-12-13T09:03:47Z",
-     "started_at": "2026-12-13T09:03:47Z",
-     "ended_at": "2026-12-13T09:05:37Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
     }
    ]
   },
@@ -981,51 +981,6 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "G"
-    },
-    {
-     "id": 48876496261,
-     "event": "workflow_dispatch",
-     "created_at": "2026-12-11T21:10:49Z",
-     "started_at": "2026-12-11T21:10:49Z",
-     "ended_at": "2026-12-11T21:16:10Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "H"
-    },
-    {
-     "id": 48815527398,
-     "event": "workflow_dispatch",
-     "created_at": "2026-12-11T15:36:50Z",
-     "started_at": "2026-12-11T15:36:50Z",
-     "ended_at": "2026-12-11T15:47:07Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "手"
-    },
-    {
-     "id": 48815199834,
-     "event": "workflow_dispatch",
-     "created_at": "2026-12-11T15:35:07Z",
-     "started_at": "2026-12-11T15:35:07Z",
-     "ended_at": "2026-12-11T15:41:26Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "手"
-    },
-    {
-     "id": 48768576467,
-     "event": "schedule",
-     "created_at": "2026-12-11T10:58:15Z",
-     "started_at": "2026-12-11T10:58:15Z",
-     "ended_at": "2026-12-11T10:59:02Z",
-     "status": "completed",
-     "conclusion": "failure",
-     "attempt": 1,
-     "by": "G",
-     "fail_kind": ""
     }
    ]
   },
@@ -1340,34 +1295,23 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "G"
-    },
-    {
-     "id": 48876499481,
-     "event": "workflow_dispatch",
-     "created_at": "2026-12-11T21:10:50Z",
-     "started_at": "2026-12-11T21:10:50Z",
-     "ended_at": "2026-12-11T21:19:41Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "H"
-    },
-    {
-     "id": 48775715326,
-     "event": "schedule",
-     "created_at": "2026-12-11T11:43:25Z",
-     "started_at": "2026-12-11T11:43:25Z",
-     "ended_at": "2026-12-11T11:46:17Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
     }
    ]
   },
   "claude-race-data-v1.yml": {
    "label": "出馬表の取得",
    "runs": [
+    {
+     "id": 51868994958,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-26T00:11:01Z",
+     "started_at": "2026-12-26T00:11:01Z",
+     "ended_at": null,
+     "status": "in_progress",
+     "conclusion": null,
+     "attempt": 1,
+     "by": "O"
+    },
     {
      "id": 50715434482,
      "event": "schedule",
@@ -1524,36 +1468,23 @@
      "attempt": 1,
      "by": "O",
      "fail_kind": ""
-    },
-    {
-     "id": 48679458511,
-     "event": "workflow_dispatch",
-     "created_at": "2026-12-11T00:12:17Z",
-     "started_at": "2026-12-11T00:12:17Z",
-     "ended_at": "2026-12-11T00:12:46Z",
-     "status": "completed",
-     "conclusion": "failure",
-     "attempt": 1,
-     "by": "手",
-     "fail_kind": ""
-    },
-    {
-     "id": 48679298561,
-     "event": "workflow_dispatch",
-     "created_at": "2026-12-11T00:11:13Z",
-     "started_at": "2026-12-11T00:11:13Z",
-     "ended_at": "2026-12-11T00:11:39Z",
-     "status": "completed",
-     "conclusion": "failure",
-     "attempt": 1,
-     "by": "手",
-     "fail_kind": ""
     }
    ]
   },
   "baba-going-live-v1.yml": {
    "label": "馬場の朝の予測",
    "runs": [
+    {
+     "id": 51868988422,
+     "event": "workflow_dispatch",
+     "created_at": "2026-12-26T00:10:58Z",
+     "started_at": "2026-12-26T00:10:58Z",
+     "ended_at": null,
+     "status": "in_progress",
+     "conclusion": null,
+     "attempt": 1,
+     "by": "O"
+    },
     {
      "id": 50729247640,
      "event": "schedule",
@@ -1992,17 +1923,6 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "G"
-    },
-    {
-     "id": 48770346891,
-     "event": "schedule",
-     "created_at": "2026-12-11T11:08:59Z",
-     "started_at": "2026-12-11T11:08:59Z",
-     "ended_at": "2026-12-11T11:09:33Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
     }
    ]
   },
@@ -2330,30 +2250,6 @@
      "created_at": "2026-12-12T11:00:10Z",
      "started_at": "2026-12-12T11:00:10Z",
      "ended_at": "2026-12-12T11:00:44Z",
-     "status": "completed",
-     "conclusion": "failure",
-     "attempt": 1,
-     "by": "G",
-     "fail_kind": ""
-    },
-    {
-     "id": 48876488983,
-     "event": "workflow_dispatch",
-     "created_at": "2026-12-11T21:10:47Z",
-     "started_at": "2026-12-11T21:10:47Z",
-     "ended_at": "2026-12-11T21:11:23Z",
-     "status": "completed",
-     "conclusion": "failure",
-     "attempt": 1,
-     "by": "H",
-     "fail_kind": ""
-    },
-    {
-     "id": 48767834405,
-     "event": "schedule",
-     "created_at": "2026-12-11T10:52:45Z",
-     "started_at": "2026-12-11T10:52:45Z",
-     "ended_at": "2026-12-11T10:53:15Z",
      "status": "completed",
      "conclusion": "failure",
      "attempt": 1,
@@ -3057,17 +2953,6 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "G"
-    },
-    {
-     "id": 48701686483,
-     "event": "schedule",
-     "created_at": "2026-12-11T02:53:46Z",
-     "started_at": "2026-12-11T02:53:46Z",
-     "ended_at": "2026-12-11T02:54:08Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
     }
    ]
   },
@@ -3355,17 +3240,6 @@
      "created_at": "2026-12-12T03:22:22Z",
      "started_at": "2026-12-12T03:22:22Z",
      "ended_at": "2026-12-12T03:22:38Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
-    },
-    {
-     "id": 48705803569,
-     "event": "schedule",
-     "created_at": "2026-12-11T03:26:31Z",
-     "started_at": "2026-12-11T03:26:31Z",
-     "ended_at": "2026-12-11T03:26:49Z",
      "status": "completed",
      "conclusion": "success",
      "attempt": 1,
@@ -3903,17 +3777,6 @@
      "conclusion": "success",
      "attempt": 1,
      "by": "手"
-    },
-    {
-     "id": 48709173695,
-     "event": "schedule",
-     "created_at": "2026-12-11T03:53:41Z",
-     "started_at": "2026-12-11T03:53:41Z",
-     "ended_at": "2026-12-11T03:54:02Z",
-     "status": "completed",
-     "conclusion": "success",
-     "attempt": 1,
-     "by": "G"
     }
    ]
   }
