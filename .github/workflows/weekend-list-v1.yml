@@ -45,6 +45,8 @@ jobs:
             *) ST="${{ github.event.inputs.stage }}" ;;
           esac
           D="${{ github.event.inputs.date }}"; [ -n "$D" ] || D=$(TZ=Asia/Tokyo date +%F)
+          # GitHub の定時は何時間も遅れることがある。金曜の一覧の定時が金曜（日本時間）以外に動いたら、当日の再判定（day）に切り替える
+          if [ -n "${{ github.event.schedule }}" ] && [ "$ST" = list ] && [ "$(TZ=Asia/Tokyo date +%u)" != 5 ]; then ST=day; echo "金曜の一覧の定時が遅れて動いたので day に切り替え"; fi
           echo "stage=$ST" >> "$GITHUB_OUTPUT"; echo "date=$D" >> "$GITHUB_OUTPUT"
           echo "段階 $ST / 日付 $D"
       - uses: actions/checkout@v4
