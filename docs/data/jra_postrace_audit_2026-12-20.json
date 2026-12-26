@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-20",
+  "meeting_id": "2026-12-19-to-2026-12-20",
+  "observed_at": "2026-12-26T02:21:25.388Z",
+  "status": "BLOCKED_NO_AUTHENTIC_PRERACE_CANONICAL_PREDICTION",
+  "expected_main_races": [
+    "2026-12-20-cold-moon-stakes",
+    "2026-12-20-december-stakes",
+    "2026-12-20-asahi-hai-futurity-stakes"
+  ],
+  "registered_reviewed": [],
+  "official_schedule_url": "https://www.jra.go.jp/keiba/calendar2026/2026/12/1220.html",
+  "checked_main_commit": "b16a62938aa07bccde4953fdb442ff7a91b69029",
+  "checked_paths": [
+    "docs/data/races.json",
+    "docs/reports/",
+    "docs/pdfs/",
+    "e2e_validation/predictions/",
+    "e2e_validation/step1/",
+    "e2e_validation/snapshots/",
+    "e2e_validation/results/",
+    "e2e_validation/cases/",
+    "e2e_validation/requests/v314/",
+    "e2e_validation/inputs/v313/",
+    ".github/requests/jra-step1-direct-v1/"
+  ],
+  "findings": "No canonical formal prereace HTML/PDF, sealed final_bets or proof was found for these three race IDs in checked main paths. Dated branch-name search and listed workflow artifacts also did not locate them; absence of all possible off-repository evidence is not asserted.",
+  "official_result_acquisition": "Not performed for the three races because the mandatory prestart prediction prerequisite is not established; do not treat a missing forecast as a 0-yen pass.",
+  "weekly_improvement_decision": "not_evaluated",
+  "reason": "All six scheduled main races must have valid formal review and strict Grade A. Verified prestart predictions cannot be retrospectively fabricated.",
+  "preserve_immutable_sources": true,
+  "formal_prompt_changed": false,
+  "previous_e2e_comparisons_changed": false
+}
