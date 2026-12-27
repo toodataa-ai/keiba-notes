@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-27",
+  "meeting_id": "2026-12-26-to-2026-12-27",
+  "observed_at": "2026-12-27T10:23:22Z",
+  "status": "REVIEW_RECORDS_PREPARED_GRADE_A_AND_PUBLIC_HTTP_PENDING",
+  "official_result_confirmed_races": [
+    "2026-12-27-galaxy-stakes",
+    "2026-12-27-arima-kinen"
+  ],
+  "grade_a_cases_created": [
+    "2026-12-27-galaxy-stakes",
+    "2026-12-27-arima-kinen"
+  ],
+  "today_reviewed_count": 2,
+  "expected_weekly_main_count": 4,
+  "immutable_prerace_predictions": true,
+  "immutable_final_bets": true,
+  "immutable_original_html_pdf": true,
+  "official_result_sources": [
+    "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde0109202605081120261227%2F6D",
+    "https://app.jra.jp/JRADB/accessS.html?CNAME=sw01sde0106202605081120261227%2F1C"
+  ],
+  "refund_source_reviewed": true,
+  "prestart_proofs": [
+    {
+      "id": "2026-12-27-galaxy-stakes",
+      "proof": "a6d1e163299393d7e0974336f6b13963b9bb63fc",
+      "source_proof": "45d3c2dbb353cc152072b472d255c9e87d26c21c",
+      "report_sha": "a4420264cb99fd2988ba9465dde7eabb4987556e",
+      "pdf_sha": "28cf3783a4201d680f0dba5105d9d99dc96e00fa",
+      "source_hash_match": true
+    },
+    {
+      "id": "2026-12-27-arima-kinen",
+      "proof": "4d90be32128f8e06648733f4527e9fae60423355",
+      "source_proof": "48e90214a2d01bef5f8fb80eb0891c12b39909c7",
+      "report_sha": "cf727c3d7a634130f60b555b58fb07be0d7243a4",
+      "pdf_sha": "b78f6b55ce92f696e8022371b823115cfc015a6a",
+      "source_hash_match": true
+    }
+  ],
+  "weekly_improvement_decision": "not_evaluated",
+  "conservative_model_action": "no_change",
+  "weekly_reason": "Dec 26 Hanshin Cup and Hopeful Stakes absent from canonical registry; no matching formal report/PDF/prediction paths found on main. Do not retrospectively reconstruct. Four scheduled main races must all be reviewed before A/B/C improvement.",
+  "improvement_policy": {
+    "approval_classes": "A/B/C manual",
+    "automatic_promotion": false,
+    "preserve_old_versions": true,
+    "preserve_inflight_e2e": true,
+    "overfit_prevention": true,
+    "formal_prompt_changed": false
+  },
+  "publication_verification": {
+    "source_prerace_proof_bets_unchanged": true,
+    "formal_grade_a_strict_cases_validated": false,
+    "github_actions_result": "pending",
+    "public_http_byte_parity_verified": false
+  },
+  "blockers": [
+    "Dec 26 Hanshin Cup and Hopeful Stakes have no canonical registry entry or matched frozen report/PDF/prediction on main; weekly evaluation blocked.",
+    "Formal strict evaluator and live public byte parity pending."
+  ]
+}
