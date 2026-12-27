@@ -1,0 +1,2843 @@
+{
+ "schema": "step1_factors_v1",
+ "date": "2026-12-27",
+ "venue": "阪神",
+ "race_name": "ギャラクシーステークス",
+ "race_no": 11,
+ "distance_m": 1400,
+ "coef_version": "step1_factor_coef.json",
+ "generated_at": "2026-12-27T09:19:25+09:00",
+ "usage": "勝率に mult_total を掛けて全頭の合計を1に直す。kick_reference と theory_reference は各馬の reason に必ず書く",
+ "theory_version": "theory_eval_v1/adopted_v1.json",
+ "theory_note": null,
+ "theory_unavailable": {
+  "T5": "マジマジ（映像）：データなし",
+  "T8": "井内（調教）：データなし"
+ },
+ "horses": [
+  {
+   "no": 1,
+   "name": "シゲルショウグン",
+   "horse_id": "2020101694",
+   "trainer": "大橋 勇樹",
+   "trainer_id": "01065",
+   "trainer_factor": {
+    "t1": -0.0011,
+    "runs": 2575,
+    "top3": 561,
+    "top3_rate_raw": 0.218,
+    "base": 0.219,
+    "mult": 0.997
+   },
+   "kick_factor": {
+    "k2": 0.293,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "code": "2608050811",
+      "venue": "京都",
+      "race": "リーフ",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 36.2,
+      "rank": 2,
+      "field": 12,
+      "finish": 2,
+      "share_faster": 0.083
+     },
+     {
+      "date": "2026-11-08",
+      "code": "2608050211",
+      "venue": "京都",
+      "race": "みやこ",
+      "surface": "ダート",
+      "dist": 1800,
+      "last3f": 38.0,
+      "rank": 14,
+      "field": 16,
+      "finish": 13,
+      "share_faster": 0.812
+     },
+     {
+      "date": "2026-10-25",
+      "code": "2608040910",
+      "venue": "京都",
+      "race": "カノー",
+      "surface": "ダート",
+      "dist": 1800,
+      "last3f": 39.3,
+      "rank": 15,
+      "field": 15,
+      "finish": 14,
+      "share_faster": 0.933
+     }
+    ],
+    "mult": 0.896
+   },
+   "dist_factor": {
+    "apt": 0.1604,
+    "bucket_m": 1400,
+    "runs_in_bucket": 1,
+    "top3_in_bucket": 1,
+    "mult": 1.111
+   },
+   "mult_trainer": 0.997,
+   "mult_kick": 0.896,
+   "mult_dist": 1.111,
+   "mult_total": 0.975,
+   "kick_reference": "上がり3F順位（新しい順）：2位/12頭(36.2)・14位/16頭(38.0)・15位/15頭(39.3)",
+   "notes": [],
+   "theory_factor": [
+    {
+     "flag": "t4_rebound",
+     "theory": "T4",
+     "label": "前走激走の反動",
+     "side": "消し",
+     "mult": 0.982
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": true,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 0.982,
+   "theory_reference": "理論の印：前走激走の反動（消し ×0.982）／理論の総合 ×0.982"
+  },
+  {
+   "no": 2,
+   "name": "ナイトアクアリウム",
+   "horse_id": "2020103005",
+   "trainer": "杉山 佳明",
+   "trainer_id": "01178",
+   "trainer_factor": {
+    "t1": 0.0008,
+    "runs": 1765,
+    "top3": 388,
+    "top3_rate_raw": 0.22,
+    "base": 0.219,
+    "mult": 1.002
+   },
+   "kick_factor": {
+    "k2": 0.7345,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-12-20",
+      "code": "2607040611",
+      "venue": "中京",
+      "race": "コーS",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 35.7,
+      "rank": 1,
+      "field": 16,
+      "finish": 7,
+      "share_faster": 0.0
+     },
+     {
+      "date": "2026-10-31",
+      "code": "2605041011",
+      "venue": "東京",
+      "race": "ペルセ",
+      "surface": "ダート",
+      "dist": 1600,
+      "last3f": 35.2,
+      "rank": 2,
+      "field": 16,
+      "finish": 8,
+      "share_faster": 0.062
+     },
+     {
+      "date": "2026-05-30",
+      "code": "2605021111",
+      "venue": "東京",
+      "race": "アハル",
+      "surface": "ダート",
+      "dist": 1600,
+      "last3f": 35.2,
+      "rank": 1,
+      "field": 16,
+      "finish": 5,
+      "share_faster": 0.0
+     }
+    ],
+    "mult": 1.531
+   },
+   "dist_factor": {
+    "apt": -0.0366,
+    "bucket_m": 1400,
+    "runs_in_bucket": 12,
+    "top3_in_bucket": 4,
+    "mult": 0.975
+   },
+   "mult_trainer": 1.002,
+   "mult_kick": 1.531,
+   "mult_dist": 0.975,
+   "mult_total": 1.496,
+   "kick_reference": "上がり3F順位（新しい順）：1位/16頭(35.7)・2位/16頭(35.2)・1位/16頭(35.2)",
+   "notes": [],
+   "theory_factor": [],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.0,
+   "theory_reference": "理論の印：該当なし／理論の総合 ×1.000"
+  },
+  {
+   "no": 3,
+   "name": "ヴィヴァン",
+   "horse_id": "2018102040",
+   "trainer": "池江 泰寿",
+   "trainer_id": "01071",
+   "trainer_factor": {
+    "t1": 0.1135,
+    "runs": 2814,
+    "top3": 939,
+    "top3_rate_raw": 0.334,
+    "base": 0.219,
+    "mult": 1.248
+   },
+   "kick_factor": {
+    "k2": 0.475,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-11-22",
+      "code": "2605050511",
+      "venue": "東京",
+      "race": "霜月S",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 35.0,
+      "rank": 5,
+      "field": 16,
+      "finish": 7,
+      "share_faster": 0.25
+     },
+     {
+      "date": "2026-10-03",
+      "code": "2605040111",
+      "venue": "東京",
+      "race": "GCC",
+      "surface": "ダート",
+      "dist": 1600,
+      "last3f": 36.5,
+      "rank": 10,
+      "field": 15,
+      "finish": 9,
+      "share_faster": 0.6
+     },
+     {
+      "date": "2026-06-13",
+      "code": "2609030311",
+      "venue": "阪神",
+      "race": "三宮S",
+      "surface": "ダート",
+      "dist": 1800,
+      "last3f": 37.0,
+      "rank": 5,
+      "field": 16,
+      "finish": 8,
+      "share_faster": 0.25
+     }
+    ],
+    "mult": 1.158
+   },
+   "dist_factor": {
+    "apt": 0.141,
+    "bucket_m": 1400,
+    "runs_in_bucket": 10,
+    "top3_in_bucket": 6,
+    "mult": 1.104
+   },
+   "mult_trainer": 1.248,
+   "mult_kick": 1.158,
+   "mult_dist": 1.104,
+   "mult_total": 1.595,
+   "kick_reference": "上がり3F順位（新しい順）：5位/16頭(35.0)・10位/15頭(36.5)・5位/16頭(37.0)",
+   "notes": [],
+   "theory_factor": [],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.0,
+   "theory_reference": "理論の印：該当なし／理論の総合 ×1.000"
+  },
+  {
+   "no": 4,
+   "name": "バトゥーキ",
+   "horse_id": "2020101373",
+   "trainer": "浜田 多実雄",
+   "trainer_id": "01138",
+   "trainer_factor": {
+    "t1": -0.0144,
+    "runs": 2329,
+    "top3": 476,
+    "top3_rate_raw": 0.204,
+    "base": 0.219,
+    "mult": 0.967
+   },
+   "kick_factor": {
+    "k2": 0.625,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-12-20",
+      "code": "2607040611",
+      "venue": "中京",
+      "race": "コーS",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 36.3,
+      "rank": 5,
+      "field": 16,
+      "finish": 10,
+      "share_faster": 0.25
+     },
+     {
+      "date": "2026-10-25",
+      "code": "2605040911",
+      "venue": "東京",
+      "race": "神無S",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 35.8,
+      "rank": 3,
+      "field": 16,
+      "finish": 9,
+      "share_faster": 0.125
+     },
+     {
+      "date": "2026-04-04",
+      "code": "2609020310",
+      "venue": "阪神",
+      "race": "ポラリ",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 35.5,
+      "rank": 3,
+      "field": 16,
+      "finish": 4,
+      "share_faster": 0.125
+     }
+    ],
+    "mult": 1.43
+   },
+   "dist_factor": {
+    "apt": 0.0585,
+    "bucket_m": 1400,
+    "runs_in_bucket": 16,
+    "top3_in_bucket": 9,
+    "mult": 1.042
+   },
+   "mult_trainer": 0.967,
+   "mult_kick": 1.43,
+   "mult_dist": 1.042,
+   "mult_total": 1.405,
+   "kick_reference": "上がり3F順位（新しい順）：5位/16頭(36.3)・3位/16頭(35.8)・3位/16頭(35.5)",
+   "notes": [],
+   "theory_factor": [
+    {
+     "flag": "t7_sire_cond_bad",
+     "theory": "T7",
+     "label": "血統×条件×",
+     "side": "消し",
+     "mult": 0.975
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": true,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 0.975,
+   "theory_reference": "理論の印：血統×条件×（消し ×0.975）／理論の総合 ×0.975"
+  },
+  {
+   "no": 5,
+   "name": "トウカイマシェリ",
+   "horse_id": "2023105481",
+   "trainer": "高柳 大輔",
+   "trainer_id": "01159",
+   "trainer_factor": {
+    "t1": 0.0564,
+    "runs": 2253,
+    "top3": 622,
+    "top3_rate_raw": 0.276,
+    "base": 0.219,
+    "mult": 1.138
+   },
+   "kick_factor": {
+    "k2": 0.5355,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2025-07-20",
+      "code": "2502011211",
+      "venue": "函館",
+      "race": "函館2",
+      "surface": "芝",
+      "dist": 1200,
+      "last3f": 34.3,
+      "rank": 5,
+      "field": 12,
+      "finish": 7,
+      "share_faster": 0.333
+     },
+     {
+      "date": "2025-07-05",
+      "code": "2502010701",
+      "venue": "函館",
+      "race": "未勝利",
+      "surface": "芝",
+      "dist": 1200,
+      "last3f": 36.1,
+      "rank": 2,
+      "field": 8,
+      "finish": 1,
+      "share_faster": 0.125
+     },
+     {
+      "date": "2025-06-21",
+      "code": "2502010305",
+      "venue": "函館",
+      "race": "新馬",
+      "surface": "芝",
+      "dist": 1200,
+      "last3f": 35.3,
+      "rank": 7,
+      "field": 15,
+      "finish": 2,
+      "share_faster": 0.4
+     }
+    ],
+    "mult": 1.261
+   },
+   "dist_factor": {
+    "apt": 0.0,
+    "bucket_m": 1400,
+    "runs_in_bucket": 0,
+    "top3_in_bucket": 0,
+    "mult": 1.0
+   },
+   "mult_trainer": 1.138,
+   "mult_kick": 1.261,
+   "mult_dist": 1.0,
+   "mult_total": 1.487,
+   "kick_reference": "上がり3F順位（新しい順）：5位/12頭(34.3)・2位/8頭(36.1)・7位/15頭(35.3)",
+   "notes": [],
+   "theory_factor": [
+    {
+     "flag": "t2_outside_loss",
+     "theory": "T2",
+     "label": "前走の外回しロス",
+     "side": "評価",
+     "mult": 1.036
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": true,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.036,
+   "theory_reference": "理論の印：前走の外回しロス（評価 ×1.036）／理論の総合 ×1.036"
+  },
+  {
+   "no": 6,
+   "name": "タガノエルピーダ",
+   "horse_id": "2021106550",
+   "trainer": "斉藤 崇史",
+   "trainer_id": "01151",
+   "trainer_factor": {
+    "t1": 0.0916,
+    "runs": 2551,
+    "top3": 795,
+    "top3_rate_raw": 0.312,
+    "base": 0.219,
+    "mult": 1.235
+   },
+   "kick_factor": {
+    "k2": 0.2863,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-10-24",
+      "code": "2608040811",
+      "venue": "京都",
+      "race": "カシオ",
+      "surface": "芝",
+      "dist": 1800,
+      "last3f": 34.5,
+      "rank": 12,
+      "field": 16,
+      "finish": 3,
+      "share_faster": 0.688
+     },
+     {
+      "date": "2026-08-22",
+      "code": "2604030107",
+      "venue": "新潟",
+      "race": "朱鷺S",
+      "surface": "芝",
+      "dist": 1400,
+      "last3f": 34.5,
+      "rank": 11,
+      "field": 18,
+      "finish": 6,
+      "share_faster": 0.556
+     },
+     {
+      "date": "2026-06-21",
+      "code": "2609030611",
+      "venue": "阪神",
+      "race": "しらさ",
+      "surface": "芝",
+      "dist": 1600,
+      "last3f": 35.7,
+      "rank": 12,
+      "field": 18,
+      "finish": 12,
+      "share_faster": 0.611
+     }
+    ],
+    "mult": 0.887
+   },
+   "dist_factor": {
+    "apt": 0.0524,
+    "bucket_m": 1400,
+    "runs_in_bucket": 2,
+    "top3_in_bucket": 1,
+    "mult": 1.037
+   },
+   "mult_trainer": 1.235,
+   "mult_kick": 0.887,
+   "mult_dist": 1.037,
+   "mult_total": 1.183,
+   "kick_reference": "上がり3F順位（新しい順）：12位/16頭(34.5)・11位/18頭(34.5)・12位/18頭(35.7)",
+   "notes": [],
+   "theory_factor": [
+    {
+     "flag": "t4_shorten",
+     "theory": "T4",
+     "label": "距離短縮",
+     "side": "評価",
+     "mult": 1.023
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "theory": "T9",
+     "label": "スピード指数1位の人気薄",
+     "side": "評価",
+     "mult": 1.018
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": true,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": true,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.041,
+   "theory_reference": "理論の印：距離短縮（評価 ×1.023）・スピード指数1位の人気薄（評価 ×1.018）／理論の総合 ×1.041"
+  },
+  {
+   "no": 7,
+   "name": "スリーピース",
+   "horse_id": "2022104972",
+   "trainer": "武井 亮",
+   "trainer_id": "01147",
+   "trainer_factor": {
+    "t1": 0.0387,
+    "runs": 2468,
+    "top3": 637,
+    "top3_rate_raw": 0.258,
+    "base": 0.219,
+    "mult": 1.093
+   },
+   "kick_factor": {
+    "k2": 0.3448,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "code": "2608050811",
+      "venue": "京都",
+      "race": "リーフ",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 38.3,
+      "rank": 8,
+      "field": 12,
+      "finish": 8,
+      "share_faster": 0.583
+     },
+     {
+      "date": "2026-11-15",
+      "code": "2603030411",
+      "venue": "福島",
+      "race": "福民友",
+      "surface": "ダート",
+      "dist": 1700,
+      "last3f": 38.5,
+      "rank": 10,
+      "field": 15,
+      "finish": 9,
+      "share_faster": 0.6
+     },
+     {
+      "date": "2026-10-25",
+      "code": "2605040911",
+      "venue": "東京",
+      "race": "神無S",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 36.1,
+      "rank": 8,
+      "field": 16,
+      "finish": 5,
+      "share_faster": 0.438
+     }
+    ],
+    "mult": 0.964
+   },
+   "dist_factor": {
+    "apt": -0.166,
+    "bucket_m": 1400,
+    "runs_in_bucket": 9,
+    "top3_in_bucket": 2,
+    "mult": 0.9
+   },
+   "mult_trainer": 1.093,
+   "mult_kick": 0.964,
+   "mult_dist": 0.9,
+   "mult_total": 0.948,
+   "kick_reference": "上がり3F順位（新しい順）：8位/12頭(38.3)・10位/15頭(38.5)・8位/16頭(36.1)",
+   "notes": [],
+   "theory_factor": [],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.0,
+   "theory_reference": "理論の印：該当なし／理論の総合 ×1.000"
+  },
+  {
+   "no": 8,
+   "name": "ニシキギミッチー",
+   "horse_id": "2020105144",
+   "trainer": "鈴木 伸尋",
+   "trainer_id": "01026",
+   "trainer_factor": {
+    "t1": -0.004,
+    "runs": 2201,
+    "top3": 473,
+    "top3_rate_raw": 0.215,
+    "base": 0.219,
+    "mult": 0.991
+   },
+   "kick_factor": {
+    "k2": 0.7167,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "code": "2608050811",
+      "venue": "京都",
+      "race": "リーフ",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 36.0,
+      "rank": 1,
+      "field": 12,
+      "finish": 3,
+      "share_faster": 0.0
+     },
+     {
+      "date": "2026-10-25",
+      "code": "2605040911",
+      "venue": "東京",
+      "race": "神無S",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 35.3,
+      "rank": 1,
+      "field": 16,
+      "finish": 6,
+      "share_faster": 0.0
+     },
+     {
+      "date": "2026-07-05",
+      "code": "2603020411",
+      "venue": "福島",
+      "race": "ジュラ",
+      "surface": "ダート",
+      "dist": 1700,
+      "last3f": 37.6,
+      "rank": 3,
+      "field": 15,
+      "finish": 6,
+      "share_faster": 0.133
+     }
+    ],
+    "mult": 1.531
+   },
+   "dist_factor": {
+    "apt": 0.0972,
+    "bucket_m": 1400,
+    "runs_in_bucket": 15,
+    "top3_in_bucket": 7,
+    "mult": 1.07
+   },
+   "mult_trainer": 0.991,
+   "mult_kick": 1.531,
+   "mult_dist": 1.07,
+   "mult_total": 1.623,
+   "kick_reference": "上がり3F順位（新しい順）：1位/12頭(36.0)・1位/16頭(35.3)・3位/15頭(37.6)",
+   "notes": [],
+   "theory_factor": [],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.0,
+   "theory_reference": "理論の印：該当なし／理論の総合 ×1.000"
+  },
+  {
+   "no": 9,
+   "name": "ドンレパルス",
+   "horse_id": "2019100553",
+   "trainer": "高木 登",
+   "trainer_id": "01088",
+   "trainer_factor": {
+    "t1": 0.0492,
+    "runs": 2530,
+    "top3": 680,
+    "top3_rate_raw": 0.269,
+    "base": 0.219,
+    "mult": 1.12
+   },
+   "kick_factor": {
+    "k2": 0.6093,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-12-06",
+      "code": "2609050211",
+      "venue": "阪神",
+      "race": "りんく",
+      "surface": "ダート",
+      "dist": 1200,
+      "last3f": 35.3,
+      "rank": 7,
+      "field": 16,
+      "finish": 7,
+      "share_faster": 0.375
+     },
+     {
+      "date": "2026-10-04",
+      "code": "2608040210",
+      "venue": "京都",
+      "race": "藤森S",
+      "surface": "ダート",
+      "dist": 1200,
+      "last3f": 35.1,
+      "rank": 4,
+      "field": 16,
+      "finish": 9,
+      "share_faster": 0.188
+     },
+     {
+      "date": "2026-09-13",
+      "code": "2606040410",
+      "venue": "中山",
+      "race": "初風S",
+      "surface": "ダート",
+      "dist": 1200,
+      "last3f": 36.0,
+      "rank": 1,
+      "field": 10,
+      "finish": 1,
+      "share_faster": 0.0
+     }
+    ],
+    "mult": 1.399
+   },
+   "dist_factor": {
+    "apt": -0.0152,
+    "bucket_m": 1400,
+    "runs_in_bucket": 6,
+    "top3_in_bucket": 2,
+    "mult": 0.989
+   },
+   "mult_trainer": 1.12,
+   "mult_kick": 1.399,
+   "mult_dist": 0.989,
+   "mult_total": 1.57,
+   "kick_reference": "上がり3F順位（新しい順）：7位/16頭(35.3)・4位/16頭(35.1)・1位/10頭(36.0)",
+   "notes": [],
+   "theory_factor": [
+    {
+     "flag": "t7_sire_cond_good",
+     "theory": "T7",
+     "label": "血統×条件○",
+     "side": "評価",
+     "mult": 1.013
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": true,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.013,
+   "theory_reference": "理論の印：血統×条件○（評価 ×1.013）／理論の総合 ×1.013"
+  },
+  {
+   "no": 10,
+   "name": "ヨリノレジェンド",
+   "horse_id": "2022102202",
+   "trainer": "奥村 豊",
+   "trainer_id": "01146",
+   "trainer_factor": {
+    "t1": 0.0384,
+    "runs": 2583,
+    "top3": 666,
+    "top3_rate_raw": 0.258,
+    "base": 0.219,
+    "mult": 1.092
+   },
+   "kick_factor": {
+    "k2": 0.5468,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-12-20",
+      "code": "2607040611",
+      "venue": "中京",
+      "race": "コーS",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 36.2,
+      "rank": 3,
+      "field": 16,
+      "finish": 5,
+      "share_faster": 0.125
+     },
+     {
+      "date": "2026-10-25",
+      "code": "2605040911",
+      "venue": "東京",
+      "race": "神無S",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 37.3,
+      "rank": 12,
+      "field": 16,
+      "finish": 4,
+      "share_faster": 0.688
+     },
+     {
+      "date": "2026-09-06",
+      "code": "2609040210",
+      "venue": "阪神",
+      "race": "オーク",
+      "surface": "ダート",
+      "dist": 1200,
+      "last3f": 34.8,
+      "rank": 1,
+      "field": 13,
+      "finish": 1,
+      "share_faster": 0.0
+     }
+    ],
+    "mult": 1.281
+   },
+   "dist_factor": {
+    "apt": -0.0224,
+    "bucket_m": 1400,
+    "runs_in_bucket": 7,
+    "top3_in_bucket": 3,
+    "mult": 0.984
+   },
+   "mult_trainer": 1.092,
+   "mult_kick": 1.281,
+   "mult_dist": 0.984,
+   "mult_total": 1.394,
+   "kick_reference": "上がり3F順位（新しい順）：3位/16頭(36.2)・12位/16頭(37.3)・1位/13頭(34.8)",
+   "notes": [],
+   "theory_factor": [
+    {
+     "flag": "t7_sire_cond_good",
+     "theory": "T7",
+     "label": "血統×条件○",
+     "side": "評価",
+     "mult": 1.013
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": true,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.013,
+   "theory_reference": "理論の印：血統×条件○（評価 ×1.013）／理論の総合 ×1.013"
+  },
+  {
+   "no": 11,
+   "name": "エストレヤデベレン",
+   "horse_id": "2021106587",
+   "trainer": "武 幸四郎",
+   "trainer_id": "01160",
+   "trainer_factor": {
+    "t1": 0.0865,
+    "runs": 2214,
+    "top3": 679,
+    "top3_rate_raw": 0.307,
+    "base": 0.219,
+    "mult": 1.22
+   },
+   "kick_factor": {
+    "k2": 0.4688,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-02-15",
+      "code": "2605010610",
+      "venue": "東京",
+      "race": "バレン",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 35.5,
+      "rank": 7,
+      "field": 16,
+      "finish": 11,
+      "share_faster": 0.375
+     },
+     {
+      "date": "2026-01-17",
+      "code": "2608010611",
+      "venue": "京都",
+      "race": "羅生門",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 36.1,
+      "rank": 4,
+      "field": 16,
+      "finish": 1,
+      "share_faster": 0.188
+     },
+     {
+      "date": "2025-11-29",
+      "code": "2505050710",
+      "venue": "東京",
+      "race": "シャン",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 36.2,
+      "rank": 10,
+      "field": 16,
+      "finish": 3,
+      "share_faster": 0.562
+     }
+    ],
+    "mult": 1.148
+   },
+   "dist_factor": {
+    "apt": 0.0549,
+    "bucket_m": 1400,
+    "runs_in_bucket": 12,
+    "top3_in_bucket": 7,
+    "mult": 1.039
+   },
+   "mult_trainer": 1.22,
+   "mult_kick": 1.148,
+   "mult_dist": 1.039,
+   "mult_total": 1.419,
+   "kick_reference": "上がり3F順位（新しい順）：7位/16頭(35.5)・4位/16頭(36.1)・10位/16頭(36.2)",
+   "notes": [],
+   "theory_factor": [
+    {
+     "flag": "t7_sire_cond_bad",
+     "theory": "T7",
+     "label": "血統×条件×",
+     "side": "消し",
+     "mult": 0.975
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": true,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 0.975,
+   "theory_reference": "理論の印：血統×条件×（消し ×0.975）／理論の総合 ×0.975"
+  },
+  {
+   "no": 12,
+   "name": "メイショウシンタケ",
+   "horse_id": "2018106318",
+   "trainer": "千田 輝彦",
+   "trainer_id": "01120",
+   "trainer_factor": {
+    "t1": -0.0186,
+    "runs": 2339,
+    "top3": 468,
+    "top3_rate_raw": 0.2,
+    "base": 0.219,
+    "mult": 0.958
+   },
+   "kick_factor": {
+    "k2": 0.326,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-11-01",
+      "code": "2608041111",
+      "venue": "京都",
+      "race": "まほろ",
+      "surface": "芝",
+      "dist": 1600,
+      "last3f": 33.2,
+      "rank": 3,
+      "field": 13,
+      "finish": 13,
+      "share_faster": 0.154
+     },
+     {
+      "date": "2026-09-27",
+      "code": "2609040911",
+      "venue": "阪神",
+      "race": "ポート",
+      "surface": "芝",
+      "dist": 1600,
+      "last3f": 35.0,
+      "rank": 15,
+      "field": 16,
+      "finish": 15,
+      "share_faster": 0.875
+     },
+     {
+      "date": "2026-06-21",
+      "code": "2609030611",
+      "venue": "阪神",
+      "race": "しらさ",
+      "surface": "芝",
+      "dist": 1600,
+      "last3f": 35.9,
+      "rank": 13,
+      "field": 18,
+      "finish": 18,
+      "share_faster": 0.667
+     }
+    ],
+    "mult": 0.939
+   },
+   "dist_factor": {
+    "apt": 0.0702,
+    "bucket_m": 1400,
+    "runs_in_bucket": 8,
+    "top3_in_bucket": 2,
+    "mult": 1.05
+   },
+   "mult_trainer": 0.958,
+   "mult_kick": 0.939,
+   "mult_dist": 1.05,
+   "mult_total": 0.942,
+   "kick_reference": "上がり3F順位（新しい順）：3位/13頭(33.2)・15位/16頭(35.0)・13位/18頭(35.9)",
+   "notes": [],
+   "theory_factor": [
+    {
+     "flag": "t4_shorten",
+     "theory": "T4",
+     "label": "距離短縮",
+     "side": "評価",
+     "mult": 1.023
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "theory": "T7",
+     "label": "血統×条件×",
+     "side": "消し",
+     "mult": 0.975
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": true,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": true,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 0.997,
+   "theory_reference": "理論の印：距離短縮（評価 ×1.023）・血統×条件×（消し ×0.975）／理論の総合 ×0.997"
+  },
+  {
+   "no": 13,
+   "name": "ヒルノドゴール",
+   "horse_id": "2021103786",
+   "trainer": "北出 成人",
+   "trainer_id": "01078",
+   "trainer_factor": {
+    "t1": -0.0119,
+    "runs": 2595,
+    "top3": 537,
+    "top3_rate_raw": 0.207,
+    "base": 0.219,
+    "mult": 0.973
+   },
+   "kick_factor": {
+    "k2": 0.579,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "code": "2608050811",
+      "venue": "京都",
+      "race": "リーフ",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 37.4,
+      "rank": 6,
+      "field": 12,
+      "finish": 6,
+      "share_faster": 0.417
+     },
+     {
+      "date": "2026-10-03",
+      "code": "2605040111",
+      "venue": "東京",
+      "race": "GCC",
+      "surface": "ダート",
+      "dist": 1600,
+      "last3f": 35.9,
+      "rank": 4,
+      "field": 15,
+      "finish": 8,
+      "share_faster": 0.2
+     },
+     {
+      "date": "2026-09-12",
+      "code": "2606040311",
+      "venue": "中山",
+      "race": "ラジ日",
+      "surface": "ダート",
+      "dist": 1200,
+      "last3f": 34.7,
+      "rank": 2,
+      "field": 15,
+      "finish": 9,
+      "share_faster": 0.067
+     }
+    ],
+    "mult": 1.341
+   },
+   "dist_factor": {
+    "apt": 0.0647,
+    "bucket_m": 1400,
+    "runs_in_bucket": 14,
+    "top3_in_bucket": 6,
+    "mult": 1.046
+   },
+   "mult_trainer": 0.973,
+   "mult_kick": 1.341,
+   "mult_dist": 1.046,
+   "mult_total": 1.378,
+   "kick_reference": "上がり3F順位（新しい順）：6位/12頭(37.4)・4位/15頭(35.9)・2位/15頭(34.7)",
+   "notes": [],
+   "theory_factor": [
+    {
+     "flag": "t2_outside_loss",
+     "theory": "T2",
+     "label": "前走の外回しロス",
+     "side": "評価",
+     "mult": 1.036
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "theory": "T7",
+     "label": "血統×条件×",
+     "side": "消し",
+     "mult": 0.975
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": true,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": true,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.01,
+   "theory_reference": "理論の印：前走の外回しロス（評価 ×1.036）・血統×条件×（消し ×0.975）／理論の総合 ×1.010"
+  },
+  {
+   "no": 14,
+   "name": "アドマイヤデイトナ",
+   "horse_id": "2022104584",
+   "trainer": "加藤 征弘",
+   "trainer_id": "01059",
+   "trainer_factor": {
+    "t1": 0.0737,
+    "runs": 2418,
+    "top3": 710,
+    "top3_rate_raw": 0.294,
+    "base": 0.219,
+    "mult": 1.185
+   },
+   "kick_factor": {
+    "k2": 0.2365,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-10-31",
+      "code": "2605041011",
+      "venue": "東京",
+      "race": "ペルセ",
+      "surface": "ダート",
+      "dist": 1600,
+      "last3f": 36.6,
+      "rank": 10,
+      "field": 16,
+      "finish": 13,
+      "share_faster": 0.562
+     },
+     {
+      "date": "2026-04-26",
+      "code": "2605020210",
+      "venue": "東京",
+      "race": "オアシ",
+      "surface": "ダート",
+      "dist": 1600,
+      "last3f": 37.3,
+      "rank": 14,
+      "field": 15,
+      "finish": 13,
+      "share_faster": 0.867
+     },
+     {
+      "date": "2025-11-15",
+      "code": "2505050311",
+      "venue": "東京",
+      "race": "武蔵野",
+      "surface": "ダート",
+      "dist": 1600,
+      "last3f": 36.1,
+      "rank": 11,
+      "field": 16,
+      "finish": 14,
+      "share_faster": 0.625
+     }
+    ],
+    "mult": 0.827
+   },
+   "dist_factor": {
+    "apt": 0.0,
+    "bucket_m": 1400,
+    "runs_in_bucket": 0,
+    "top3_in_bucket": 0,
+    "mult": 1.0
+   },
+   "mult_trainer": 1.185,
+   "mult_kick": 0.827,
+   "mult_dist": 1.0,
+   "mult_total": 1.003,
+   "kick_reference": "上がり3F順位（新しい順）：10位/16頭(36.6)・14位/15頭(37.3)・11位/16頭(36.1)",
+   "notes": [],
+   "theory_factor": [
+    {
+     "flag": "t4_shorten",
+     "theory": "T4",
+     "label": "距離短縮",
+     "side": "評価",
+     "mult": 1.023
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": true,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": false,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.023,
+   "theory_reference": "理論の印：距離短縮（評価 ×1.023）／理論の総合 ×1.023"
+  },
+  {
+   "no": 15,
+   "name": "スリールミニョン",
+   "horse_id": "2022105755",
+   "trainer": "高橋 康之",
+   "trainer_id": "01135",
+   "trainer_factor": {
+    "t1": -0.0697,
+    "runs": 2299,
+    "top3": 341,
+    "top3_rate_raw": 0.148,
+    "base": 0.219,
+    "mult": 0.852
+   },
+   "kick_factor": {
+    "k2": 0.1113,
+    "runs_used": 3,
+    "recent": [
+     {
+      "date": "2026-11-29",
+      "code": "2608050811",
+      "venue": "京都",
+      "race": "リーフ",
+      "surface": "ダート",
+      "dist": 1400,
+      "last3f": 40.1,
+      "rank": 11,
+      "field": 12,
+      "finish": 11,
+      "share_faster": 0.833
+     },
+     {
+      "date": "2026-08-22",
+      "code": "2604030107",
+      "venue": "新潟",
+      "race": "朱鷺S",
+      "surface": "芝",
+      "dist": 1400,
+      "last3f": 35.1,
+      "rank": 18,
+      "field": 18,
+      "finish": 15,
+      "share_faster": 0.944
+     },
+     {
+      "date": "2026-06-21",
+      "code": "2609030611",
+      "venue": "阪神",
+      "race": "しらさ",
+      "surface": "芝",
+      "dist": 1600,
+      "last3f": 36.0,
+      "rank": 15,
+      "field": 18,
+      "finish": 13,
+      "share_faster": 0.778
+     }
+    ],
+    "mult": 0.694
+   },
+   "dist_factor": {
+    "apt": 0.0865,
+    "bucket_m": 1400,
+    "runs_in_bucket": 10,
+    "top3_in_bucket": 4,
+    "mult": 1.062
+   },
+   "mult_trainer": 0.852,
+   "mult_kick": 0.694,
+   "mult_dist": 1.062,
+   "mult_total": 0.636,
+   "kick_reference": "上がり3F順位（新しい順）：11位/12頭(40.1)・18位/18頭(35.1)・15位/18頭(36.0)",
+   "notes": [],
+   "theory_factor": [
+    {
+     "flag": "t7_sire_cond_good",
+     "theory": "T7",
+     "label": "血統×条件○",
+     "side": "評価",
+     "mult": 1.013
+    }
+   ],
+   "theory_all_flags": [
+    {
+     "flag": "t0_handicap_drop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.05
+    },
+    {
+     "flag": "t1_against_bias",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t1_cond_back",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t2_outside_loss",
+     "on": false,
+     "adopted": true,
+     "mult": 1.036
+    },
+    {
+     "flag": "t3_lone_leader",
+     "on": false,
+     "adopted": true,
+     "mult": 0.978
+    },
+    {
+     "flag": "t3_contested_front",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t3_closer_fast_pace",
+     "on": false,
+     "adopted": true,
+     "mult": 0.981
+    },
+    {
+     "flag": "t4_rebound",
+     "on": false,
+     "adopted": true,
+     "mult": 0.982
+    },
+    {
+     "flag": "t4_heavy_schedule",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_fresh",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t4_shorten",
+     "on": false,
+     "adopted": true,
+     "mult": 1.023
+    },
+    {
+     "flag": "t6_lap_match",
+     "on": false,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t6_lap_mismatch",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    },
+    {
+     "flag": "t7_sire_cond_good",
+     "on": true,
+     "adopted": true,
+     "mult": 1.013
+    },
+    {
+     "flag": "t7_sire_cond_bad",
+     "on": false,
+     "adopted": true,
+     "mult": 0.975
+    },
+    {
+     "flag": "t9_speed_top_unpop",
+     "on": false,
+     "adopted": true,
+     "mult": 1.018
+    },
+    {
+     "flag": "t9_speed_low",
+     "on": true,
+     "adopted": false,
+     "mult": 1.0
+    }
+   ],
+   "mult_theory": 1.013,
+   "theory_reference": "理論の印：血統×条件○（評価 ×1.013）／理論の総合 ×1.013"
+  }
+ ]
+}
