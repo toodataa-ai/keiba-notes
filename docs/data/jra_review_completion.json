@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T02:22:04.068706+00:00",
+  "generated_at": "2026-12-27T10:26:22.068979+00:00",
   "policy": {
     "formal_grade_a_independent_of_research": true,
     "never_reconstruct_missing_prerace_experience": true,
@@ -11,12 +11,12 @@
   "latest_formal_prompt_version": "v3.13",
   "formal_grade_a": {
     "passed": true,
-    "validated_case_count": 55,
+    "validated_case_count": 57,
     "errors": []
   },
   "shadow_research": {
     "state": "evidence_incomplete",
-    "prerace_evidence_gap_count": 54,
+    "prerace_evidence_gap_count": 56,
     "evidence_gaps": [
       {
         "race_id": "2026-10-10-mimuro-stakes",
@@ -338,6 +338,18 @@
       },
       {
         "race_id": "2026-12-19-turquoise-stakes",
+        "version": "v3.13",
+        "cause": "race_context.race_category is required",
+        "source": "sealed_prediction_missing_prerace_fields"
+      },
+      {
+        "race_id": "2026-12-27-arima-kinen",
+        "version": "v3.13",
+        "cause": "race_context.race_category is required",
+        "source": "sealed_prediction_missing_prerace_fields"
+      },
+      {
+        "race_id": "2026-12-27-galaxy-stakes",
         "version": "v3.13",
         "cause": "race_context.race_category is required",
         "source": "sealed_prediction_missing_prerace_fields"
@@ -924,7 +936,7 @@
         "2026-12-26",
         "2026-12-27"
       ],
-      "registered_races": 0,
+      "registered_races": 2,
       "expected_races": 4,
       "formal_grade_a_review_state": "pending",
       "races": [
@@ -946,19 +958,15 @@
         },
         {
           "race_id": "2026-12-27-galaxy-stakes",
-          "date": null,
-          "formal_state": "pending",
-          "reasons": [
-            "missing_registry_entry"
-          ]
+          "date": "2026-12-27",
+          "formal_state": "complete",
+          "reasons": []
         },
         {
           "race_id": "2026-12-27-arima-kinen",
-          "date": null,
-          "formal_state": "pending",
-          "reasons": [
-            "missing_registry_entry"
-          ]
+          "date": "2026-12-27",
+          "formal_state": "complete",
+          "reasons": []
         }
       ],
       "weekly_improvement_decision": "not_evaluated",

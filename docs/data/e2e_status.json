@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T11:32:10+00:00",
+  "generated_at": "2026-12-27T10:26:17+00:00",
   "mode": "report_only",
   "case_counts": {
-    "strict": 55,
+    "strict": 57,
     "historical_replay": 0,
     "synthetic": 0,
-    "prediction_entries": 55
+    "prediction_entries": 57
   },
   "versions": {
     "v3.12": {
@@ -57,11 +57,11 @@
     },
     "v3.13": {
       "all_non_synthetic": {
-        "cases": 51,
-        "honmei_win_rate": 0.27451,
-        "honmei_top3_rate": 0.490196,
-        "top3_marks_capture_rate": 0.411765,
-        "winner_in_top3_marks_rate": 0.568627,
+        "cases": 53,
+        "honmei_win_rate": 0.264151,
+        "honmei_top3_rate": 0.490566,
+        "top3_marks_capture_rate": 0.421384,
+        "winner_in_top3_marks_rate": 0.566038,
         "winner_mean_rank": null,
         "winner_mrr": null,
         "win_brier": null,
@@ -69,21 +69,21 @@
         "top3_brier": null,
         "going_log_loss": null,
         "pace_log_loss": null,
-        "stake_yen": 151100,
-        "payout_yen": 77090,
-        "roi_pct": 51.019,
-        "bet_cases": 51,
+        "stake_yen": 157500,
+        "payout_yen": 78130,
+        "roi_pct": 49.606,
+        "bet_cases": 53,
         "probability_cases": {
           "win": 0,
           "top3": 0
         }
       },
       "strict": {
-        "cases": 51,
-        "honmei_win_rate": 0.27451,
-        "honmei_top3_rate": 0.490196,
-        "top3_marks_capture_rate": 0.411765,
-        "winner_in_top3_marks_rate": 0.568627,
+        "cases": 53,
+        "honmei_win_rate": 0.264151,
+        "honmei_top3_rate": 0.490566,
+        "top3_marks_capture_rate": 0.421384,
+        "winner_in_top3_marks_rate": 0.566038,
         "winner_mean_rank": null,
         "winner_mrr": null,
         "win_brier": null,
@@ -91,10 +91,10 @@
         "top3_brier": null,
         "going_log_loss": null,
         "pace_log_loss": null,
-        "stake_yen": 151100,
-        "payout_yen": 77090,
-        "roi_pct": 51.019,
-        "bet_cases": 51,
+        "stake_yen": 157500,
+        "payout_yen": 78130,
+        "roi_pct": 49.606,
+        "bet_cases": 53,
         "probability_cases": {
           "win": 0,
           "top3": 0
@@ -169,7 +169,7 @@
   "coverage": {
     "strict_probability_win_cases": 0,
     "strict_probability_top3_cases": 0,
-    "strict_bet_cases": 55
+    "strict_bet_cases": 57
   },
   "errors": [],
   "entries": [
@@ -2364,6 +2364,86 @@
         "stake_yen": 1300,
         "payout_yen": 0,
         "roi_pct": 0.0,
+        "going_log_loss": null,
+        "pace_log_loss": null,
+        "win_brier": null,
+        "win_log_loss": null,
+        "top3_brier": null,
+        "win_probability_coverage": false,
+        "top3_probability_coverage": false
+      }
+    },
+    {
+      "race_id": "2026-12-27-arima-kinen",
+      "date": "2026-12-27",
+      "venue": "中山",
+      "surface": "turf",
+      "race": "有馬記念",
+      "grade": "prospective_strict",
+      "version": "v3.13",
+      "prediction_path": "e2e_validation/predictions/2026-12-27-arima-kinen/v3.15-run52061415629-attempt1-sealed.json",
+      "proof": {
+        "grade": "prospective_strict",
+        "proof_commit": "4d90be32128f8e06648733f4527e9fae60423355",
+        "proof_commit_at": "2026-12-27T05:22:09+00:00",
+        "read_from_proof_commit": true
+      },
+      "manifest": {
+        "present": true,
+        "valid": true,
+        "path": "e2e_validation/manifests/v3.13.json",
+        "component_count": 104
+      },
+      "metrics": {
+        "honmei_win": 0,
+        "honmei_top3": 1,
+        "top3_marks_capture": 0.666667,
+        "winner_in_top3_marks": 1,
+        "winner_rank": null,
+        "winner_mrr": null,
+        "stake_yen": 400,
+        "payout_yen": 0,
+        "roi_pct": 0.0,
+        "going_log_loss": null,
+        "pace_log_loss": null,
+        "win_brier": null,
+        "win_log_loss": null,
+        "top3_brier": null,
+        "win_probability_coverage": false,
+        "top3_probability_coverage": false
+      }
+    },
+    {
+      "race_id": "2026-12-27-galaxy-stakes",
+      "date": "2026-12-27",
+      "venue": "阪神",
+      "surface": "dirt",
+      "race": "ギャラクシーステークス",
+      "grade": "prospective_strict",
+      "version": "v3.13",
+      "prediction_path": "e2e_validation/predictions/2026-12-27-galaxy-stakes/v3.15-run52061379844-attempt1-sealed.json",
+      "proof": {
+        "grade": "prospective_strict",
+        "proof_commit": "a6d1e163299393d7e0974336f6b13963b9bb63fc",
+        "proof_commit_at": "2026-12-27T05:17:33+00:00",
+        "read_from_proof_commit": true
+      },
+      "manifest": {
+        "present": true,
+        "valid": true,
+        "path": "e2e_validation/manifests/v3.13.json",
+        "component_count": 104
+      },
+      "metrics": {
+        "honmei_win": 0,
+        "honmei_top3": 0,
+        "top3_marks_capture": 0.666667,
+        "winner_in_top3_marks": 0,
+        "winner_rank": null,
+        "winner_mrr": null,
+        "stake_yen": 6000,
+        "payout_yen": 1040,
+        "roi_pct": 17.333,
         "going_log_loss": null,
         "pace_log_loss": null,
         "win_brier": null,
