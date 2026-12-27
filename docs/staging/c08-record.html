@@ -117,5 +117,6 @@ fetch('data/c08_record_v1.json',{cache:'no-store'}).then(r=>r.json()).then(async
   document.getElementById('past').innerHTML='<tr><th class="l">期間</th><th>走数</th><th>勝ち</th><th>A/E</th><th>単勝回収率</th><th>複勝回収率</th></tr>'+D.past.map(p=>`<tr><td class="l">${p.name}（${p.years}）</td><td>${p.n.toLocaleString()}</td><td>${p.wins}</td><td>${p.ae.toFixed(2)}</td><td>${pct(p.roi)}</td><td>${pct(p.place_roi)}</td></tr>`).join('');
 }).catch(()=>{document.getElementById('weeks').textContent='データを読み込めませんでした。'});
 </script>
+  <script src="../assets/visitor-counter.js?v=20261031-analytics-v1" defer></script>
 </body>
 </html>
