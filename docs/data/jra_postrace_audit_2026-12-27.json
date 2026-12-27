@@ -3,7 +3,7 @@
   "date": "2026-12-27",
   "meeting_id": "2026-12-26-to-2026-12-27",
   "observed_at": "2026-12-27T10:23:22Z",
-  "status": "REVIEW_RECORDS_PREPARED_GRADE_A_AND_PUBLIC_HTTP_PENDING",
+  "status": "REVIEWED_GRADE_A_PUBLISHED_PUBLIC_HTTP_PARITY_VERIFIED",
   "official_result_confirmed_races": [
     "2026-12-27-galaxy-stakes",
     "2026-12-27-arima-kinen"
@@ -53,12 +53,42 @@
   },
   "publication_verification": {
     "source_prerace_proof_bets_unchanged": true,
-    "formal_grade_a_strict_cases_validated": false,
-    "github_actions_result": "pending",
-    "public_http_byte_parity_verified": false
+    "formal_grade_a_strict_cases_validated": true,
+    "github_actions_result": "success",
+    "public_http_byte_parity_verified": true,
+    "jra_postrace_action_run_id": 52094677019,
+    "pages_deployment_run_id": 52094753847,
+    "pages_deployment_result": "success",
+    "pdf_reader_guard_run_id": 52094677012,
+    "pdf_reader_guard_result": "success",
+    "review_coverage_run_id": 52094676998,
+    "review_coverage_result": "success",
+    "settlement_validation_run_id": 52094676961,
+    "settlement_validation_result": "success",
+    "reviewed_report_guard_run_id": 52094677017,
+    "reviewed_report_guard_result": "success",
+    "pdf_render_run_id": 52094676999,
+    "pdf_render_result": "success",
+    "independent_general_e2e_run_id": 52094677086,
+    "independent_general_e2e_result": "failure_shadow_research_error_ledger",
+    "independent_general_e2e_formal_prediction_step": "success",
+    "proof_commit_retrieval": true,
+    "public_http_verified_at": "2026-12-27T10:27:57Z"
   },
   "blockers": [
     "Dec 26 Hanshin Cup and Hopeful Stakes have no canonical registry entry or matched frozen report/PDF/prediction on main; weekly evaluation blocked.",
-    "Formal strict evaluator and live public byte parity pending."
-  ]
+    "Independent general E2E workflow failed the Shadow known-error ledger check; formal real E2E evaluation and independent formal Grade A publication succeeded. Do not weaken the Shadow evidence gate or retrospectively alter frozen inputs."
+  ],
+  "validation_verification": {
+    "formal_main_grade_a_verified_cases": [
+      "2026-12-27-galaxy-stakes",
+      "2026-12-27-arima-kinen"
+    ],
+    "formal_case_count_after": 57,
+    "expected_weekly_main_count": 4,
+    "reviewed_weekly_main_count": 2,
+    "weekly_improvement_decision": "not_evaluated",
+    "conservative_model_action": "no_change",
+    "source_review_commit": "4298c4270c55b230d83fa44bfb4c1dc159eb4eca"
+  }
 }
