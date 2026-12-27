@@ -1,5 +1,17 @@
 {
   "schema_version": 1,
   "how_it_works": "STAGING shows production pages, except pages listed here, which show the candidate source instead. Candidate sources are kept in production form under .github/staging-candidates/<same path as docs/>. After explicit user approval, .github/workflows/jra-ui-promote-v1.yml copies them byte-for-byte into docs/ and removes the entry.",
-  "candidates": []
+  "candidates": [
+    {
+      "id": "ui-c08-record-v1",
+      "title": "C08（外枠・前走大敗の人気薄）の成績ページ（新ページ）",
+      "pages": [
+        "c08-record.html",
+        "weekend-conditions.html"
+      ],
+      "assets": [],
+      "status": "awaiting_user_approval",
+      "summary": "新ページ c08-record.html。主な記録（金曜に公開した C08 の候補 × 確定オッズでの最終判定）と、実際に買えたオッズでの記録（発走30分前〜10分前の判定、別の累計）を並べる。累計（走数・勝ち・3着内・単勝／複勝回収率・最後に勝った日・今の連敗）・週ごとの累計回収率のグラフ・外れた週も含む週ごとの成績・候補の一覧・過去の検証・注意書き（確定オッズは実際に買えたオッズと違う、10〜20連敗はふつう）。データ docs/data/c08_record_v1.json・docs/data/c08_live/。 今週末の研究条件の該当馬の「注目の条件」の枠に、成績ページへの入口を足す。"
+    }
+  ]
 }

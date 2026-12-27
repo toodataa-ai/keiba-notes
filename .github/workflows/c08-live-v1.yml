@@ -1,0 +1,30 @@
+name: C08 live v1 (research only, pre-race odds judgment)
+# C08 の候補（今週末の一覧）を、各レースの発走30分前〜10分前の単勝オッズで判定し、取った時刻つきで docs/data/c08_live/<日付>.json に
+# 書き足して、そのたびに commit・push する（書き換えない）。定義：weekend_v1/C08_RECORD.md。研究のみ。Claude は使わない。
+# GitHub の定時は何時間も遅れることがあるので、起動のきっかけを土日に何回も置き、1回の実行でその日の最終レースまで動き続ける。
+on:
+  schedule:
+    - cron: '30 22 * * 5,6'
+    - cron: '5 0-6 * * 6,0'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c08-live-v1
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pandas numpy requests beautifulsoup4 pytest
+      - name: Tests
+        run: python3 -m pytest -q weekend_v1/test_c08_live.py
+      - name: Judge each race 30 minutes before the start
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -m weekend_v1.c08_live --commit --max-minutes 340
