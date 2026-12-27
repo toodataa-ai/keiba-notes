@@ -1,0 +1,407 @@
+{
+  "race_id": "2026-12-27-arima-kinen",
+  "status": "shadow_comparison_only",
+  "formal_prompt_version": "v3.13",
+  "formal_purchase_decision_unchanged": true,
+  "formal_bets_selection_unchanged": true,
+  "formal_proof_commit": "41227c28b9d5137cc4c661cda8e088cf14397841",
+  "formal_prediction_file": "e2e_validation/predictions/2026-12-27-arima-kinen/v3.13-run52061415629-attempt1.json",
+  "formal_prediction_sha256": "4110a30b3f79a388f81448aa54bfcc3d0a2e52e2c96724be23fb172d4e086ed6",
+  "models_compared": "v3.12 100-yen selected-line baseline vs grouped complete-strategy counterfactual; not v3.13 WIN-stake-sized final",
+  "comparison": {
+    "algorithm": "set_preference_bounded_neighbourhood_v1",
+    "activated": false,
+    "status": "keep_formal_baseline",
+    "formal_prediction_unchanged": true,
+    "not_global_optimum": true,
+    "baseline": {
+      "total_stake_yen": 1200,
+      "ticket_count": 12,
+      "command_count": 12,
+      "hit_probability": 0.8229575076427252,
+      "net_loss_probability": 0.8229910550309789,
+      "expected_net_profit_yen": 243.7234887225668,
+      "expected_net_profit_low_yen": 243.72348872256725
+    },
+    "proposed": {
+      "total_stake_yen": 1200,
+      "ticket_count": 12,
+      "command_count": 12,
+      "hit_probability": 0.8229575076427252,
+      "net_loss_probability": 0.8229910550309789,
+      "expected_net_profit_yen": 243.7234887225668,
+      "expected_net_profit_low_yen": 243.72348872256725
+    },
+    "proposed_lines": [
+      {
+        "type": "三連単",
+        "selection": [
+          10,
+          2,
+          8
+        ],
+        "stake_yen": 100,
+        "market_odds": 323.3,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/st/2606050811?umaBan=10&position=1",
+        "observed_at": "2026-12-27T05:20:30.619+00:00",
+        "market_selection_id": "三連単:[10,2,8]"
+      },
+      {
+        "type": "三連単",
+        "selection": [
+          8,
+          2,
+          10
+        ],
+        "stake_yen": 100,
+        "market_odds": 411.9,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/st/2606050811?umaBan=8&position=1",
+        "observed_at": "2026-12-27T05:20:30.576+00:00",
+        "market_selection_id": "三連単:[8,2,10]"
+      },
+      {
+        "type": "単勝",
+        "selection": [
+          2
+        ],
+        "stake_yen": 100,
+        "market_odds": 5.1,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2606050811?ninki=0",
+        "observed_at": "2026-12-27T05:20:30.976+00:00",
+        "market_selection_id": "単勝:[2]"
+      },
+      {
+        "type": "枠連",
+        "selection": [
+          1,
+          2
+        ],
+        "stake_yen": 100,
+        "market_odds": 46.2,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2606050811?ninki=0",
+        "observed_at": "2026-12-27T05:20:30.976+00:00",
+        "market_selection_id": "枠連:[1,2]"
+      },
+      {
+        "type": "枠連",
+        "selection": [
+          1,
+          5
+        ],
+        "stake_yen": 100,
+        "market_odds": 6.8,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2606050811?ninki=0",
+        "observed_at": "2026-12-27T05:20:30.976+00:00",
+        "market_selection_id": "枠連:[1,5]"
+      },
+      {
+        "type": "複勝",
+        "selection": [
+          1
+        ],
+        "stake_yen": 100,
+        "market_odds": [
+          1.7,
+          2.2
+        ],
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2606050811?ninki=0",
+        "observed_at": "2026-12-27T05:20:30.976+00:00",
+        "market_selection_id": "複勝:[1]"
+      },
+      {
+        "type": "複勝",
+        "selection": [
+          2
+        ],
+        "stake_yen": 100,
+        "market_odds": [
+          1.6,
+          1.9
+        ],
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/tfw/2606050811?ninki=0",
+        "observed_at": "2026-12-27T05:20:30.976+00:00",
+        "market_selection_id": "複勝:[2]"
+      },
+      {
+        "type": "馬単",
+        "selection": [
+          10,
+          2
+        ],
+        "stake_yen": 100,
+        "market_odds": 31.7,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/ut/2606050811?ninki=0",
+        "observed_at": "2026-12-27T05:20:31.249+00:00",
+        "market_selection_id": "馬単:[10,2]"
+      },
+      {
+        "type": "馬単",
+        "selection": [
+          2,
+          10
+        ],
+        "stake_yen": 100,
+        "market_odds": 25.8,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/ut/2606050811?ninki=0",
+        "observed_at": "2026-12-27T05:20:31.249+00:00",
+        "market_selection_id": "馬単:[2,10]"
+      },
+      {
+        "type": "馬単",
+        "selection": [
+          8,
+          2
+        ],
+        "stake_yen": 100,
+        "market_odds": 79.1,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/ut/2606050811?ninki=0",
+        "observed_at": "2026-12-27T05:20:31.249+00:00",
+        "market_selection_id": "馬単:[8,2]"
+      },
+      {
+        "type": "馬連",
+        "selection": [
+          2,
+          10
+        ],
+        "stake_yen": 100,
+        "market_odds": 14.3,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/ur/2606050811?ninki=0",
+        "observed_at": "2026-12-27T05:20:31.109+00:00",
+        "market_selection_id": "馬連:[2,10]"
+      },
+      {
+        "type": "馬連",
+        "selection": [
+          2,
+          8
+        ],
+        "stake_yen": 100,
+        "market_odds": 32.3,
+        "source_url": "https://sports.yahoo.co.jp/keiba/race/odds/ur/2606050811?ninki=0",
+        "observed_at": "2026-12-27T05:20:31.109+00:00",
+        "market_selection_id": "馬連:[2,8]"
+      }
+    ],
+    "commands": [
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "三連単",
+        "definition": {
+          "selection": [
+            10,
+            2,
+            8
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "三連単:[10,2,8]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "三連単",
+        "definition": {
+          "selection": [
+            8,
+            2,
+            10
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "三連単:[8,2,10]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "単勝",
+        "definition": {
+          "selection": [
+            2
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "単勝:[2]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "枠連",
+        "definition": {
+          "selection": [
+            1,
+            2
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "枠連:[1,2]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "枠連",
+        "definition": {
+          "selection": [
+            1,
+            5
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "枠連:[1,5]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "複勝",
+        "definition": {
+          "selection": [
+            1
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "複勝:[1]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "複勝",
+        "definition": {
+          "selection": [
+            2
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "複勝:[2]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "馬単",
+        "definition": {
+          "selection": [
+            10,
+            2
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "馬単:[10,2]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "馬単",
+        "definition": {
+          "selection": [
+            2,
+            10
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "馬単:[2,10]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "馬単",
+        "definition": {
+          "selection": [
+            8,
+            2
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "馬単:[8,2]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "馬連",
+        "definition": {
+          "selection": [
+            2,
+            10
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "馬連:[2,10]"
+        ]
+      },
+      {
+        "method": "single",
+        "strategy_id": null,
+        "type": "馬連",
+        "definition": {
+          "selection": [
+            2,
+            8
+          ]
+        },
+        "tickets": 1,
+        "total_stake_yen": 100,
+        "ticket_keys": [
+          "馬連:[2,8]"
+        ]
+      }
+    ],
+    "preferred_strategy_ids": [],
+    "considered": 19,
+    "feasible": 0,
+    "candidate_group_count": 26,
+    "source_quote_universe_count": 171,
+    "rejected": {
+      "unpriced": 0,
+      "over_budget": 0,
+      "incomplete": 0,
+      "unsupported": 0
+    },
+    "guardrails": {
+      "minimum_central_profit_yen": 238.84901894811546,
+      "policy": {
+        "max_budget_yen": 6000,
+        "unit_yen": 100,
+        "max_group_candidates": 24,
+        "max_groups_per_portfolio": 2,
+        "min_saved_purchase_commands": 1,
+        "max_expected_profit_sacrifice_yen": 100,
+        "max_expected_profit_sacrifice_ratio": 0.02,
+        "max_union_hit_decrease": 0.005,
+        "max_net_loss_increase": 0.01,
+        "max_low_scenario_profit_sacrifice_yen": 200
+      }
+    },
+    "caveat": "Modeled win probabilities are uncalibrated; no actual-return guarantee. This sidecar never changes the official v3.13 final_bets."
+  }
+}
