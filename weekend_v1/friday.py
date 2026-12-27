@@ -517,6 +517,8 @@ def main(argv=None) -> int:
             print(f"results_added={k}")
         print(json.dumps(s, ensure_ascii=False)[:2000])
         summ = {"stage": "summary", "date": run_day, "errors": []}
+    from weekend_v1 import c08_record                  # C08 の成績ページのデータ（毎回作り直す）
+    c08_record.write()
     if a.out:
         Path(a.out).write_text(json.dumps(summ, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
