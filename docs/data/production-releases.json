@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_public_release": "release/jra-site-v1.78-20261225",
-  "current_public_version": "1.78",
+  "current_public_release": "release/jra-site-v1.79-20261229",
+  "current_public_version": "1.79",
   "policy": {
     "snapshot_scope": "successful_production_UI_deploys_only",
     "rollback_scope": "only_verified_release_branches",
@@ -1665,6 +1665,28 @@
       "staging_identity_not_in_production": true,
       "new_entry_pages": [],
       "scope_files": [
+        "docs/weekend-conditions.html"
+      ],
+      "public_http_files_verified": null
+    },
+    {
+      "release_id": "release/jra-site-v1.79-20261229",
+      "branch": "release/jra-site-v1.79-20261229",
+      "commit_sha": "b418ede1caa6eb9a8717892ce49d73d3a5ab7ece",
+      "deployed_at": "2026-12-29T13:37:41+09:00",
+      "workflow_run_id": 52445579915,
+      "validation_workflow_run_id": 52445579915,
+      "public_version": "1.79",
+      "note": "2026-12-29ユーザー明示承認済み。C08（外枠・前走大敗の人気薄）の成績ページ（新ページ）：新ページ c08-record.html。主な記録（金曜に公開した C08 の候補 × 確定オッズでの最終判定）と、実際に買えたオッズでの記録（発走30分前〜10分前の判定、別の累計）を並べる。累計（走数・勝ち・3着内・単勝／複勝回収率・最後に勝った日・今の連敗）・週ごとの累計回収率のグラフ・外れた週も含む週ごとの成績・候補の一覧・過去の検証・注意書き（確定オッズは実際に買えたオッズと違う、10〜20連敗はふつう）。データ docs/data/c08_record_v1.json・docs/data/c08_live/。 今週末の研究条件の該当馬の「注目の条件」の枠に、成績ページへの入口を足す。",
+      "user_approval_quote": "本番リリース OK",
+      "staging_candidate_id": "ui-c08-record-v1",
+      "user_approved": true,
+      "immutable_prediction_source_preserved": true,
+      "presentation_only": true,
+      "staging_identity_not_in_production": true,
+      "new_entry_pages": [],
+      "scope_files": [
+        "docs/c08-record.html",
         "docs/weekend-conditions.html"
       ],
       "public_http_files_verified": null
