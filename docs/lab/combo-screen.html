@@ -73,6 +73,9 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 <p class="sub">C08 の該当馬を3つの分け方で2つずつに分け、どちらがより来ているかを見た参考の分析。分け方と線引きは計算の前に固定（combo_screen_v1/c08_inside/README.md）。<b>C08 の定義と事前記録は変えません。</b>単勝 A/E は確定オッズ基準。<b>2025〜26年（最終確認）は C08 を選ぶときにすでに使った期間</b>なので、確かめにはなりません。</p>
 <div id="c08inSum"></div><div class="stkw"><table id="c08inT"></table></div>
 <details style="margin-top:8px"><summary>3つを掛け合わせた8組（全期間・参考。1組の数が少なく、上下が大きい）</summary><div class="stkw"><table id="c08inX"></table></div></details></div>
+<div class="card" id="c08f"><h2>C08 に足す条件・外す条件（参考）</h2>
+<p class="sub">C08 の全該当走（2018〜2026）を14の項目で分け、絞ると良くなる組（足す条件）・外すと良くなる組（外す条件）を探した研究。項目・線引き・判定は計算の前に固定（combo_screen_v1/c08_filter/README.md）。<b>C08 の定義・事前記録・成績ページは変えません。</b>単勝 A/E は確定オッズ基準。<b>2025〜26年は C08 を選ぶときに使った期間</b>。14項目・37組を同時に見ているので、偶然で線を越える組が出ることもあります。馬体重は当日の発表（直前）。</p>
+<div id="c08fSum"></div><div class="stkw"><table id="c08fT"></table></div></div>
 <div class="card"><h2>消し候補（3着以内が人気の基準より明らかに少ない条件）</h2>
 <p class="sub">基準＝同じ期間・同じ人気の順位・同じ頭数帯の全馬の3着以内率。確認用の3着以内 A/E の95%の幅の<b>上の端</b>の小さい順。上位20は最終確認用で1回だけ評価。</p>
 <div id="elimSum"></div><div class="stkw"><table id="elim"></table></div></div>
@@ -183,6 +186,15 @@ fetch('data/c08_inside_v1.json',{cache:'no-store'}).then(r=>r.json()).then(Q=>{
   $('c08inX').innerHTML='<tr><th>以前の好走</th><th>前走の負け方</th><th>今回のクラス</th><th>走数</th><th>勝ち</th><th>単勝A/E</th><th>単勝回収率</th><th>複勝回収率</th></tr>'+
     Q.cross.map(c=>{const v=c.total;return `<tr><td>${c.h1}</td><td>${c.h2}</td><td>${c.h3}</td><td>${v.n}</td><td>${v.wins??'—'}</td><td>${f(v.ae)}</td><td>${pct(v.roi)}</td><td>${pct(v.place_roi)}</td></tr>`}).join('');
 }).catch(()=>{$('c08inSum').textContent='C08 の中での違いのデータを読み込めませんでした。'});
+fetch('data/c08_filter_v1.json',{cache:'no-store'}).then(r=>r.json()).then(Q=>{
+  const b=Q.base,P=['disc','conf','final'];
+  const near=Q.items.flatMap(it=>it.rows.filter(r=>P.every(p=>(r[p].ae??0)>(b[p].ae??9))).map(r=>`${it.name}「${r.group}」（全期間 A/E ${f(r.total.ae)}、95%の幅の下の端 ${f(r.total.boot_lo)}）`));
+  $('c08fSum').innerHTML=`<p>C08 全体：${b.total.n}走 ${b.total.wins}勝、単勝 A/E ${f(b.disc.ae)}・${f(b.conf.ae)}・${f(b.final.ae)}（発見用・確認用・最終確認）、全期間 ${f(b.total.ae)}・単勝回収率 ${pct(b.total.roi)}・複勝回収率 ${pct(b.total.place_roi)}。</p>`+
+   `<p><b>足す条件・外す条件とも、生き残りは0組</b>（足す：3つの期間とも C08 全体より A/E が高く、全期間の95%の幅の下の端が C08 全体の ${f(b.total.ae)} を超える／外す：3つの期間とも A/E が1未満で、95%の幅の上の端が1未満）。</p>`+
+   `<p>3つの期間とも C08 全体より高かったが、幅の下の端が届かなかった組：${near.join('、')||'なし'}。外す側の線（A/E が1未満）に近い組はありませんでした。</p>`;
+  $('c08fT').innerHTML='<tr><th>組</th><th>走数</th><th>勝ち</th><th>3着内</th><th>A/E 発見用</th><th>確認用</th><th>最終確認</th><th>全期間</th><th>95%の幅</th><th>3着内A/E</th><th>単勝回収率</th><th>複勝回収率</th></tr>'+
+   Q.items.map(it=>`<tr><td colspan="12" style="background:#eef2f7;text-align:left"><b>${it.name}</b>${it.chokuzen?'（直前）':''}${it.missing?`（値が無い ${it.missing}走は外す）`:''}</td></tr>`+it.rows.map(r=>{const t=r.total;return `<tr><td style="text-align:left">${r.group}</td><td>${t.n}</td><td>${t.wins}</td><td>${t.top3}</td>${P.map(p=>`<td>${f(r[p].ae)}</td>`).join('')}<td><b>${f(t.ae)}</b></td><td>${f(t.boot_lo)}〜${f(t.boot_hi)}</td><td>${f(t.top3_ae)}</td><td>${pct(t.roi)}</td><td>${pct(t.place_roi)}</td></tr>`}).join('')).join('');
+}).catch(()=>{$('c08fSum').textContent='C08 に足す・外す条件のデータを読み込めませんでした。'});
 </script>
   <script src="../assets/visitor-counter.js?v=20261031-analytics-v1" defer></script>
 </body></html>
