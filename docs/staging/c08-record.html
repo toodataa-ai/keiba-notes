@@ -33,7 +33,7 @@ svg text{font-size:10px;fill:#6d6e75}
 <link rel="stylesheet" href="staging/stage-indicator.css?v=20261012-1">
 </head>
 <body class="ic-light">
-<div class="staging-shell-marker" role="status" aria-label="ステージング版・承認待ちの変更案">STAGING <span>変更案・承認待ち</span></div>
+<div class="staging-shell-marker" role="status" aria-label="ステージング版">STAGING <span>検証中</span></div>
 <div class="wrap">
 <nav aria-label="ページ移動"><a href="staging/index.html">← トップページに戻る</a><a href="staging/weekend-conditions.html">今週末の研究条件の該当馬</a></nav>
 
@@ -117,6 +117,5 @@ fetch('data/c08_record_v1.json',{cache:'no-store'}).then(r=>r.json()).then(async
   document.getElementById('past').innerHTML='<tr><th class="l">期間</th><th>走数</th><th>勝ち</th><th>A/E</th><th>単勝回収率</th><th>複勝回収率</th></tr>'+D.past.map(p=>`<tr><td class="l">${p.name}（${p.years}）</td><td>${p.n.toLocaleString()}</td><td>${p.wins}</td><td>${p.ae.toFixed(2)}</td><td>${pct(p.roi)}</td><td>${pct(p.place_roi)}</td></tr>`).join('');
 }).catch(()=>{document.getElementById('weeks').textContent='データを読み込めませんでした。'});
 </script>
-  <script src="../assets/visitor-counter.js?v=20261031-analytics-v1" defer></script>
 </body>
 </html>
