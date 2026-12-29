@@ -73,6 +73,9 @@ td.c2 .k{display:inline-block;font-size:10px;color:#5c6876;margin-right:3px}
 <p class="sub">C08 の該当馬を3つの分け方で2つずつに分け、どちらがより来ているかを見た参考の分析。分け方と線引きは計算の前に固定（combo_screen_v1/c08_inside/README.md）。<b>C08 の定義と事前記録は変えません。</b>単勝 A/E は確定オッズ基準。<b>2025〜26年（最終確認）は C08 を選ぶときにすでに使った期間</b>なので、確かめにはなりません。</p>
 <div id="c08inSum"></div><div class="stkw"><table id="c08inT"></table></div>
 <details style="margin-top:8px"><summary>3つを掛け合わせた8組（全期間・参考。1組の数が少なく、上下が大きい）</summary><div class="stkw"><table id="c08inX"></table></div></details></div>
+<div class="card" id="mf"><h2>市場の動き方・当日の流れ（新しい角度）</h2>
+<p class="sub">馬そのものの材料ではなく、市場（買う人）の動き方とその日の流れを見た研究。6つの仮説・分け方・判定は計算の前に固定（combo_screen_v1/market_flow/README.md）。2018〜2026年の全レース。単勝 A/E は確定オッズ基準。<b>比</b>は、同じ人気の帯の比べる相手に対する A/E の比（1より上＝市場の見込みより来ている）。生き残り＝3つの期間とも同じ向き・95%の幅が1をまたがない・q＜0.10。<b>研究のみで、正式の予想・C08 は変えません。</b>回収率が100%を超えるものはありません。</p>
+<div id="mfSum"></div><div class="stkw"><table id="mfT"></table></div></div>
 <div class="card" id="c08f"><h2>C08 に足す条件・外す条件（参考）</h2>
 <p class="sub">C08 の全該当走（2018〜2026）を14の項目で分け、絞ると良くなる組（足す条件）・外すと良くなる組（外す条件）を探した研究。項目・線引き・判定は計算の前に固定（combo_screen_v1/c08_filter/README.md）。<b>C08 の定義・事前記録・成績ページは変えません。</b>単勝 A/E は確定オッズ基準。<b>2025〜26年は C08 を選ぶときに使った期間</b>。14項目・37組を同時に見ているので、偶然で線を越える組が出ることもあります。馬体重は当日の発表（直前）。</p>
 <div id="c08fSum"></div><div class="stkw"><table id="c08fT"></table></div></div>
@@ -186,6 +189,13 @@ fetch('data/c08_inside_v1.json',{cache:'no-store'}).then(r=>r.json()).then(Q=>{
   $('c08inX').innerHTML='<tr><th>以前の好走</th><th>前走の負け方</th><th>今回のクラス</th><th>走数</th><th>勝ち</th><th>単勝A/E</th><th>単勝回収率</th><th>複勝回収率</th></tr>'+
     Q.cross.map(c=>{const v=c.total;return `<tr><td>${c.h1}</td><td>${c.h2}</td><td>${c.h3}</td><td>${v.n}</td><td>${v.wins??'—'}</td><td>${f(v.ae)}</td><td>${pct(v.roi)}</td><td>${pct(v.place_roi)}</td></tr>`}).join('');
 }).catch(()=>{$('c08inSum').textContent='C08 の中での違いのデータを読み込めませんでした。'});
+fetch('data/market_flow_v1.json',{cache:'no-store'}).then(r=>r.json()).then(Q=>{
+  const P=['disc','conf','final'],sv=Q.cells.filter(c=>c.survived);
+  $('mfSum').innerHTML=`<p>${Q.n_runs.toLocaleString()}走・${Q.n_races.toLocaleString()}レース。<b>生き残り ${sv.length}組</b>：</p><ul style="margin:4px 0 8px;padding-left:18px">`+sv.map(c=>`<li><b>${c.name}「${c.group}」× ${c.pop}</b>：比 ${f(c.ratio)}（95%の幅 ${f(c.lo)}〜${f(c.hi)}、期間ごと ${P.map(p=>f(c.per_ratio[p])).join('・')}）、単勝回収率 ${pct(c.x.total.roi)}（比べる相手 ${pct(c.y.total.roi)}）</li>`).join('')+'</ul>'+
+   '<p class="sub">偶数の馬番は、追加の確かめ（README の決まりの外）で、2018〜2026年の9年すべてで偶数の方が上（比1.01〜1.07）。同じ枠の2頭だけで比べても（偶数＝枠の外側）比1.05。全体の単勝回収率は偶数77%・奇数68%。理由の候補：奇数の馬番から先にゲートに入るので、偶数の馬はゲートの中で待つ時間が短い。</p>';
+  $('mfT').innerHTML='<tr><th>仮説</th><th>組</th><th>人気</th><th>走数</th><th>A/E</th><th>比</th><th>95%の幅</th><th>発見用</th><th>確認用</th><th>最終確認</th><th>q</th><th>単勝回収率</th><th>相手の回収率</th></tr>'+
+   Q.cells.map(c=>{const t=c.x.total;return `<tr${c.survived?' style="background:#eef8f1;font-weight:700"':''}><td style="text-align:left">${c.name}</td><td style="text-align:left">${c.group}<br><span class="sub">相手：${c.comp}</span></td><td>${c.pop}</td><td>${t.n.toLocaleString()}</td><td>${f(t.ae)}</td><td>${f(c.ratio)}</td><td>${f(c.lo)}〜${f(c.hi)}</td>${P.map(p=>`<td>${f(c.per_ratio[p])}</td>`).join('')}<td>${Math.min(c.q_up,c.q_down)}</td><td>${pct(t.roi)}</td><td>${pct(c.y.total.roi)}</td></tr>`}).join('');
+}).catch(()=>{$('mfSum').textContent='市場の動き方のデータを読み込めませんでした。'});
 fetch('data/c08_filter_v1.json',{cache:'no-store'}).then(r=>r.json()).then(Q=>{
   const b=Q.base,P=['disc','conf','final'];
   const near=Q.items.flatMap(it=>it.rows.filter(r=>P.every(p=>(r[p].ae??0)>(b[p].ae??9))).map(r=>`${it.name}「${r.group}」（全期間 A/E ${f(r.total.ae)}、95%の幅の下の端 ${f(r.total.boot_lo)}）`));
