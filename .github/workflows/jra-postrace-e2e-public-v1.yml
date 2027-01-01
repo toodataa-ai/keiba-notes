@@ -138,13 +138,16 @@ jobs:
                   # Every reviewed race must retain its originally published HTML/PDF.
                   paths.extend(['docs/'+r['report'],'docs/'+r['pdf']])
                   if r.get('purchase_decision') == 'pass':
-                      # A legitimate zero-ticket pass has no strict purchased-ticket Grade A case.
                       # Verify the canonical no-bet settlement without inventing a purchase.
+                      # If independently validated as Grade A, its case/result must also match live bytes.
                       perf = r.get('performance') or {}
                       assert r.get('final_bets') == [] and r.get('settlements') == [], r['id']
                       assert r.get('total_stake_yen') == 0 and perf.get('stake_yen') == 0, r['id']
                       assert perf.get('payout_yen') == 0 and perf.get('roi_pct') is None, r['id']
                       assert r.get('result') and r.get('review') and r.get('review_at'), r['id']
+                      if r.get('e2e_case'):
+                          paths.extend(['docs/data/e2e-shadow/cases/'+r['id']+'/case.json',
+                                        'docs/data/e2e-shadow/results/'+r['id']+'.json'])
                   else:
                       # Purchased-ticket cases must have public immutable Grade A proof/results.
                       paths.extend(['docs/data/e2e-shadow/cases/'+r['id']+'/case.json',

@@ -178,8 +178,19 @@ def normalize_v315_for_e2e(repo_root: Path, publication_commit: str, source_publ
     if len(set(marks.values())) != 3:
         raise ValidationError("v3.15 duplicate prestart STEP1 marks")
     frozen = prediction.get("formal_bets")
-    if not isinstance(frozen, list) or not frozen or len(frozen) != prediction.get("ticket_count"):
+    if not isinstance(frozen, list) or len(frozen) != prediction.get("ticket_count"):
         raise ValidationError("v3.15 missing/incorrect sealed purchase list")
+    # Empty is admissible only for an affirmative prestart PASS, never absent evidence.
+    if not frozen:
+        if (prediction.get("purchase_decision") != "pass"
+                or snapshot.get("purchase_decision") != "pass"
+                or prediction.get("total_stake_yen") != 0
+                or snapshot.get("total_stake_yen") != 0
+                or snapshot.get("final_bets") != []
+                or prediction.get("regular_commands") != []
+                or snapshot.get("purchase_commands") != []
+                or prediction.get("command_count") != 0):
+            raise ValidationError("v3.15 empty list without independently sealed zero-ticket pass")
     seen, stake, bets = set(), 0, []
     for i, b in enumerate(frozen, 1):
         typ, sel, cost = b.get("type"), b.get("selection"), b.get("stake_yen")
@@ -206,6 +217,7 @@ def normalize_v315_for_e2e(repo_root: Path, publication_commit: str, source_publ
                 "generated_at": timestamp, "information_cutoff_at": timestamp,
                 "prompt_manifest": "e2e_validation/manifests/v3.13.json",
                 "purchase_strategy_version": "v3.15",
+                "verified_no_bet_pass": not frozen,
                 "e2e_projection_note": "Prestart v3.13 STEP1 source SHA256, prestart registry marks and exact sealed v3.15 purchases. No changes to historical prediction."})
     return out
 
@@ -527,6 +539,8 @@ def evaluate_prediction(prediction: dict, result: dict) -> dict:
 
     bets = prediction.get("bets")
     settlements = result.get("settlements")
+    if prediction.get("verified_no_bet_pass") is True and (bets != [] or settlements != {}):
+        raise ValidationError("verified no-bet pass requires empty official settlement map")
     if isinstance(bets, list) and isinstance(settlements, dict):
         stake = 0
         payout = 0
@@ -573,7 +587,7 @@ def aggregate(entries: List[dict]) -> dict:
     m = [x["metrics"] for x in entries]
     stake = sum(x["stake_yen"] for x in m if x["stake_yen"] is not None)
     payout = sum(x["payout_yen"] for x in m if x["payout_yen"] is not None)
-    bet_cases = sum(1 for x in m if x["stake_yen"] is not None)
+    bet_cases = sum(1 for x in m if x["stake_yen"] is not None and x["stake_yen"] > 0)
     return {
         "cases": len(entries),
         "honmei_win_rate": rate_or_none(x["honmei_win"] for x in m),
@@ -783,6 +797,7 @@ def run(repo_root: Path, cases_dir: Path, config_path: Path) -> dict:
                 for e in entries
                 if e["grade"] in strict_grades
                 and e["metrics"]["stake_yen"] is not None
+                and e["metrics"]["stake_yen"] > 0
             ),
         },
         "errors": errors,

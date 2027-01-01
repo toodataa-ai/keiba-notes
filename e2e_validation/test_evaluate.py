@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import unittest
 from pathlib import Path
+from e2e_validation.test_verified_no_bet_pass_v1 import VerifiedNoBetPassTests
 
 from e2e_validation.evaluate import (
     ValidationError,
