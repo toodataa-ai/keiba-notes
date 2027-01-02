@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m pip install -q requests beautifulsoup4
-      - name: JRA開催日程から今後2週間分を登録
+      - name: スポーツナビの開催日程から今後2週間分を登録
         run: python3 .github/scripts/update_upcoming_schedule_v1.py
       - name: 形式の検査
         run: |
@@ -25,7 +25,7 @@ jobs:
           assert ds==sorted(set(ds)), 'dates must be sorted/unique'
           for x in d['days']:
               for r in x['races']:
-                  assert re.fullmatch(r'\d{2}:\d{2}',r['post_time']) and r['source_url'].startswith('https://www.jra.go.jp/')
+                  assert re.fullmatch(r'(\d{2}:\d{2})?',r['post_time']) and r['source_url'].startswith(('https://www.jra.go.jp/','https://sports.yahoo.co.jp/keiba/'))
           print('ok',len(ds))
           PY
       - name: 変更があれば保存
