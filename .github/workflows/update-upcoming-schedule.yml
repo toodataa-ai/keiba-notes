@@ -44,7 +44,7 @@ jobs:
               for r in day['races']:
                   assert r.get('track')
                   assert r.get('race')
-                  assert re.fullmatch(r'\d{2}:\d{2}', r.get('post_time',''))
-                  assert r.get('source_url','').startswith('https://www.jra.go.jp/')
+                  assert re.fullmatch(r'(\d{2}:\d{2})?', r.get('post_time',''))  # 空＝発走時刻の未発表
+                  assert r.get('source_url','').startswith(('https://www.jra.go.jp/', 'https://sports.yahoo.co.jp/keiba/'))
           print(f"schedule OK: {len(data['days'])} days / {sum(len(d['races']) for d in data['days'])} races")
           PY
